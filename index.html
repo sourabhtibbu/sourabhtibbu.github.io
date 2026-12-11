@@ -97,7 +97,18 @@ body{margin:0;background:var(--bg);color:#fff;font:16px/1.4 Nunito,system-ui,san
   #shop .shopg,#shop .upl{max-height:calc(100vh - 150px)}#shop h1{font-size:26px;margin:2px 0}}
 .iapc{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:2px solid #ff6fb5}.iapc b{font-size:16px}.iapc small{display:block;opacity:.85}
 .iapc .gm.big{width:26px;height:26px;margin:4px 9px}.btn.gp{background:linear-gradient(180deg,#ffb3dc,#ff6fb5);color:#2a0a1c}.iapmsg{color:#ffe27a;font-weight:800;margin:4px 0}
-.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.chip img{width:17px;height:17px;vertical-align:-4px;margin-right:3px}#putoast{position:fixed;left:50%;bottom:16%;transform:translate(-50%,20px);display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border-radius:18px;background:rgba(12,14,40,.86);border:2px solid #ffffff30;color:#fff;font-family:Nunito,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;max-width:92vw}#putoast.on{opacity:1;transform:translate(-50%,0)}#putoast img{width:58px;height:58px;flex:none}#putoast b{display:block;font-family:Bungee,sans-serif;font-size:19px;letter-spacing:.5px}#putoast span{font-size:14px;opacity:.9}.chip{font-size:12px;padding:1px 6px;border-radius:6px;background:var(--c);color:#10132a}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.chip img{width:17px;height:17px;vertical-align:-4px;margin-right:3px}#putoast{position:fixed;left:var(--tl,50%);top:var(--tt,calc(96px + var(--st)));transform:translate(-50%,-10px) scale(.94);display:flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;border-radius:999px;background:rgba(9,11,32,.66);border:1.5px solid var(--r,#fff6);box-shadow:0 0 16px -4px var(--r,#fff6),inset 0 0 12px -6px var(--r,#fff6);color:#fff;font-family:Nunito,sans-serif;opacity:0;pointer-events:none;transition:opacity .16s ease-in,transform .16s ease-in;z-index:30;max-width:min(380px,calc(100vw - 24px));white-space:nowrap}
+#putoast.on{opacity:1;transform:translate(-50%,0) scale(1);transition:opacity .18s ease-out,transform .32s cubic-bezier(.2,1.6,.4,1)}
+#putoast img{width:30px;height:30px;flex:none;filter:drop-shadow(0 0 6px var(--r,#fff6))}
+#putoast .t{display:flex;flex-direction:column;min-width:0;line-height:1.15}
+#putoast b{font-family:Bungee,sans-serif;font-size:14px;letter-spacing:.4px;font-weight:400;display:flex;align-items:center;gap:6px}
+#putoast b .rar{font-size:8.5px;padding:1px 5px;vertical-align:1px;margin:0}
+#putoast span{font-size:11.5px;opacity:.88;white-space:normal;max-width:300px}
+#putoast.on img{animation:ptpop .42s cubic-bezier(.2,1.7,.4,1)}@keyframes ptpop{0%{transform:scale(.4) rotate(-20deg)}100%{transform:none}}
+@media (max-height:520px){#putoast{padding:3px 12px 3px 3px}#putoast img{width:24px;height:24px}#putoast b{font-size:12.5px}#putoast span{font-size:10.5px}}
+@media (prefers-reduced-motion:reduce){#putoast,#putoast.on{transition:opacity .15s}#putoast.on img{animation:none}}
+.chip.end{animation:chend .5s ease-in-out infinite alternate}@keyframes chend{to{opacity:.35}}
+.chip{font-size:12px;padding:1px 6px;border-radius:6px;background:var(--c);color:#10132a}
 #slowl{color:#bfe0ff;font-size:14px}
 #boss{position:fixed;top:calc(92px + var(--st));left:50%;transform:translateX(-50%);width:min(420px,56vw);height:12px;border-radius:8px;background:#ffffff1f;overflow:hidden;display:none}
 #boss b{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff3d81,#ffd23d)}
@@ -763,9 +774,9 @@ const PULT={};function puLabelTex(k){if(PULT[k])return PULT[k];const c=document.
   g.font='900 30px Nunito, Arial Black, sans-serif';const w=Math.min(244,g.measureText(s).width+30);g.beginPath();g.roundRect?g.roundRect(128-w/2,6,w,52,26):g.rect(128-w/2,6,w,52);g.fillStyle='rgba(8,10,28,.86)';g.fill();g.lineWidth=4;g.strokeStyle=rc;g.stroke();
   g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';let fs=30;while(g.measureText(s).width>w-24&&fs>14){fs--;g.font='900 '+fs+'px Nunito, Arial Black, sans-serif'}g.fillText(s,128,33);return PULT[k]=new THREE.CanvasTexture(c)}
 /* collecting: the icon pops up big over the ship, a ring bursts and the screen edges flash in the power-up's colour */
-const pops=[];function puPop(k,p){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:puIcon(k).tex,transparent:true,depthWrite:false,depthTest:false}));m.renderOrder=45;m.position.set(p.x,p.y+1.4,1);m.scale.setScalar(.01);scene.add(m);pops.push({m,t:0});
+const pops=[];function puPop(k,p){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:puIcon(k).tex,transparent:true,depthWrite:false,depthTest:false}));m.renderOrder=45;m.position.set(p.x,p.y+2.2,1);m.scale.setScalar(.01);scene.add(m);pops.push({m,t:0});
   ringFx(p.x,p.y,ITEMS[k].col,9,.6);const el=$('puflash');if(el){el.style.setProperty('--c',hex(ITEMS[k].col));el.classList.remove('on');void el.offsetWidth;el.classList.add('on')}}
-function popTick(dt){for(let i=pops.length-1;i>=0;i--){const o=pops[i];o.t+=dt;const s=o.t<.16?o.t/.16*3.2:3.2+(o.t-.16)*1.2;o.m.scale.set(s,s,1);o.m.position.y+=dt*3;o.m.material.opacity=1-Math.max(0,(o.t-.35)/.4);if(o.t>.75){scene.remove(o.m);pops.splice(i,1)}}}
+function popTick(dt){for(let i=pops.length-1;i>=0;i--){const o=pops[i];o.t+=dt;const s=o.t<.12?o.t/.12*1.6:1.6+(o.t-.12)*.5;o.m.scale.set(s,s,1);o.m.position.y+=dt*4.5;o.m.material.opacity=1-Math.max(0,(o.t-.22)/.3);if(o.t>.52){scene.remove(o.m);pops.splice(i,1)}}}
 function puIcon(k,lbl){const key=k+(lbl?'L':'');if(PUI[key])return PUI[key];
   const c=document.createElement('canvas'),H=lbl?168:128;c.width=128;c.height=H;const g=c.getContext('2d'),col='#'+ITEMS[k].col.toString(16).padStart(6,'0'),cc=new THREE.Color(ITEMS[k].col),dk='#'+cc.clone().multiplyScalar(.45).getHexString();
   g.beginPath();g.arc(64,67,56,0,7);g.fillStyle='rgba(0,0,0,.4)';g.fill();
@@ -775,8 +786,23 @@ function puIcon(k,lbl){const key=k+(lbl?'L':'');if(PUI[key])return PUI[key];
   if(lbl){g.font='900 21px Nunito, Arial Black, sans-serif';g.textAlign='center';g.textBaseline='middle';let s=PULBL[k]||'';const w=g.measureText(s).width;if(w>124){g.font='900 '+Math.floor(21*124/w)+'px Nunito, Arial Black, sans-serif'}
     g.lineWidth=7;g.lineJoin='round';g.strokeStyle='#14102a';g.strokeText(s,64,150);g.fillStyle='#fff';g.fillText(s,64,150)}
   const tex=new THREE.CanvasTexture(c);tex.anisotropy=8;if(THREE.sRGBEncoding&&false)tex.encoding=THREE.sRGBEncoding;return PUI[key]={tex,url:c.toDataURL(),h:H/128}}
-let puToastT=0;
-function puToast(k,txt){const el=$('putoast');if(!el)return;const r=RAR[PURAR[k]||'common'];el.style.borderColor=r.c;el.innerHTML=`<img src="${puIcon(k).url}" alt=""><div><b><i class="rar" style="--r:${r.c}">${r.n}</i>${txt||PULBL[k]}</b><span>${PUDESC[k]||''}</span></div>`;el.classList.add('on');clearTimeout(puToastT);puToastT=setTimeout(()=>el.classList.remove('on'),2300)}
+// Power-up notice: a slim pill in the free strip under the top HUD, away from the ship and the dodge zone.
+// The one-line description shows only the first time each power-up is collected; after that just its name.
+let puToastT=0,puToastF=0,puSeen;try{puSeen=new Set(LS.get('nebulaPUSeen',[])||[])}catch(e){puSeen=new Set()}
+function puToastSpot(el){const w=el.offsetWidth||260,h=el.offsetHeight||40,W=innerWidth,H=innerHeight,cap=H*.34,obs=[];
+  for(const q of ['#hp1','#hp2','.mid','#bossn','#boss','#combo.on','#pauseBtn','#bombBtn','.btns']){const e=document.querySelector(q);if(!e)continue;const cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)continue;if(q[0]!=='#'||q==='#hp1'||q==='#hp2'){/* panels are wide boxes: only the lines, chips and pips they really show count */const rg=document.createRange();rg.selectNodeContents(e);for(const c of rg.getClientRects())if(c.width>1&&c.height>1&&c.bottom>0&&c.top<H)obs.push(c);continue}const b=e.getBoundingClientRect();if(b.height&&b.width&&b.bottom>0&&b.top<H)obs.push(b)}
+  const hit=(x,y)=>obs.some(b=>b.right>x-w/2-6&&b.left<x+w/2+6&&b.bottom>y-4&&b.top<y+h+4);
+  let y=8;for(const b of obs)if(b.right>W/2-w/2-6&&b.left<W/2+w/2+6&&b.top<cap)y=Math.max(y,b.bottom+8);
+  if(y+h<=cap&&!hit(W/2,y))return [W/2,y];
+  /* short screens: no room under the HUD, so use the free gap in the top row, beside the level counter */
+  const top=Math.max(8,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--st'))||8);
+  for(const x of [W*.72,W*.28,W*.66,W*.34]){const cx=Math.min(W-w/2-8,Math.max(w/2+8,x));for(let yy=top;yy+h<=cap;yy+=10)if(!hit(cx,yy))return [cx,yy]}
+  return [W/2,Math.min(y,cap)]}
+function puToast(k,txt){const el=$('putoast');if(!el)return;const r=RAR[PURAR[k]||'common'],first=!puSeen.has(k)&&!!PUDESC[k];
+  el.style.setProperty('--r',r.c);el.innerHTML=`<img src="${puIcon(k).url}" alt=""><div class="t"><b>${txt||PULBL[k]}<i class="rar" style="--r:${r.c}">${r.n}</i></b>${first?`<span>${PUDESC[k]}</span>`:''}</div>`;
+  if(first){puSeen.add(k);LS.set('nebulaPUSeen',[...puSeen])}
+  el.classList.remove('on');cancelAnimationFrame(puToastF);/* placed next frame, once collect() has set the buffs and the HUD panel has its new size */puToastF=requestAnimationFrame(()=>{try{hud()}catch(e){}const [x,y]=puToastSpot(el);el.style.setProperty('--tt',Math.round(y)+'px');el.style.setProperty('--tl',Math.round(x)+'px');void el.offsetWidth;el.classList.add('on')});
+  clearTimeout(puToastT);puToastT=setTimeout(()=>el.classList.remove('on'),first?2600:1500)}
 Object.assign(ITEMS,{
   invuln:{label:'Star power!',short:'Star',col:0xfff3a0,geo:'pod',dur:7},armor:{label:'Hull repaired!',short:'Hull',col:0x3dff8a,geo:'pod'},
   blast:{label:'Area blast!',col:0xff5f2e,geo:'pod'},multi:{label:'Multi-shot!',short:'Multi',col:0xb6ff3d,geo:'pod',dur:12},
@@ -2203,11 +2229,11 @@ function holeTick(dt){for(const h of holes){h.t-=dt;h.g.scale.setScalar(Math.max
 function collect(it,p){const d=ITEMS[it.kind],k=it.kind;if(k!=='coin'&&it.x!=null){ringFx(it.x,it.y,d.col,7,.5);for(let i=0;i<10;i++)sparkle(it.x,it.y,d.col)}
   if(k==='coin'){p.coins+=5;p.cp++;if(!studio){wallet+=5;runCoins+=5}if(p.cp%8===0)saveShop();addScore(p,25);coinSnd();
     if(p.cp%40===0){if(p.bombs<MAXB){p.bombs++;say(p.x,p.y+2,'Bonus rocket!','#ffd23d')}else addScore(p,500)}return}
-  if(k==='gem'){if(!studio){gems++;saveShop()}sfx('life',.7,1.3,.1);puPop(k,p);if(p.ctrl!=='cpu')puToast(k,'+1 DIAMOND');say(p.x,p.y+2.2,'+1 Diamond!','#6ff3ff',20);return}
-  sfx(k==='life'?'life':k==='bomb'?'rocket':'powerup',.75,1,.1);puPop(k,p);(PSFX[k]||chime)();addScore(p,200);if(p.ctrl!=='cpu')puToast(k,WEPK.includes(k)&&k===p.wep&&p.lvl<5?PULBL[k]+' LV '+(p.lvl+1):null);
-  if(WEPK.includes(k)){if(k===p.wep){if(p.lvl<5)p.lvl++;else addScore(p,1000)}else p.wep=k;say(p.x,p.y+2.2,`${d.label} Lv ${p.lvl}!`,hex(d.col),19)}
-  else if(k==='bomb'){if(p.bombs<MAXB){p.bombs++;say(p.x,p.y+2.2,d.label,hex(d.col),19)}else{addScore(p,500);say(p.x,p.y+2.2,'Rocket bay full · +500','#ffd23d',17)}}
-  else{say(p.x,p.y+2.2,d.label,hex(d.col),19);if(k==='freeze'){enemies.forEach(e=>{if(e.hp>0)burst(e.x,e.y,0x8fe8ff,3,4)});eShots.forEach(s=>burst(s.x,s.y,0x8fe8ff,1,2))}if(k==='life')p.lives++;else if(PUSPEC[k])PUSPEC[k](p,d);else if(k==='slow')slowE=pdur(d.dur);else p.buf[k]=pdur(d.dur)}
+  if(k==='gem'){if(!studio){gems++;saveShop()}sfx('life',.7,1.3,.1);puPop(k,p);if(p.ctrl!=='cpu')puToast(k,'+1 DIAMOND');else say(p.x,p.y+2.2,'+1 Diamond!','#6ff3ff',20);return}
+  sfx(k==='life'?'life':k==='bomb'?'rocket':'powerup',.75,1,.1);puPop(k,p);(PSFX[k]||chime)();addScore(p,200);const own=p.ctrl!=='cpu',tell=(t,c,z)=>{if(!own)say(p.x,p.y+2.2,t,c,z)};
+  if(WEPK.includes(k)){const up=k===p.wep,was=p.lvl;if(up){if(p.lvl<5)p.lvl++;else addScore(p,1000)}else p.wep=k;if(own)puToast(k,PULBL[k]+(up?(was>=5?' MAX':' LV '+p.lvl):''));tell(`${d.label} Lv ${p.lvl}!`,hex(d.col),19)}
+  else if(k==='bomb'){if(p.bombs<MAXB){p.bombs++;if(own)puToast(k);tell(d.label,hex(d.col),19)}else{addScore(p,500);if(own)puToast(k,'ROCKET BAY FULL · +500');tell('Rocket bay full · +500','#ffd23d',17)}}
+  else{if(own)puToast(k);tell(d.label,hex(d.col),19);if(k==='freeze'){enemies.forEach(e=>{if(e.hp>0)burst(e.x,e.y,0x8fe8ff,3,4)});eShots.forEach(s=>burst(s.x,s.y,0x8fe8ff,1,2))}if(k==='life')p.lives++;else if(PUSPEC[k])PUSPEC[k](p,d);else if(k==='slow')slowE=pdur(d.dur);else p.buf[k]=pdur(d.dur)}
 }
 
 /* ---------- bosses: each has its own powers, gets ENRAGED below half health, and cannot be hurt until it has fully arrived ---------- */
@@ -3284,7 +3310,7 @@ function update(dt){dyingStep(dt);
     else if((clearT-=dt)<=0&&!studio){if(level%10===0&&level<LAST&&!bonusDone[level]){bonusDone[level]=1;clearT=-1;startBonus()}else if(level%5===0){players.forEach(p=>{if(!p.alive&&p.ctrl==='cpu'){p.alive=true;p.lives=1;p.inv=3;p.x=spawnX(p);p.y=YB+2;p.tag.style.display='';say(p.x,p.y+2,'CPU rebooted!','#4ff0b0')}});planetCleared()}else startLevel(level+1)}}
 }
 function pHud(p){if(!p)return'';const w=ITEMS[p.wep];
-  const chips=Object.entries(p.buf).filter(([k,v])=>v>0).map(([k,v])=>`<span class="chip" style="--c:${hex(ITEMS[k].col)}"><img src="${puIcon(k).url}" alt="">${ITEMS[k].short} ${Math.ceil(v)}</span>`).join('');
+  const chips=Object.entries(p.buf).filter(([k,v])=>v>0).map(([k,v])=>`<span class="chip${v<=3?' end':''}" style="--c:${hex(ITEMS[k].col)}"><img src="${puIcon(k).url}" alt="">${ITEMS[k].short} ${Math.ceil(v)}</span>`).join('');
   const pips=[1,2,3,4,5].map(i=>`<i style="${i<=p.lvl?'background:'+hex(w.col):''}"></i>`).join('');
   return`<div class="pn" style="color:${p.hcol}">${p.name}</div><div class="big">${(players.length>1?p.score:score).toLocaleString()}</div><div class="lives">${p.alive?'♥'.repeat(Math.min(p.lives,9)):'OUT'}${p.alive&&p.armor?'<span class="arm" title="Hull armour">'+'⬢'.repeat(p.armor)+'</span>':''}${p.alive&&p.phoenix?'<span class="phx" title="Phoenix core">✸'+(p.phoenix>1?'2':'')+'</span>':''}</div>
   <div class="lab">Rockets ${p.bombs}/${MAXB} · Coins ${p.coins.toLocaleString()}</div><div style="color:${hex(w.col)}">${w.label} Lv ${p.lvl}</div><div class="pips">${pips}</div><div class="chips">${chips}</div>`}
