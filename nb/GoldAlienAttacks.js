@@ -44,7 +44,7 @@ AT.solar={kind:'target',cd:5,start(B,o){B.an.play('solar',{speed:B.spd});X().cha
    out and it detonates outward. */
 function orb(B,x,y,a,sp,size=.9){const m=FX.orb(C.gold,size,C.white);m.position.set(x,y,2);const h={x,y,t:0,u(dt){this.t+=dt;this.x+=Math.cos(a)*sp*dt;this.y+=Math.sin(a)*sp*dt;m.position.set(this.x,this.y,2);m.scale.setScalar(1+.12*Math.sin(this.t*14));
   if(Math.random()<.5)FX.p({x:this.x,y:this.y,z:1.8,vx:-Math.cos(a)*2,vy:-Math.sin(a)*2,c:C.gold,s:.4,s1:0,life:.3});if(NB.hitP(p=>Math.hypot(p.x-this.x,p.y-this.y)<.75*size+.3)){E().burst(this.x,this.y,1.5,10);return false}
-  return !(this.y<A().YB-3||Math.abs(this.x)>A().XB+4||this.y>A().YT+6||this.t>6)},kill(){FX.kill(m)}};B.hz.push(h);return h}
+  return !(this.y<A().YB-3||Math.abs(this.x)>A().XB+4||this.y>A().YT+6||this.t>10)},kill(){FX.kill(m)}};B.hz.push(h);return h}
 GA.orb=orb;
 AT.aegis={kind:'defend',cd:14,start(B,o){B.an.play('aegis');X().shieldUp();const cap=B.e.max*(B.ph>=3?.07:B.ph>=2?.06:.05),dur=B.ph>=3?6.5:7.5;let t=0,hp=cap,sh=null,vol=1.2,done=false,broken=false,endT=0,hitF=0;
   return {update(dt){t+=dt;const c=B.wp('chest');

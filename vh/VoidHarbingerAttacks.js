@@ -32,7 +32,7 @@ function teleBand(B,y,dir,dur,delay=0){const L=2*(A.XB+6),H=2.6;
 
 /* ---------- 1 · WINGSTORM ANNIHILATION ---------- */
 function blade(B,x,y,a,sp,home,col,size=1.15){const m=FX.blade(col,size);m.position.set(x,y,2);const tg=B.target();
-  const h={x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,ht:home,life:5,m,sp,spin:Math.random()*TAU,u(dt){this.life-=dt;
+  const h={x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,ht:home,life:9,m,sp,spin:Math.random()*TAU,u(dt){this.life-=dt;
     if(this.ht>0&&tg&&tg.alive){this.ht-=dt;const cur=Math.atan2(this.vy,this.vx),want=Math.atan2(tg.y-this.y,tg.x-this.x);let d=want-cur;while(d>PI)d-=TAU;while(d<-PI)d+=TAU;const na=cur+clamp(d,-2.4*dt,2.4*dt);this.vx=Math.cos(na)*this.sp;this.vy=Math.sin(na)*this.sp}
     this.x+=this.vx*dt;this.y+=this.vy*dt;this.spin+=dt*9;m.position.set(this.x,this.y,2);m.rotation.z=Math.atan2(this.vy,this.vx)+Math.sin(this.spin)*.12;
     const d=m.userData;d.gl.material.opacity=.55+.25*Math.sin(this.spin*2);

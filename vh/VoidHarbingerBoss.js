@@ -173,7 +173,7 @@ VH.update=(e,dt)=>{if(!B||B.e!==e){e.y=60;return}
     const lv=A.players.reduce((a,p)=>a+(p.lives||0),0);if(B.lv!=null&&lv<B.lv&&B.time-(B.tauntT||-99)>14){B.tauntT=B.time;const k=Math.random()<.5?'taunt0':'taunt1';setTimeout(()=>{if(B&&!B.dying&&VH.Audio.voice(k))UI.sub(k==='taunt0'?'Pathetic.':'You only delay the inevitable.',2.6)},500)}B.lv=lv;
     VH.Phases.check(B)}
   B.lastHp=e.hp;
-  {const bb=A.$('bossb');if(bb){const w=Math.max(0,Math.min(100,e.hp/e.max*100)).toFixed(1)+'%';if(bb.style.width!==w)bb.style.width=w}}
+  {if(A.bossHP)A.bossHP(e)}
   // body: position, banking, bob in time with the wings
   if(!B.intro){const vx=B.vel.x;B.holder.position.set(e.x,e.y-CH.y+Math.sin(tt*1.25+Math.PI)*.2,-CH.z);
     const p=B.target(),look=p?clamp((p.x-e.x)*.012,-.18,.18):0;

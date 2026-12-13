@@ -33,7 +33,7 @@ function crescent(B,x,y,a,sp,curve,size=1){const m=E().crescent(size);m.position
   const h={x,y,a,t:0,u(dt){this.t+=dt;this.a+=curve*dt;this.x+=Math.cos(this.a)*sp*dt;this.y+=Math.sin(this.a)*sp*dt;m.position.set(this.x,this.y,2);m.rotation.z=this.a;
     if(Math.random()<.7)FX.p({x:this.x,y:this.y,z:1.8,vx:-Math.cos(this.a)*3,vy:-Math.sin(this.a)*3,c:Math.random()<.5?C.pink:C.void,s:.5*size,s1:0,life:.3});
     if(NB.hitP(p=>Math.hypot(p.x-this.x,p.y-this.y)<1.05*size)){E().burst(this.x,this.y,1.5,10);return false}
-    return !(this.y<A().YB-3||Math.abs(this.x)>A().XB+5||this.y>A().YT+6||this.t>5)},kill(){FX.kill(m)}};B.hz.push(h);return h}
+    return !(this.y<A().YB-3||Math.abs(this.x)>A().XB+5||this.y>A().YT+6||this.t>10)},kill(){FX.kill(m)}};B.hz.push(h);return h}
 AT.rift={kind:'target',cd:4.5,start(B,o){const tg=B.target(),mir=tg?tg.x<B.e.x:false,s=mir?'R':'L';B.an.play('rift',{speed:B.spd,mirror:mir});X().charge(.75);let t=0,cut=false;
   return {update(dt){t+=dt*B.spd;const U=B.U,h=B.wp('hand'+s);U.uB.value=t<.8?Math.min(3.2,t*4):Math.max(0,3.2-(t-.9)*3);if(t<.8)FX.charge(h.x,h.y,h.z+1,C.pink,2,3,.35,.35);
     if(!this.tl&&t>=.3){this.tl=1;const p=B.target();const a=p?Math.atan2(p.y-h.y,p.x-h.x):-PI/2;FX.teleSector(B.hz,h.x,h.y,a,.85,22,.5,C.pink,C.void)}

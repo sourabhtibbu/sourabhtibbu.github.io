@@ -8,6 +8,8 @@ const PS=window.PS={};let A=null;const T=THREE,PI=Math.PI,TAU=PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const S=()=>window.NB&&NB.Snd;
 PS.bind=a=>{A=a};
+/* ability upgrade levels (0..3) bought for this ship on its own upgrade page; v picks the value for that level */
+const AL=(p,i)=>{try{return window.NSAB?Math.max(0,Math.min(3,+NSAB(p.prem,i)||0)):0}catch(e){return 0}},AV=(p,i,v)=>v[AL(p,i)];
 const COL={ice:0x7fe4ff,frost:0xd8f8ff,cyan:0x2fe6ff,fire:0xff5a14,flame:0xffa42a,ember:0xffd36a,red:0xff2b2b,void:0xa040ff,violet:0x6a1cff,pink:0xff4fd8,
   emerald:0x39ff9a,gold:0xffc23d,sun:0xfff1a8,amber:0xff9d1c,white:0xffffff};
 
@@ -126,7 +128,7 @@ function init(p){const d=DEF[p.prem];p.ps={id:p.prem,d,cd:{sec:2,u1:0,u2:3},ult:
 function glowShip(p,k){const ps=p.ps;if(!ps.mats)return;ps.mats.forEach(m=>{m.emissiveIntensity=(m.userData.e0||1)*(1+k*2.2)})}
 
 /* ---------- PRIMARY WEAPONS (replace the default blaster for premium ships) ---------- */
-PS.fire=(p,rm,q)=>{if(!p.ps||p.ps.id!==p.prem)init(p);const id=p.prem,L=p.lvl,x=p.x,y=p.y+1.5,s=S(),K=p.pw||1,od=p.ps.od>0?.65:1;q=q||1;
+PS.fire=(p,rm,q)=>{if(!p.ps||p.ps.id!==p.prem)init(p);const id=p.prem,L=p.lvl,x=p.x,y=p.y+1.5,s=S(),K=(p.pw||1)*(p.cdm||1),od=p.ps.od>0?.65:1;q=q||1;
   if(id==='frostblade'){const n=Math.min(L,4);for(let i=0;i<n;i++){const o=i-(n-1)/2;proj({x:x+o*.6,y,vx:o*1.2,vy:34,col:COL.ice,look:'bolt',size:1.15,len:1.6,dmg:1.15*K,p,slow:1.1,tr:COL.cyan,trS:.7,trL:.18,
       onHit:(sh,e)=>{flash(sh.x,sh.y,COL.ice,2.6,.25);A.burst(sh.x,sh.y,COL.frost,4,6);area(sh.x,sh.y,1.3,.4*K,p,{slow:1,cap:.004})}})}
     p.fireT=.15*rm;if(s&&q>.5){s.osc('triangle',1500,900,.09,.05,{lp:5000});s.noise(.06,.05,{type:'highpass',f0:4000})}}
@@ -146,47 +148,47 @@ PS.fire=(p,rm,q)=>{if(!p.ps||p.ps.id!==p.prem)init(p);const id=p.prem,L=p.lvl,x=
 
 /* ---------- SECONDARY WEAPONS ---------- */
 function secondary(p){const ps=p.ps,id=p.prem,s=S(),K=p.pw||1;
-  if(id==='frostblade'){ps.cd.sec=4.5;for(let i=0;i<5;i++){const a=(i-2)*.32;proj({x:p.x,y:p.y+1,vx:Math.sin(a)*14,vy:Math.cos(a)*14,col:COL.frost,look:'shard',size:1,dmg:1.6*K,p,home:1,turn:6,slow:1.6,tr:COL.ice,trS:.6,trL:.25,life:2.6,
+  if(id==='frostblade'){ps.cd.sec=AV(p,0,[4.5,4,3.6,3.2]);const nS=AV(p,0,[5,6,6,7]);for(let i=0;i<nS;i++){const a=(i-(nS-1)/2)*1.28/(nS-1);proj({x:p.x,y:p.y+1,vx:Math.sin(a)*14,vy:Math.cos(a)*14,col:COL.frost,look:'shard',size:1,dmg:1.6*K,p,home:1,turn:6,slow:1.6,tr:COL.ice,trS:.6,trL:.25,life:2.6,
       onHit:(sh)=>{A.burst(sh.x,sh.y,COL.frost,5,6);flash(sh.x,sh.y,COL.ice,2.2,.2)}})}if(s){[0,.04,.08].forEach(d=>s.osc('sine',2600,1700,.15,.03,{dl:d}))}}
-  else if(id==='infernox'){ps.cd.sec=3.6;const n=p.lvl>=4?6:4;for(let i=0;i<n;i++){const sg=i%2?1:-1,a=sg*(.5+Math.floor(i/2)*.25);
+  else if(id==='infernox'){ps.cd.sec=AV(p,0,[3.6,3.3,3,2.7]);const n=p.lvl>=4?6:4;for(let i=0;i<n;i++){const sg=i%2?1:-1,a=sg*(.5+Math.floor(i/2)*.25);
       proj({x:p.x+sg*.8,y:p.y,vx:Math.sin(a)*9,vy:Math.cos(a)*9,col:COL.flame,look:'shard',size:1.1,dmg:2.2*K,p,home:1,homeDelay:.15,turn:5,vmax:24,life:3,tr:COL.fire,trS:1.1,trL:.35,trI:.02,
       onHit:(sh)=>{flash(sh.x,sh.y,COL.flame,5,.35);ring(sh.x,sh.y,COL.fire,3.2,.35);A.burst(sh.x,sh.y,COL.ember,10,9);area(sh.x,sh.y,2.2,1.5*K,p,{cap:.006,burn:2})}})}
     if(s){s.samp('rocket',.5,1.3);s.noise(.5,.12,{f0:300,f1:2000,q:1})}}
-  else if(id==='voidstalker'){ps.cd.sec=9;const c=cluster(p);rift(p,clamp(c.x,-A.XB+3,A.XB-3),clamp(c.y,p.y+4,A.YT-2),4.5,2.5,3.2*K,5*K,COL.void,COL.pink)}
-  else if(id==='celestialprime'){ps.cd.sec=5;const tg=strongest();if(tg){beam(p,COL.gold,1.3,.75,()=>live(tg)?tg:null,16*K,{L:40});if(s){s.osc('sawtooth',220,440,.7,.06,{lp:2500});s.osc('sine',880,880,.7,.03,{trem:16})}}}
-  else if(id==='harbship'){ps.cd.sec=3.2;const n=6;for(let i=0;i<n;i++){const o=i-(n-1)/2,col=i%2?COL.emerald:COL.void;
+  else if(id==='voidstalker'){ps.cd.sec=9;const c=cluster(p);rift(p,clamp(c.x,-A.XB+3,A.XB-3),clamp(c.y,p.y+4,A.YT-2),AV(p,0,[4.5,5.2,5.9,6.6]),2.5,3.2*K,5*K,COL.void,COL.pink)}
+  else if(id==='celestialprime'){ps.cd.sec=AV(p,0,[5,4.5,4,3.5]);const tg=strongest();if(tg){beam(p,COL.gold,1.3,.75,()=>live(tg)?tg:null,16*K,{L:40});if(s){s.osc('sawtooth',220,440,.7,.06,{lp:2500});s.osc('sine',880,880,.7,.03,{trem:16})}}}
+  else if(id==='harbship'){ps.cd.sec=3.2;const n=AV(p,0,[6,7,8,9]);for(let i=0;i<n;i++){const o=i-(n-1)/2,col=i%2?COL.emerald:COL.void;
       proj({x:p.x+o*.7,y:p.y-.4-Math.abs(o)*.35,vx:o*2.6,vy:12,col,look:'cres',size:.8,dmg:1.4*K,p,home:1,homeDelay:.25+Math.abs(o)*.05,turn:6,life:3,tr:col,trS:.8,trL:.3,trI:.025,
       onHit:(sh)=>{ring(sh.x,sh.y,col,2,.25)}})}const h=holo(p,COL.void,.5,.4);if(s){s.osc('sine',300,1200,.25,.05);s.noise(.2,.05,{f0:3000,f1:900})}}}
 
 /* ---------- DEFENCE: shields and phase shifts (called from hurt) ---------- */
 PS.absorb=p=>{const ps=p.ps;if(!ps||ps.id!==p.prem||!st())return false;const s=S();
-  if((p.prem==='frostblade'||p.prem==='celestialprime')&&ps.shield>0){ps.shield--;ps.shieldT=p.prem==='frostblade'?16:20;ps.shHit=1;p.inv=Math.max(p.inv,.6);
+  if((p.prem==='frostblade'||p.prem==='celestialprime')&&ps.shield>0){ps.shield--;ps.shieldT=p.prem==='frostblade'?AV(p,1,[16,14,12,10]):20*AV(p,1,[12,10.5,9,7.5])/12;ps.shHit=1;p.inv=Math.max(p.inv,.6);
     if(p.prem==='frostblade'){flash(p.x,p.y,COL.ice,7,.4);for(let i=0;i<12;i++){const a=i/12*TAU;proj({x:p.x,y:p.y,vx:Math.cos(a)*16,vy:Math.sin(a)*16,col:COL.frost,look:'shard',size:.7,dmg:1.2,p,life:.45,slow:1.5})}
       clearShots(p.x,p.y,4,COL.frost);if(s){s.noise(.4,.3,{type:'highpass',f0:5000,f1:2000});[0,.03,.06,.1].forEach(d=>s.osc('sine',2600+d*4000,1800,.25,.04,{dl:d}))}A.say(p.x,p.y+2.2,'Glacial Shield!','#bff4ff',15)}
     else{flash(p.x,p.y,COL.gold,6,.35);if(s){s.osc('sine',1300,900,.2,.06);s.samp('shield',.6,.8)}A.say(p.x,p.y+2.2,ps.shield?'Aegis holding!':'Aegis broken!','#ffe08a',15)}
     return true}
-  if((p.prem==='voidstalker'||p.prem==='harbship')&&ps.cd.u1<=0){ps.cd.u1=p.prem==='harbship'?9:10;phase(p);return true}
+  if((p.prem==='voidstalker'||p.prem==='harbship')&&ps.cd.u1<=0){ps.cd.u1=p.prem==='harbship'?AV(p,2,[9,8,7,6]):AV(p,1,[10,9,8,7]);phase(p);return true}
   return false};
 function phase(p){const s=S(),ox=p.x,oy=p.y;for(let i=0;i<3;i++){const h=holo(p,i%2?COL.pink:COL.void,.55-i*.12,.5+i*.15);if(h){h.x=ox-(i)*.0;h.y=oy-i*.5}}
   const side=Math.abs(p.x-5)<Math.abs(p.x+5)?-1:1,nx=clamp(p.x+side*5.5,-A.XB+1,A.XB-1);p.x=nx;p.inv=Math.max(p.inv,.9);
   ring(ox,oy,COL.void,4.5,.4);ring(nx,p.y,COL.pink,3.5,.35);flash(nx,p.y,COL.void,5,.3);clearShots(ox,oy,2.5,COL.void);if(s){s.osc('sine',900,90,.25,.1);s.osc('sine',90,1100,.22,.08,{dl:.12});s.noise(.25,.15,{f0:4000,f1:300,q:2})}
   A.say(nx,p.y+2.2,p.prem==='harbship'?'Phase Shift!':'Phantom Shift!','#e3b6ff',15);
-  if(p.prem==='voidstalker')setTimeout(()=>{if(!st())return;flash(ox,oy,COL.pink,7,.35);ring(ox,oy,COL.void,5,.35);area(ox,oy,3.5,4*(p.pw||1),p,{cap:.006});clearShots(ox,oy,3.5,COL.void);const s2=S();s2&&s2.samp('boom',.4,1.5)},350)}
+  if(p.prem==='voidstalker')setTimeout(()=>{if(!st())return;flash(ox,oy,COL.pink,7,.35);ring(ox,oy,COL.void,5,.35);area(ox,oy,3.5,AV(p,2,[4,5,6,7])*(p.pw||1),p,{cap:.006});clearShots(ox,oy,3.5,COL.void);const s2=S();s2&&s2.samp('boom',.4,1.5)},350)}
 
 /* ---------- UTILITIES (automatic) ---------- */
 function utilities(p,dt){const ps=p.ps,id=p.prem,s=S(),K=p.pw||1;
   if(id==='frostblade'){if(ps.shield<1&&(ps.shieldT-=dt)<=0){ps.shield=1;A.say(p.x,p.y+2.2,'Shield restored','#bff4ff',13);s&&s.osc('sine',800,1600,.3,.04)}
-    if(ps.cd.u2<=0&&(enemiesNear(p,8)||shotsNear(p,4.5))){ps.cd.u2=8;nova(p,9,4*K,COL.ice,COL.frost,2.5)}}
-  if(id==='celestialprime'){if(ps.shield<2&&(ps.shieldT-=dt)<=0){ps.shield++;ps.shieldT=12;s&&s.osc('sine',600,1200,.3,.04)}
+    if(ps.cd.u2<=0&&(enemiesNear(p,8)||shotsNear(p,4.5))){ps.cd.u2=8;nova(p,AV(p,2,[9,10,11,12]),4*K,COL.ice,COL.frost,AV(p,2,[2.5,3,3.5,4]))}}
+  if(id==='celestialprime'){if(ps.shield<2&&(ps.shieldT-=dt)<=0){ps.shield++;ps.shieldT=AV(p,1,[12,10.5,9,7.5]);s&&s.osc('sine',600,1200,.3,.04)}
     if(ps.cd.u2<=0&&(enemiesNear(p,6.5)||shotsNear(p,4))){ps.cd.u2=9;titan(p)}}
-  if(id==='infernox'){if(ps.cd.u1<=0&&A.enemies.filter(live).length>=3){ps.cd.u1=16;ps.od=5;ps.sp0=p.sp;p.sp=ps.sp0*1.3;A.say(p.x,p.y+2.2,'Flame Overdrive!','#ffb066',15);if(s){s.noise(.6,.15,{f0:300,f1:3000,q:1});s.osc('sawtooth',80,240,.5,.06,{lp:800})}}
+  if(id==='infernox'){if(ps.cd.u1<=0&&A.enemies.filter(live).length>=3){ps.cd.u1=16;ps.od=AV(p,1,[5,6,7,8]);ps.sp0=p.sp;p.sp=ps.sp0*1.3;A.say(p.x,p.y+2.2,'Flame Overdrive!','#ffb066',15);if(s){s.noise(.6,.15,{f0:300,f1:3000,q:1});s.osc('sawtooth',80,240,.5,.06,{lp:800})}}
     if(ps.od>0){ps.od-=dt;if(Math.random()<.7)trail(p.x+rnd(-1,1),p.y+rnd(-1,1),Math.random()<.5?COL.flame:COL.fire,1.2,-3,.35);if(ps.od<=0)p.sp=ps.sp0}
-    if(ps.cd.u2<=0&&shotsNear(p,2.4)){ps.cd.u2=6;const n=clearShots(p.x,p.y,3.6,COL.ember);flash(p.x,p.y,COL.flame,6,.3);ring(p.x,p.y,COL.fire,4,.3);if(s)s.noise(.3,.15,{f0:2000,f1:400});A.say(p.x,p.y+2.2,'Ember Ward','#ffb066',13)}}
-  if(id==='harbship'&&ps.cd.u2<=0&&A.enemies.some(e=>live(e)&&e.y>p.y+3)){ps.cd.u2=11;const c=cluster(p);rift(p,clamp(c.x,-A.XB+3,A.XB-3),clamp(c.y,p.y+4,A.YT-2),5.2,3,3.6*K,6*K,COL.void,COL.emerald)}}
+    if(ps.cd.u2<=0&&shotsNear(p,2.4)){ps.cd.u2=6;const n=clearShots(p.x,p.y,AV(p,2,[3.6,4.2,4.8,5.4]),COL.ember);flash(p.x,p.y,COL.flame,6,.3);ring(p.x,p.y,COL.fire,4,.3);if(s)s.noise(.3,.15,{f0:2000,f1:400});A.say(p.x,p.y+2.2,'Ember Ward','#ffb066',13)}}
+  if(id==='harbship'&&ps.cd.u2<=0&&A.enemies.some(e=>live(e)&&e.y>p.y+3)){ps.cd.u2=AV(p,1,[11,10,9,8]);const c=cluster(p);rift(p,clamp(c.x,-A.XB+3,A.XB-3),clamp(c.y,p.y+4,A.YT-2),5.2,3,3.6*K,6*K,COL.void,COL.emerald)}}
 function nova(p,R,d,c1,c2,slow){const set=new Set();let r=1;const s=S();if(s){s.noise(.5,.2,{type:'highpass',f0:6000,f1:1500});s.osc('sine',1800,400,.4,.06)}
   ring(p.x,p.y,c1,R*1.4,.5);flash(p.x,p.y,c2,R*1.2,.4);const iv=setInterval(()=>{r+=R/6;area(p.x,p.y,r,d,p,{slow,cap:.006,set});clearShots(p.x,p.y,r,c2);if(r>=R)clearInterval(iv)},40);A.burst(p.x,p.y,c2,14,10)}
-function titan(p){const s=S(),x=p.x,y=p.y,K=p.pw||1;flash(x,y,COL.gold,4,.4);setTimeout(()=>{if(!st())return;ring(x,y,COL.gold,14,.55);ring(x,y,COL.sun,10,.45);flash(x,y,COL.sun,10,.35);A.shake=Math.max(A.shake,.6);
-    area(x,y,10,5*K,p,{cap:.006});clearShots(x,y,10,COL.gold);for(const e of A.enemies)if(live(e)&&!boss(e)){const dx=e.x-x,dy=e.y-y,d=Math.hypot(dx,dy);if(d<10&&d>.1){e.x+=dx/d*2.5;e.y+=dy/d*2.5}}
+function titan(p){const s=S(),x=p.x,y=p.y,K=p.pw||1,TR=AV(p,2,[10,11,12,13]),tk=TR/10;flash(x,y,COL.gold,4,.4);setTimeout(()=>{if(!st())return;ring(x,y,COL.gold,14*tk,.55);ring(x,y,COL.sun,10*tk,.45);flash(x,y,COL.sun,10*tk,.35);A.shake=Math.max(A.shake,.6);
+    area(x,y,TR,5*K,p,{cap:.006});clearShots(x,y,TR,COL.gold);for(const e of A.enemies)if(live(e)&&!boss(e)){const dx=e.x-x,dy=e.y-y,d=Math.hypot(dx,dy);if(d<TR&&d>.1){e.x+=dx/d*2.5;e.y+=dy/d*2.5}}
     if(s){s.samp('boom',.7,.7);s.sub&&s.sub(80,30,.6,.4)}},350)}
 
 /* ---------- ULTIMATES ---------- */

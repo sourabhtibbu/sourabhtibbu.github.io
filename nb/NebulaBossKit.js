@@ -343,7 +343,7 @@ NB.update=(e,dt)=>{if(!B||B.e!==e){e.y=60;return}B.time+=dt;if(!B.model){e.y=60;
     if((B.pdT-=dt)<=0){B.pdT=30;A.dropPU((Math.random()-.5)*20,A.YT+2)}
     const lv=A.players.reduce((a,p)=>a+(p.lives||0),0);if(B.lv!=null&&lv<B.lv&&B.time-B.tauntT>16&&def.taunts){B.tauntT=B.time;const t=def.taunts[Math.floor(Math.random()*def.taunts.length)];setTimeout(()=>{if(B&&!B.dying)B.say(t[0],t[1],2.6)},500)}B.lv=lv;
     phaseCheck(B)}
-  B.lastHp=e.hp;{const bb=A.$('bossb');if(bb){const w=clamp(e.hp/e.max*100,0,100).toFixed(1)+'%';if(bb.style.width!==w)bb.style.width=w}}
+  B.lastHp=e.hp;{if(A.bossHP)A.bossHP(e)}
   if(!B.intro)def.ai.pose(B,dt);
   if(def.everyFrame)def.everyFrame(B,dt);
   an.update(dt);B.holder.updateMatrixWorld(true);B.pos.copy(B.wp(def.chestBone||'chest'));
