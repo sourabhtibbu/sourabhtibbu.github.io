@@ -2448,7 +2448,9 @@ function banner(a,b,dur=2.2){$('btitle').textContent=a;$('bsub').textContent=b;$
 function bossPct(hp,max){if(!(max>0)||!(hp>0))return'0.00%';if(hp>=max)return'100.00%';let v=Math.floor(hp/max*10000+1e-7)/100;if(v<.01)v=.01;if(v>99.99)v=99.99;return v.toFixed(2)+'%'}
 function bossHP(e){if(!e||!e.max)return;const r=Math.max(0,Math.min(1,e.hp/e.max)),w=(r*100).toFixed(3)+'%',B=$('bossb');if(!B)return;
   if(B.style.width!==w){B.style.width=w;$('bossg').style.width=w}const tx=bossPct(e.hp,e.max),P=$('bossp');if(P.textContent!==tx){P.textContent=tx;$('boss').setAttribute('aria-valuenow',tx.slice(0,-1))}$('boss').classList.toggle('low',r<.25&&r>0)}
-function bossBar(on,name){$('boss').style.display=on?'flex':'none';if(on){const B=$('bossb'),G=$('bossg');if(B&&G){G.style.transition='none';B.style.width=G.style.width='100%';$('bossp').textContent='100.00%';$('boss').classList.remove('low');void G.offsetWidth;G.style.transition=''}}$('bossn').style.display=on?'block':'none';if(name)$('bossn').textContent=name}
+function bossBar(on,name){$('boss').style.display=on?'flex':'none';if(on){const B=$('bossb'),G=$('bossg');if(B&&G){G.style.transition='none';B.style.width=G.style.width='100%';$('bossp').textContent='100.00%';$('boss').classList.remove('low');void G.offsetWidth;G.style.transition=''}}$('bossn').style.display=on?'block':'none';if(name)$('bossn').textContent=name;bossPlace();clearInterval(bossPlace.t);if(on)bossPlace.t=setInterval(bossPlace,400)}
+/* wide screens: boss name and HP meter sit under the level text, never on top of it */
+function bossPlace(){const n=$('bossn'),b=$('boss'),m=document.querySelector('.hud .mid');if(!n||!b||!m)return;n.style.top=b.style.top='';if(innerWidth<=520||b.style.display==='none')return;const r=m.getBoundingClientRect();let y=Math.round(r.bottom)+4;if(getComputedStyle(n).display!=='none'){n.style.top=y+'px';y+=n.offsetHeight+4}b.style.top=y+'px'}
 
 /* ---------- save / continue ---------- */
 let slot=Math.max(1,Math.min(3,+LS.get('nebulaSlot',1)||1)),slotsKind='load',delArm=0;
