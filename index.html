@@ -2734,7 +2734,7 @@ function bossGlbSwap(e){const id=e.def.id,b=e.m,k='boss_'+id;if(!e||e.dead||boss
   b.children.forEach(c=>{if(c!==e.aura&&c!==e.shieldM)c.visible=false});const {m,mats}=cloneModel(k);m.scale.setScalar(2.35);m.rotation.x=.4;m.position.y=-.6;b.add(m);
   Object.assign(b.userData,{mats,glb:m,fl:0,bs:2.35,by:-.6});e.glbMats=mats;e.acc=[];burst(e.x,e.y,e.def.col,24,10)}
 function spawnBoss(def){
-  const s=(mode==='survival'?Math.min(2.4*modeMul,diff):diff)*(players.length>1?1.3:1)*(def.id==='overmind'?2.0:def.vh?3.2:def.nb?(def.hpMul||1):1)*(mode==='campaign'?1+Math.floor((level-1)/5)*.03:1);
+  const s=(mode==='survival'?Math.min(2.4*modeMul,diff):diff)*(players.length>1?1.3:1)*(def.id==='overmind'?1.2:def.vh?3.2:def.nb?(def.hpMul||1):1)*(mode==='campaign'?1+Math.floor((level-1)/5)*.03:1);
   boss=addEnemy({type:'boss',boss:1,def,x:0,y:YT+12,hp:Math.round(260*s),col:def.col,s:3.2,eyes:def.eyes,pts:def.vh?100000:def.nb?(def.pts||8000):def.id==='overmind'?50000:5000,t1:2,t2:4,t3:6,phase:1,acc:[],cur:'queen',swT:8});
   const b=boss.m,id=def.id;dreadT=3.2;
   if(def.vh){VH.spawn(boss);return}
@@ -3436,18 +3436,18 @@ function omStage(e,dt){const P=e.omP;
   if(!e.stg)return false;const p=e.omP;
   if(e.stg===1&&e.hp<e.max*.3){e.stg=2;e.t5=14;dreadT=4;shake=2;banner('LAST BREATH',(inv.torch>0?'The lights go out. Use your Torch!':'The lights go out. Stay alive.'),3);if(inv.torch>0&&boostList().includes('torch')){boostSel='torch';boostKey='';updBoost()}rageSting();goreBurst(e.x,e.y,40,true);bloodSplat(.6);document.body.classList.add('dark');
     setTimeout(()=>{if(boss===e){bvT=0;say(e.x,e.y-4,'I CAN HEAR YOUR HEART.','#ff4a4a',22);bVoice('overmind','I CAN HEAR YOUR HEART.')}},1200)}
-  const S=e.stg===2?1.3:1.0,sp=Math.min(diff,3)*S;e.jaw=Math.max(0,(e.jaw||0)-dt);
+  const S=e.stg===2?1.3:1.0,sp=Math.min(diff,3)*S*.7;/* Dec 2026: 40% easier (HP x0.6, attacks ~30% slower) */e.jaw=Math.max(0,(e.jaw||0)-dt);
   if(p.maw){p.maw.scale.setScalar(1+e.jaw*.35+Math.sin(t*3)*.04);p.gul.scale.setScalar(1.4+e.jaw*3);p.teeth.forEach((q,i)=>q.scale.y=1+Math.sin(t*9+i)*.15);
     p.eyes.forEach((E,i)=>{const bl=(Math.sin(t*1.3+i*2.1)>.97)?.1:1;E.scale.set(1,bl,1);const tp=near(e.x,e.y);E.rotation.set(-(tp.y-e.y)*.02,(tp.x-e.x)*.03,0)});
     p.ten.forEach((T,i)=>{T.rotation.z+=Math.sin(t*2.2+i)*dt*.8;T.children.forEach((c,k)=>c.position.x=Math.sin(t*3+i+k*.6)*k*.06*(e.stg===2?2:1))})}
   if(SET.gore&&Math.random()<dt*(e.stg===2?14:8)){const f=glow(0x7a0010,rnd(.4,.8),true);f.material.blending=THREE.NormalBlending;f.position.set(e.x+rnd(-2.4,2.4),e.y-rnd(.5,2),.5);scene.add(f);fx.push({m:f,own:1,life:1.6,max:1.6,g:-1,vy:-6,kind:'trail'})}
   e.x+=(Math.sin(t*.45)*(e.stg===2?9:6)-e.x)*Math.min(1,dt*1.3);e.y+=(YT-5+Math.sin(t*.9)*1.2-e.y)*Math.min(1,dt*1.3);
-  if(e.stg===2){players.forEach(q=>{if(q.alive){q.x+=Math.sign(e.x-q.x)*dt*.6*Math.min(1,Math.abs(e.x-q.x)/3)}});const tp=near(e.x,e.y);if(tp){const[sx,sy]=toScreen(tp.x,tp.y);const dk=$('dark');dk.style.setProperty('--px',sx+'px');dk.style.setProperty('--py',sy+'px')}}
+  if(e.stg===2){players.forEach(q=>{if(q.alive){q.x+=Math.sign(e.x-q.x)*dt*.4*Math.min(1,Math.abs(e.x-q.x)/3)}});const tp=near(e.x,e.y);if(tp){const[sx,sy]=toScreen(tp.x,tp.y);const dk=$('dark');dk.style.setProperty('--px',sx+'px');dk.style.setProperty('--py',sy+'px')}}
   if((e.t1-=dt)<=0){e.t1=4.6/sp;e.jaw=1.3;ringFx(e.x,e.y-1,0xff2020,12,.6);shake=Math.max(shake,1);
     for(let k=0;k<2;k++)nbLater(e,250+k*300,()=>nbRing(e.x,e.y-.6,14,5.5+k,k*.22))}
   if((e.t2-=dt)<=0){e.t2=5.2/sp;const tp=near(e.x,e.y),xs=[tp.x,tp.x+(Math.random()<.5?-6:6)];if((e.sayN=(e.sayN||0)+1)%3===1)say(e.x,e.y+3,'THE EYES SEE YOU','#ff6a6a',17);xs.forEach((x,i)=>nbLater(e,i*220,()=>laser(Math.max(-XB,Math.min(XB,x)))))}
   if((e.t3-=dt)<=0){e.t3=3.4/sp;if(p.ten)p.ten.forEach((T,i)=>{if(i%2===(Math.floor(t)%2)){const a=T.rotation.z-Math.PI/2,x=e.x+T.position.x+Math.cos(a)*3.2,y=e.y+T.position.y+Math.sin(a)*3.2,v=aimAt(x,y,8);eShot(x,y,v[0],v[1])}});else nbFan(e.x,e.y-1,9,1.6,7)}
-  if((e.t4=(e.t4??6)-dt)<=0){e.t4=(e.stg===2?7.5:10)/Math.sqrt(sp);if((e.brN=(e.brN||0)+1)%2)banner('','Blood rain!',1);for(let i=0;i<10;i++)nbLater(e,i*90,()=>eShot(rnd(-XB,XB),YT+3,0,-7.5,0,1.1))}
+  if((e.t4=(e.t4??6)-dt)<=0){e.t4=(e.stg===2?7.5:10)/Math.sqrt(sp);if((e.brN=(e.brN||0)+1)%2)banner('','Blood rain!',1);for(let i=0;i<7;i++)nbLater(e,i*110,()=>eShot(rnd(-XB,XB),YT+3,0,-7.5,0,1.1))}
   if(e.stg===2&&(e.t5=(e.t5??4)-dt)<=0){e.t5=9;for(let i=0;i<2;i++)addEnemy({type:'grid',kind:'zoomer',hx:rnd(-10,10),hy:rnd(2,7),x:e.x,y:e.y,delay:0,dive:true,mode:'enter',hp:Math.ceil(2*diff),col:0x8c1a24,pts:120,s:.75});if(!e.ateSaid){e.ateSaid=1;say(e.x,e.y-3,'MY CHILDREN, EAT.','#ff4a4a',17);bvT=0;bVoice('overmind','MY CHILDREN... EAT.')}}
   return true}
 let P0=null;
@@ -5148,6 +5148,269 @@ const NSAPI=({get scene(){return scene},get camera(){return camera},renderer,get
   get boss(){return boss},get t(){return t},get state(){return state},get level(){return level},get diff(){return diff},get mode(){return mode},get studio(){return studio},
   get shake(){return shake},set shake(v){shake=v},get slowT(){return slowT},set slowT(v){slowT=v},get XB(){return XB},fieldHW,YT,get YB(){return Math.min(YB,YL)},get YF(){return YF},LOW:()=>LOW,touch,MOD,loadModel,loadBoss,
   hurt,burst,blast,glow,glowTex,hitSpark,banner,bossBar,bossHP,say,dropPU,dropItem,LS,$,SET,ringFx,impactSnd,bossShielded,get fx(){return fx},get eShots(){return eShots},get ac(){return ac},get sfxG(){return sfxG},get muted(){return muted},SFXB,duckM,rageSting});if(window.VH&&VH.bind)VH.bind(NSAPI);if(window.NB&&NB.bind)NB.bind(NSAPI);if(window.PS&&PS.bind)PS.bind(NSAPI);
+/* ===== features (daily challenge, events, upgrades, share) ===== */
+/* Nebula Swarm — Daily Challenge, weekly events, run upgrades, share card, near misses, "so close" retry, boss book records.
+   Loaded after the main game script; it hooks the game's own functions and never touches the campaign save while a daily run is on. */
+(function(){
+const NSX=window.NSX={};
+const LSG=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const LSS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const H=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PLAY_URL='https://sourabhtibbu.github.io';
+const dayN=()=>Math.floor(Date.now()/864e5);              // UTC day: every player gets the same challenge
+const rngOf=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const save=()=>{try{saveShop()}catch(e){}};
+const bossName=pi=>{try{return bossFor(pi).n}catch(e){return 'Boss'}};
+
+/* ---------- styles ---------- */
+const css=document.createElement('style');css.textContent=`
+.nsx{position:fixed;inset:0;z-index:84;display:grid;place-items:center;padding:14px;background:rgba(3,5,18,.8);backdrop-filter:blur(3px)}
+.nsx[hidden]{display:none}
+.nsxc{position:relative;width:min(480px,96vw);max-height:94vh;overflow:auto;padding:16px 14px 16px;text-align:center;color:#e8f4ff;font:700 14px Nunito,sans-serif;background:linear-gradient(180deg,rgba(14,22,50,.97),rgba(6,9,26,.98));border:1px solid var(--c,#39b8ff);box-shadow:0 0 30px color-mix(in srgb,var(--c,#39b8ff) 40%,transparent);clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px);animation:nsxIn .3s cubic-bezier(.2,1.3,.4,1)}
+@keyframes nsxIn{from{transform:scale(.86);opacity:0}}
+.nsxc h2{margin:2px 0 4px;font:400 clamp(22px,6.4vw,30px) Bungee,sans-serif;letter-spacing:.03em;background:linear-gradient(180deg,#fff2c2,#ffb300 55%,#ff7a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nsxc small.s{display:block;color:#9fd8ff;font-size:12px;margin-bottom:10px}
+.nsxx{position:absolute;top:8px;right:10px;width:34px;height:34px;border:0;background:rgba(255,255,255,.08);color:#fff;font-size:16px;border-radius:50%;cursor:pointer}
+.nsxbox{margin:8px 0;padding:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);border-radius:6px;text-align:left}
+.nsxbox b{color:#ffd86a}.nsxbox p{margin:4px 0;font-size:13px;color:#cfe3ff}
+.nsxtag{display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border-radius:10px;background:#ff3d81;color:#fff;font-size:11px}
+.nsxgo{width:100%;margin-top:8px}
+.nsxperks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 4px}
+.nsxp{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border:1px solid rgba(255,255,255,.18);border-radius:8px;background:rgba(255,255,255,.06);color:#fff;font:800 13px Nunito,sans-serif;cursor:pointer;transition:transform .15s,border-color .15s;animation:nsxIn .35s both}
+.nsxp:nth-child(2){animation-delay:.06s}.nsxp:nth-child(3){animation-delay:.12s}
+.nsxp:hover,.nsxp:focus-visible{transform:translateY(-3px);border-color:#ffd86a;outline:none}
+.nsxp i{font-style:normal;font-size:30px;line-height:1}.nsxp small{font-size:11px;font-weight:700;color:#bfe0ff;line-height:1.25}
+.nsxclose{display:block;margin:8px auto 0;padding:8px 12px;border-radius:8px;background:rgba(255,80,120,.14);border:1px solid rgba(255,80,120,.45);color:#ffd2de;font-size:13px}
+#nsxShare{margin-top:10px}
+`;document.head.appendChild(css);
+
+function modal(id,col){let m=document.getElementById(id);if(!m){m=document.createElement('div');m.id=id;m.className='nsx';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');document.body.appendChild(m)}m.style.setProperty('--c',col||'#39b8ff');m.hidden=false;return m}
+const closeM=id=>{const m=document.getElementById(id);if(m)m.hidden=true};
+
+/* ---------- weekly event: one boss family pays extra all week ---------- */
+const EVENTS=[
+  {n:'Dragon Week',ids:['wyrm','wdragon','rdragon','dragon'],col:'#ff6a2b',t:'Dragon bosses drop +500 coins and 2 diamonds'},
+  {n:'Alien Invasion Week',ids:['palien','galien','gazer','hive'],col:'#a66bff',t:'Alien bosses drop +500 coins and 2 diamonds'},
+  {n:'Titan Week',ids:['titan','golem','colossus','dreadnought'],col:'#ffc23d',t:'Giant bosses drop +500 coins and 2 diamonds'},
+  {n:'Abyss Week',ids:['kraken','warden','reaper','hydra'],col:'#3fd0ff',t:'Deep-space bosses drop +500 coins and 2 diamonds'},
+  {n:'Royal Week',ids:['queen','mantis','prism'],col:'#ff4fae',t:'Royal bosses drop +500 coins and 2 diamonds'}];
+const weekN=()=>Math.floor((dayN()+3)/7);
+NSX.event=()=>EVENTS[weekN()%EVENTS.length];
+const evEnds=()=>{const end=(weekN()+1)*7-3;const d=end-dayN();return d<=1?'ends today':`${d} days left`};
+
+/* ---------- daily challenge ---------- */
+const MODS=[
+  {k:'onelife',n:'One Life',t:'You only get one life. Rewards x1.5.',x:1.5},
+  {k:'rockets',n:'Rocket Rain',t:'Start with a full rocket bay.',x:1},
+  {k:'glass',n:'Glass Cannon',t:'Max weapon power, but only one life. Rewards x1.5.',x:1.5},
+  {k:'perk',n:'Lucky Start',t:'Pick an upgrade before the fight.',x:1},
+  {k:'coins',n:'Gold Rush',t:'Every coin you collect counts double.',x:1}];
+NSX.daily=()=>{const r=rngOf(dayN()*7919+11);const pi=1+Math.floor(r()*17);const mod=MODS[Math.floor(r()*MODS.length)];const wep=['red','green','blue'][Math.floor(r()*3)];return{d:dayN(),pi,level:pi*5+5,boss:bossName(pi),mod,wep}};
+const DREW={coins:800,gems:5};
+const dState=()=>{const s=LSG('nsxDaily',{});if(s.d!==dayN())return{d:dayN(),best:0,done:false,tries:0};return s};
+let DAILY=null;      // the challenge being played right now
+NSX.dailyOn=()=>!!DAILY;
+
+function dailyOpen(){
+  const D=NSX.daily(),st=dState(),ev=NSX.event();
+  const m=modal('nsxDailyM','#ffb300');
+  m.innerHTML=`<div class="nsxc"><button class="nsxx" aria-label="Close">✕</button>
+   <h2>Daily Challenge</h2><small class="s">Same challenge for every pilot today · new one at 05:30</small>
+   <div class="nsxbox"><b>Defeat the ${H(D.boss)}</b><p>Level ${D.level} · <span class="nsxtag">${H(D.mod.n)}</span></p><p>${H(D.mod.t)}</p>
+   <p>Reward for finishing: <b>${Math.round(DREW.coins*D.mod.x).toLocaleString()} coins + ${DREW.gems} diamonds</b>${st.done?' · <b>claimed today ✓</b>':''}</p>
+   <p>Your best today: <b>${(st.best||0).toLocaleString()}</b> points${st.tries?` · ${st.tries} ${st.tries>1?'tries':'try'}`:''}</p></div>
+   <div class="nsxbox" style="border-color:${ev.col}"><b style="color:${ev.col}">${H(ev.n)}</b> <small>(${evEnds()})</small><p>${H(ev.t)} in Campaign, Survival and the Daily Challenge.</p></div>
+   <button class="btn hero nsxgo" id="nsxDGo">${st.tries?'Try again':'Start challenge'}</button></div>`;
+  m.querySelector('.nsxx').onclick=()=>closeM('nsxDailyM');
+  m.onclick=e=>{if(e.target===m)closeM('nsxDailyM')};
+  m.querySelector('#nsxDGo').onclick=()=>{closeM('nsxDailyM');dailyStart()};
+}
+NSX.dailyOpen=dailyOpen;
+
+function dailyStart(){
+  const D=NSX.daily();DAILY={...D,coins0:0,won:false};
+  const st=dState();st.tries=(st.tries||0)+1;LSS('nsxDaily',st);
+  const one=D.mod.k==='onelife'||D.mod.k==='glass';
+  const sv={v:3,level:D.level,score:0,players:[{wep:D.wep,lvl:D.mod.k==='glass'?5:4,lives:one?1:3,bombs:D.mod.k==='rockets'?9:3,score:0,coins:0}]};
+  try{pm='solo'}catch(e){}
+  begin('campaign',sv);
+  const wait=setInterval(()=>{if(state==='play'&&players.length){clearInterval(wait);if(!DAILY)return;
+    banner('Daily Challenge',D.mod.n+' · defeat the '+D.boss,2.6);if(D.mod.k==='perk')setTimeout(()=>{if(DAILY&&state==='play')perkPick('Lucky Start')},1800)}},200);
+}
+
+function dailyEnd(won){
+  const D=DAILY;if(!D)return;DAILY=null;
+  const st=dState();const sc=Math.floor(score||0);let gotNew=sc>(st.best||0);if(gotNew)st.best=sc;
+  let rw='';
+  if(D.mod.k==='coins'&&runCoins>0){wallet+=runCoins;rw+=` Gold Rush doubled your ${runCoins.toLocaleString()} coins.`}
+  if(won&&!st.done){st.done=true;const c=Math.round(DREW.coins*D.mod.x);wallet+=c;gems+=DREW.gems;rw+=` Daily reward: +${c.toLocaleString()} coins and +${DREW.gems} diamonds!`}
+  else if(won)rw+=' You already claimed today\'s reward. This run still counts for your best score.';
+  LSS('nsxDaily',st);save();
+  const keepM=mode;mode='daily';try{hi.daily=Number.MAX_SAFE_INTEGER;if(typeof SB==='object'&&SB&&!SB.daily)SB.daily=[]}catch(e){}
+  NSX.lastDaily=true;
+  origGameOver(false);
+  setTimeout(()=>{mode=keepM;
+    $('otitle').textContent=won?'Challenge complete!':'Challenge failed';
+    $('otext').textContent=(won?`You defeated the ${D.boss} with ${sc.toLocaleString()} points.`:`The ${D.boss} won this time. ${sc.toLocaleString()} points.`)+rw+` Best today: ${(st.best||0).toLocaleString()}.`;
+    $('orank').textContent=gotNew&&sc>0?'New best for today!':'';$('nameRow').style.display='none';$('chalBtn').hidden=true;$('again').textContent='Try again';
+    shareSet(won?{t:`I beat today's Daily Challenge!`,s:`${D.boss} · ${D.mod.n} · ${sc.toLocaleString()} pts`}:null);
+  },1300);
+}
+
+/* ---------- run upgrades: pick 1 of 3 after every boss ---------- */
+const PERKS=[
+  {k:'rapid',i:'⚡',n:'Rapid Fire',t:'Your guns fire faster for the whole run'},
+  {k:'magnet',i:'🧲',n:'Coin Magnet',t:'Coins and power-ups fly to you'},
+  {k:'shield',i:'🛡️',n:'Auto Shield',t:'A free shield every 12 seconds'},
+  {k:'drone',i:'🤖',n:'Helper Drone',t:'A drone fights beside you'},
+  {k:'missile',i:'🚀',n:'Homing Missiles',t:'Missiles chase the nearest alien'},
+  {k:'double',i:'✨',n:'Score Doubler',t:'Every point counts twice'},
+  {k:'life',i:'❤️',n:'Extra Life',t:'+1 life right now',once:1},
+  {k:'bombs',i:'💥',n:'Rocket Pack',t:'+2 rockets right now',once:1},
+  {k:'power',i:'⬆️',n:'Weapon Power',t:'+1 weapon level right now',once:1}];
+let RUN={perks:[],shT:0};
+NSX.perks=()=>RUN.perks.slice();
+const BUFK={rapid:'rapid',magnet:'magnet',drone:'drone',missile:'missile',double:'double'};
+function perkApply(k){
+  RUN.perks.push(k);
+  (players||[]).forEach(p=>{if(!p||!p.alive)return;
+    if(k==='life')p.lives=Math.min(9,p.lives+1);
+    if(k==='bombs')p.bombs=Math.min(typeof MAXB!=='undefined'?MAXB:9,p.bombs+2);
+    if(k==='power')p.lvl=Math.min(5,p.lvl+1)});
+}
+let picking=false;
+function perkPick(title,after){
+  if(picking){after&&after();return}
+  const own=new Set(RUN.perks);const pool=PERKS.filter(p=>p.once||!own.has(p.k));
+  const r=Math.random,ch=[];while(ch.length<3&&pool.length){ch.push(pool.splice(Math.floor(r()*pool.length),1)[0])}
+  if(!ch.length){after&&after();return}
+  picking=true;const prev=state;if(state==='play')state='pause';
+  const m=modal('nsxPerkM','#ffd86a');
+  m.innerHTML=`<div class="nsxc"><h2>${H(title||'Choose an upgrade')}</h2><small class="s">Pick one. It lasts for the rest of this run.</small>
+    <div class="nsxperks">${ch.map((p,i)=>`<button class="nsxp" data-i="${i}"><i>${p.i}</i>${H(p.n)}<small>${H(p.t)}</small></button>`).join('')}</div>
+    ${RUN.perks.length?`<small class="s" style="margin:6px 0 0">Your upgrades: ${RUN.perks.map(k=>(PERKS.find(p=>p.k===k)||{}).i||'').join(' ')}</small>`:''}</div>`;
+  m.querySelectorAll('.nsxp').forEach(b=>b.onclick=()=>{const p=ch[+b.dataset.i];perkApply(p.k);try{tone(660,.12,'triangle',.06);tone(990,.18,'triangle',.05,1,.08)}catch(e){}
+    closeM('nsxPerkM');picking=false;if(state==='pause'&&prev==='play')state='play';try{const q=players[0];q&&say(q.x,q.y+2.4,p.n+'!','#ffd86a',19)}catch(e){}after&&after()});
+  setTimeout(()=>{const b=m.querySelector('.nsxp');b&&b.focus()},50);
+}
+NSX.perkPick=perkPick;
+function perkTick(dt){
+  if(!RUN.perks.length||state!=='play')return;
+  const has=k=>RUN.perks.includes(k);RUN.shT-=dt;
+  (players||[]).forEach(p=>{if(!p||!p.alive||!p.buf)return;
+    for(const k in BUFK)if(has(k)&&!(p.buf[BUFK[k]]>2))p.buf[BUFK[k]]=6;
+    if(has('shield')&&RUN.shT<=0&&!(p.buf.shield>0))p.buf.shield=8});
+  if(has('shield')&&RUN.shT<=0)RUN.shT=12;
+}
+
+/* ---------- boss book: wins, best time, no-damage wins ---------- */
+let BB={id:null,t0:0,lives:0,hurt:false};
+NSX.book=()=>LSG('nsxBook',{});
+function bookStart(){if(!boss||!boss.def)return;BB={id:boss.def.id,n:boss.def.n,t0:performance.now(),lives:livesNow(),hurt:false}}
+const livesNow=()=>(players||[]).reduce((a,p)=>a+(p.lives||0),0);
+function bookWin(e){
+  if(!e||!e.def)return null;const id=e.def.id;const b=NSX.book();const r=b[id]||{n:e.def.n,w:0,best:0,nd:false};
+  const secs=BB.id===id&&BB.t0?(performance.now()-BB.t0)/1000:0;const nd=BB.id===id&&!BB.hurt;
+  r.n=e.def.n;r.w++;if(secs>3&&(!r.best||secs<r.best))r.best=Math.round(secs*10)/10;if(nd)r.nd=true;b[id]=r;LSS('nsxBook',b);
+  BB={id:null};return{secs,nd,first:r.w===1}
+}
+
+/* ---------- share card ---------- */
+let SHARE=null;
+function shareSet(s){SHARE=s;const b=document.getElementById('nsxShare');if(b)b.hidden=!s}
+function cardImage(s){return new Promise(res=>{
+  const W=1080,Hh=1080,c=document.createElement('canvas');c.width=W;c.height=Hh;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,Hh);g.addColorStop(0,'#1a0b3d');g.addColorStop(.55,'#0a1233');g.addColorStop(1,'#04050f');x.fillStyle=g;x.fillRect(0,0,W,Hh);
+  const r=rngOf(42);for(let i=0;i<260;i++){x.fillStyle=`rgba(255,255,255,${.2+r()*.7})`;const z=r()*2.4;x.fillRect(r()*W,r()*Hh,z,z)}
+  [['#ff3d81',260,300,360],['#3fd0ff',840,760,420],['#a66bff',700,180,300]].forEach(([col,cx,cy,rad])=>{const q=x.createRadialGradient(cx,cy,0,cx,cy,rad);q.addColorStop(0,col+'55');q.addColorStop(1,col+'00');x.fillStyle=q;x.fillRect(0,0,W,Hh)});
+  const fin=()=>{
+    x.textAlign='center';x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=18;
+    x.font='400 92px Bungee, sans-serif';const tg=x.createLinearGradient(0,120,0,230);tg.addColorStop(0,'#fff2c2');tg.addColorStop(.6,'#ffb300');tg.addColorStop(1,'#ff7a00');x.fillStyle=tg;x.fillText('NEBULA SWARM',W/2,200);
+    x.font='900 66px Nunito, sans-serif';x.fillStyle='#ffffff';wrap(x,s.t,W/2,620,940,76);
+    x.font='800 44px Nunito, sans-serif';x.fillStyle='#9fd8ff';x.fillText(s.s,W/2,800);
+    x.font='900 46px Nunito, sans-serif';x.fillStyle='#ffd86a';x.fillText('Can you beat it? Play free:',W/2,925);
+    x.font='800 40px Nunito, sans-serif';x.fillStyle='#ffffff';x.fillText(PLAY_URL.replace('https://',''),W/2,985);
+    c.toBlob(b=>res(b),'image/png')};
+  const im=new Image();im.onload=()=>{x.drawImage(im,W/2-120,245,240,240);fin()};im.onerror=fin;im.src='icons/icon-512.png';
+})}
+function wrap(x,t,cx,y,w,lh){const ws=String(t).split(' ');let line='',lines=[];for(const wd of ws){const tt=line?line+' '+wd:wd;if(x.measureText(tt).width>w&&line){lines.push(line);line=wd}else line=tt}lines.push(line);const y0=y-(lines.length-1)*lh/2;lines.forEach((l,i)=>x.fillText(l,cx,y0+i*lh))}
+NSX.cardImage=cardImage;
+async function shareNow(){
+  if(!SHARE)return;const text=`${SHARE.t} ${SHARE.s}. Can you beat it? Play Nebula Swarm free: ${PLAY_URL}`;
+  try{const blob=await cardImage(SHARE);const f=new File([blob],'nebula-swarm.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text,title:'Nebula Swarm'});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{if(typeof IS_APP!=='undefined'&&IS_APP&&typeof pgCall==='function'){await pgCall('share',{text,title:'Share your win'});return}}catch(e){}
+  try{if(navigator.share){await navigator.share({title:'Nebula Swarm',text});return}}catch(e){if(e&&e.name==='AbortError')return}
+  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
+}
+NSX.share=shareNow;
+function shareBtn(){if(document.getElementById('nsxShare'))return;const ref=document.getElementById('chalBtn');if(!ref)return;
+  const b=document.createElement('button');b.className='btn';b.id='nsxShare';b.type='button';b.textContent='Share your win';b.hidden=true;b.onclick=shareNow;ref.parentNode.insertBefore(b,ref)}
+
+/* ---------- near misses ---------- */
+let NM={map:new Map(),cd:0};
+function nearTick(dt){
+  NM.cd-=dt;if(state!=='play'||typeof eShots==='undefined')return;const ps=(players||[]).filter(p=>p.alive&&p.ctrl!=='cpu');if(!ps.length)return;
+  const seen=new Set();
+  for(const s of eShots){seen.add(s);let md=NM.map.has(s)?NM.map.get(s).d:99;for(const p of ps){const d=Math.hypot(s.x-p.x,s.y-p.y);if(d<md)md=d}NM.map.set(s,{d:md,l:livesNow()})}
+  for(const [s,v] of NM.map)if(!seen.has(s)){NM.map.delete(s);
+    if(v.d<1.35&&v.d>.55&&livesNow()>=v.l&&NM.cd<=0){const p=ps[0];if(p.inv>0||(p.buf&&p.buf.shield>0))continue;NM.cd=2.2;
+      try{say(p.x,p.y+2.2,'Close!','#9ff3ff',18);tone(1250,.07,'sine',.035);tone(1650,.09,'sine',.03,1,.05)}catch(e){}}}
+}
+
+/* ---------- hooks into the game ---------- */
+const origGameOver=gameOver,origKill=kill,origPC=planetCleared,origSave=saveGame,origNew=newGame,origBossBar=bossBar,origHurt=hurt;
+gameOver=function(won){
+  if(DAILY){dailyEnd(!!won&&false);return}
+  const b=boss&&boss.max>0&&boss.hp>0?boss:null,pct=b?bossPct(b.hp,b.max):null,bn=b&&b.def?b.def.n:'';
+  NSX.lastDaily=false;origGameOver(won);
+  setTimeout(()=>{try{$('again').textContent='Play again';
+    if(!won&&b){const v=parseFloat(pct);$('orank').textContent=(v<=20?`So close! The ${bn} had only ${pct} left. One more try?`:`The ${bn} still had ${pct} left. You've got this!`)+($('orank').textContent?' '+$('orank').textContent:'');}
+    shareSet(score>0?(won?{t:'I saved the galaxy in Nebula Swarm!',s:`${Math.floor(score).toLocaleString()} points`}:{t:mode==='survival'?`I survived ${fmtT(survT)} in Nebula Swarm!`:`I reached level ${level} in Nebula Swarm!`,s:`${Math.floor(score).toLocaleString()} points`}):null)}catch(e){}},won?2600:1300);
+};
+kill=function(e){
+  const isBoss=e&&e.type==='boss'&&!(typeof studio!=='undefined'&&studio);
+  origKill(e);
+  if(!isBoss)return;
+  const rec=bookWin(e);
+  const ev=NSX.event();if(ev.ids.includes(e.def.id)){wallet+=500;gems+=2;save();setTimeout(()=>{try{banner(ev.n+' bonus!','+500 coins · +2 diamonds',2.4)}catch(x){}},2600)}
+  if(rec&&rec.nd)setTimeout(()=>{try{const p=players[0];p&&say(p.x,p.y+3,'No damage!','#ffd86a',22)}catch(x){}},1200);
+  NSX.lastBoss={n:e.def.n,nd:rec&&rec.nd,secs:rec&&rec.secs};
+  if(DAILY){DAILY.won=true;setTimeout(()=>{if(DAILY)dailyEnd(true)},2800);return}
+  if(mode==='survival')setTimeout(()=>{if(state==='play')perkPick('Boss down! Choose an upgrade')},2600);
+};
+planetCleared=function(){
+  if(DAILY){if(!DAILY.won)return;return}           // daily runs end on the boss; never move on or save
+  if(mode==='campaign'&&level<LAST){perkPick('Boss down! Choose an upgrade',()=>origPC());return}
+  origPC();
+};
+saveGame=function(){if(DAILY)return;return origSave.apply(this,arguments)};
+newGame=function(sv){RUN={perks:[],shT:0};NM.map.clear();shareSet(null);if(!sv||!DAILY)DAILY=DAILY&&sv?DAILY:null;return origNew.apply(this,arguments)};
+bossBar=function(on,name){const r=origBossBar.apply(this,arguments);if(on)setTimeout(bookStart,50);return r};
+hurt=function(p){const l=livesNow();const r=origHurt.apply(this,arguments);if(livesNow()<l&&BB.id)BB.hurt=true;return r};
+
+/* Gold Rush: coins picked up during a daily run count double (paid at the end) */
+
+/* ---------- day 7 of the check-in streak is now huge ---------- */
+try{if(typeof CKR!=='undefined'&&CKR[6])CKR[6]={coins:3000,gems:15,pu:[['overdrive',2],['phoenix',1],['shield',3]]}}catch(e){}
+
+/* ---------- UI: Daily button on Battle, Share button on results, Play again on a daily ---------- */
+function ui(){
+  const row=document.querySelector('#pgBattle .sec2');
+  if(row&&!document.getElementById('dailyB')){const b=document.createElement('button');b.className='btn ghost';b.id='dailyB';b.type='button';b.innerHTML='<i>★</i>Daily';b.onclick=dailyOpen;row.insertBefore(b,row.firstChild);row.style.gridTemplateColumns='repeat(3,minmax(0,1fr))';const sb=document.getElementById('toBoard0');if(sb)sb.innerHTML='<i>🏆</i>Scores'}
+  shareBtn();
+  const ag=document.getElementById('again');if(ag&&!ag.dataset.nsx){ag.dataset.nsx=1;const o=ag.onclick;ag.onclick=function(ev){if(NSX.lastDaily){NSX.lastDaily=false;panel(null);dailyStart();return}return o&&o.call(this,ev)}}
+  const tm=document.getElementById('toMenu');if(tm&&!tm.dataset.nsx){tm.dataset.nsx=1;tm.addEventListener('click',()=>{NSX.lastDaily=false;DAILY=null},true)}
+  const q=document.getElementById('quit');if(q&&!q.dataset.nsx){q.dataset.nsx=1;q.addEventListener('click',ev=>{if(DAILY){ev.stopImmediatePropagation();DAILY=null;toMenu()}},true)}
+}
+ui();
+
+/* ---------- per-frame tick ---------- */
+let last=performance.now();
+function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;try{perkTick(dt);nearTick(dt)}catch(e){}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+})();
+
 requestAnimationFrame(loop);
 }
 </script>
