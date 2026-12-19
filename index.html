@@ -5299,7 +5299,7 @@ function fireworks(){
     if(reduce){return}
     if(el<12&&el>=nextB){burst();nextB=el+.45+Math.random()*.5}
     x.clearRect(0,0,W,Hh);
-    for(let i=P.length-1;i>=0;i--){const p=P[i];p.l-=dt;if(p.l<=0){P.splice(i,1);continue}p.vy+=90*dt;p.vx*=.985;p.vy*=.985;p.x+=p.vx*dt;p.y+=p.vy*dt;x.globalAlpha=Math.min(1,p.l);x.fillStyle=p.col;x.fillRect(p.x-1.5,p.y-1.5,3,3)}x.globalAlpha=1};
+    for(let i=P.length-1;i>=0;i--){const p=P[i];p.l-=dt;if(p.l<=0){P.splice(i,1);continue}p.vy+=90*dt;p.vx*=.985;p.vy*=.985;p.x+=p.vx*dt;p.y+=p.vy*dt;x.globalAlpha=Math.min(1,p.l);x.fillStyle=p.col;x.fillRect(p.x-2.5,p.y-2.5,5,5)}x.globalAlpha=1};
   requestAnimationFrame(tick);
 }
 NSX.fireworks=fireworks;
@@ -5322,7 +5322,9 @@ function krampusHat(B){B.krHat=1;const g=new THREE.Group(),red=new THREE.MeshSta
   const cone=new THREE.Mesh(new THREE.ConeGeometry(.75,1.6,20),red);cone.position.y=.8;cone.rotation.z=-.35;g.add(cone);
   const brim=new THREE.Mesh(new THREE.TorusGeometry(.78,.2,10,28),wh);brim.rotation.x=Math.PI/2;g.add(brim);
   const pom=new THREE.Mesh(new THREE.SphereGeometry(.26,14,10),wh);pom.position.set(.55,1.5,0);g.add(pom);
-  g.position.set(0,.78,.25);g.scale.setScalar(.9);B.m.add(g);
+  scene.add(g);B.krHatG=g;const v=new THREE.Vector3();
+  const follow=()=>{if(boss!==B||B.hp<=0||!B.m.parent){scene.remove(g);return}requestAnimationFrame(follow);B.m.getWorldPosition(v);const sc=B.m.scale.x||1;
+    g.visible=B.m.visible;g.position.set(v.x,v.y+.62*sc,v.z+.6);g.scale.setScalar(.85*sc);g.rotation.z=Math.sin(performance.now()/400)*.06};follow();
   try{$('bossn').textContent='KRAMPUS KRAKEN'}catch(e){}
   try{say(B.x,B.y-3.5,'Ho ho NO! These gifts are mine!','#ff8a94',21)}catch(e){}}
 function dailyEnd(won){
