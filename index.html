@@ -4850,7 +4850,7 @@ function update(dt){dyingStep(dt);
     if(!boss&&(bossT-=dt)<=0){const b=BOSSES[bossN++%BOSSES.length];spawnBoss(b);loadBoss(BOSSES[bossN%BOSSES.length].id)}else if(!boss&&bossT<20)loadBoss(BOSSES[bossN%BOSSES.length].id)
   }
   if(spawnQ.length&&(spawnQT-=edt)<=0){spawnQ.shift()();spawnQT=3.2}
-  if(rockQueue>0&&(rockT-=edt)<=0){if(CRYS&&crysLvl!==level&&state==='play'&&Math.random()<1/12){crysLvl=level;spawnCrystal()}else spawnRock();rockQueue--;rockT=rnd(0.3,0.6)/Math.min(diff,2.2)}
+  if(rockQueue>0&&(rockT-=edt)<=0){if(CRYS&&crysLvl!==level&&state==='play'&&Math.random()<(/[?&]crys=1/.test(location.search)?1:1/12)){crysLvl=level;spawnCrystal()}else spawnRock();rockQueue--;rockT=rnd(0.3,0.6)/Math.min(diff,2.2)}
   const fireP=0.06*Math.min(diff,3.5),aimed=mode==='survival'?diff>1.6:(level>15||modeMul>1.4),EDT0=edt;
   for(const e of enemies){const edt=e.psSlow>0&&window.PS?EDT0*PS.slowK(e):EDT0;
     e.flash=Math.max(0,e.flash-dt);
