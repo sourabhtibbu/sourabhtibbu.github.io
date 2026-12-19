@@ -5243,7 +5243,7 @@ function dailyEnd(won){
   const st=dState();const sc=Math.floor(score||0);let gotNew=sc>(st.best||0);if(gotNew)st.best=sc;
   let rw='';
   if(D.mod.k==='coins'&&runCoins>0){wallet+=runCoins;rw+=` Gold Rush doubled your ${runCoins.toLocaleString()} coins.`}
-  if(won&&!st.done){st.done=true;const c=Math.round(DREW.coins*D.mod.x);wallet+=c;gems+=DREW.gems;rw+=` Daily reward: +${c.toLocaleString()} coins and +${DREW.gems} diamonds!`}
+  if(won&&!st.done){st.done=true;LSS('nsxDailyN',LSG('nsxDailyN',0)+1);const c=Math.round(DREW.coins*D.mod.x);wallet+=c;gems+=DREW.gems;rw+=` Daily reward: +${c.toLocaleString()} coins and +${DREW.gems} diamonds!`}
   else if(won)rw+=' You already claimed today\'s reward. This run still counts for your best score.';
   LSS('nsxDaily',st);save();
   const keepM=mode;mode='daily';try{hi.daily=Number.MAX_SAFE_INTEGER;if(typeof SB==='object'&&SB&&!SB.daily)SB.daily=[]}catch(e){}
@@ -5327,7 +5327,7 @@ function cardImage(s){return new Promise(res=>{
     x.textAlign='center';x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=18;
     x.font='400 92px Bungee, sans-serif';const tg=x.createLinearGradient(0,120,0,230);tg.addColorStop(0,'#fff2c2');tg.addColorStop(.6,'#ffb300');tg.addColorStop(1,'#ff7a00');x.fillStyle=tg;x.fillText('NEBULA SWARM',W/2,200);
     x.font='900 66px Nunito, sans-serif';x.fillStyle='#ffffff';wrap(x,s.t,W/2,620,940,76);
-    x.font='800 44px Nunito, sans-serif';x.fillStyle='#9fd8ff';x.fillText(s.s,W/2,800);
+    x.font='800 44px Nunito, sans-serif';x.fillStyle='#9fd8ff';x.fillText(s.s,W/2,800);const tt=NSX.title&&NSX.title();if(tt){x.font='900 38px Nunito, sans-serif';x.fillStyle='#ffd86a';x.fillText('★ '+tt+' ★',W/2,858)}
     x.font='900 46px Nunito, sans-serif';x.fillStyle='#ffd86a';x.fillText('Can you beat it? Play free:',W/2,925);
     x.font='800 40px Nunito, sans-serif';x.fillStyle='#ffffff';x.fillText(PLAY_URL.replace('https://',''),W/2,985);
     c.toBlob(b=>res(b),'image/png')};
@@ -5404,6 +5404,91 @@ function ui(){
   const q=document.getElementById('quit');if(q&&!q.dataset.nsx){q.dataset.nsx=1;q.addEventListener('click',ev=>{if(DAILY){ev.stopImmediatePropagation();DAILY=null;toMenu()}},true)}
 }
 ui();
+
+/* ---------- daily wins count (for titles) ---------- */
+NSX.dailyWins=()=>LSG('nsxDailyN',0);
+
+/* ---------- titles and badges ---------- */
+const DRAG=['wyrm','wdragon','rdragon','dragon'];
+const TITLES=[
+  {k:'rookie',i:'🎖️',n:'Rookie Pilot',t:'Defeat your first boss',ok:(b)=>Object.keys(b).length>=1},
+  {k:'dragon',i:'🐉',n:'Dragon Slayer',t:'Defeat every dragon boss',ok:(b)=>DRAG.every(id=>b[id])},
+  {k:'untouch',i:'🛡️',n:'Untouchable',t:'Win 5 boss fights without losing a life',ok:(b)=>Object.values(b).filter(r=>r.nd).length>=5},
+  {k:'hunter',i:'🎯',n:'Boss Hunter',t:'Defeat 10 different bosses',ok:(b)=>Object.keys(b).length>=10},
+  {k:'speed',i:'⏱️',n:'Speed Demon',t:'Defeat any boss in under 20 seconds',ok:(b)=>Object.values(b).some(r=>r.best&&r.best<20)},
+  {k:'daily',i:'📅',n:'Daily Hero',t:'Complete 7 Daily Challenges',ok:()=>NSX.dailyWins()>=7},
+  {k:'legend',i:'👑',n:'Galaxy Legend',t:'Defeat all 20 bosses',ok:(b)=>Object.keys(b).length>=20}];
+NSX.titles=()=>{const b=NSX.book();return TITLES.map(t=>({...t,got:!!t.ok(b)}))};
+NSX.title=()=>{const k=LSG('nsxTitle','');const t=NSX.titles().find(x=>x.k===k&&x.got);return t?t.n:''};
+
+/* ---------- boss book ---------- */
+function bookOpen(){
+  const b=NSX.book();const list=[];for(let pi=0;pi<20;pi++){let d;try{d=bossFor(pi)}catch(e){continue}list.push({pi,id:d.id,n:d.n,col:d.col})}
+  const won=list.filter(x=>b[x.id]).length;const ts=NSX.titles();const cur=LSG('nsxTitle','');
+  const hex=c=>'#'+(c>>>0).toString(16).padStart(6,'0').slice(-6);
+  const m=modal('nsxBookM','#ffd86a');
+  m.innerHTML=`<div class="nsxc" style="width:min(640px,96vw)"><button class="nsxx" aria-label="Close">✕</button>
+   <h2>Boss Book</h2><small class="s">${won} of ${list.length} bosses defeated · gold frame = won without losing a life</small>
+   <div class="nsxbk">${list.map(x=>{const r=b[x.id];const c=typeof x.col==='number'?hex(x.col):'#39b8ff';
+     return r?`<div class="nsxbc${r.nd?' gold':''}" style="--bc:${c}"><i style="background:radial-gradient(circle at 40% 35%,#fff8,${c} 45%,#0000 72%)"></i><b>${H(x.n)}</b><small>Level ${x.pi*5+5}</small><small>${r.w} win${r.w>1?'s':''}${r.best?` · best ${r.best}s`:''}</small>${r.nd?'<em>No damage ★</em>':''}</div>`
+     :`<div class="nsxbc lock"><i></i><b>???</b><small>Level ${x.pi*5+5}</small><small>Not defeated yet</small></div>`}).join('')}</div>
+   <h3 class="nsxh3">Titles <small>(tap one you have earned to wear it on your share cards)</small></h3>
+   <div class="nsxtl">${ts.map(t=>`<button class="nsxt${t.got?'':' lock'}${t.k===cur&&t.got?' on':''}" data-k="${t.k}" ${t.got?'':'aria-disabled="true"'}><i>${t.got?t.i:'🔒'}</i><b>${H(t.n)}</b><small>${H(t.t)}</small></button>`).join('')}</div></div>`;
+  m.querySelector('.nsxx').onclick=()=>closeM('nsxBookM');m.onclick=e=>{if(e.target===m)closeM('nsxBookM')};
+  m.querySelectorAll('.nsxt').forEach(el=>el.onclick=()=>{const t=ts.find(x=>x.k===el.dataset.k);if(!t||!t.got){try{tone(180,.12,'square',.03)}catch(e){}return}
+    LSS('nsxTitle',LSG('nsxTitle','')===t.k?'':t.k);try{tone(880,.1,'triangle',.05)}catch(e){}bookOpen()});
+}
+NSX.bookOpen=bookOpen;
+css.textContent+=`
+#pgMore .mlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#pgMore .mlist .howbox{grid-column:1/-1}#pgMore .mrow{min-height:48px;gap:10px;padding:6px 10px;font-size:13.5px}#pgMore .mrow small{font-size:11px}
+.nsxbk{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:8px 0}
+.nsxbc{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid color-mix(in srgb,var(--bc,#39b8ff) 55%,transparent)}
+.nsxbc.gold{border:2px solid #ffd86a;box-shadow:0 0 14px #ffb30066,inset 0 0 12px #ffd86a33}
+.nsxbc i{width:46px;height:46px;border-radius:50%;display:block;margin-bottom:4px}
+.nsxbc.lock{opacity:.55;border-color:rgba(255,255,255,.12)}.nsxbc.lock i{background:radial-gradient(circle,#334 40%,#0000 72%)}
+.nsxbc b{font-size:12.5px;line-height:1.15}.nsxbc small{font-size:11px;color:#9fd8ff}.nsxbc em{font-style:normal;font-size:11px;color:#ffd86a}
+.nsxh3{margin:12px 0 6px;font:400 16px Bungee,sans-serif;color:#ffd86a;text-align:left}.nsxh3 small{font:700 11px Nunito,sans-serif;color:#9fb6d8}
+.nsxtl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.nsxt{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:left;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;font:800 13px Nunito,sans-serif}
+.nsxt i{grid-row:1/3;font-style:normal;font-size:22px}.nsxt small{font-size:11px;font-weight:700;color:#9fd8ff}
+.nsxt.lock{opacity:.5;cursor:default}.nsxt.on{border-color:#ffd86a;background:rgba(255,216,106,.14);box-shadow:0 0 10px #ffb30055}
+`;
+
+/* ---------- replay clips: keeps the last 8–15 seconds of play ---------- */
+const RP={on:false,recs:[],ok:false};
+try{RP.ok=!!(window.MediaRecorder&&renderer&&renderer.domElement.captureStream)}catch(e){}
+const rpMime=()=>['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'].find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}})||'';
+function rpMake(){const st=renderer.domElement.captureStream(30);const mt=rpMime();const r={chunks:[],t0:performance.now(),mr:new MediaRecorder(st,mt?{mimeType:mt,videoBitsPerSecond:3e6}:{videoBitsPerSecond:3e6})};
+  r.mr.ondataavailable=e=>{if(e.data&&e.data.size)r.chunks.push(e.data)};r.mr.start(1000);return r}
+function rpStop(r){try{if(r.mr.state!=='inactive')r.mr.stop()}catch(e){}}
+function rpTick(){
+  const want=RP.ok&&LSG('nsxReplay',!LOW)&&state==='play';
+  if(want&&!RP.on){RP.on=true;try{RP.recs=[rpMake()];RP.stag=setTimeout(()=>{if(RP.on)try{RP.recs.push(rpMake())}catch(e){}},7500)}catch(e){RP.ok=false;RP.on=false}}
+  if(!want&&RP.on&&state!=='pause'&&state!=='over'){RP.on=false;clearTimeout(RP.stag);RP.recs.forEach(rpStop);RP.recs=[]}
+  if(RP.on&&state==='play')RP.recs.forEach((r,i)=>{if(performance.now()-r.t0>15500){rpStop(r);try{RP.recs[i]=rpMake()}catch(e){}}});
+}
+NSX.replayReady=()=>RP.on&&RP.recs.length>0;
+async function rpSave(){
+  if(!RP.recs.length){return}
+  const r=RP.recs.reduce((a,b)=>performance.now()-a.t0>performance.now()-b.t0?a:b);
+  const done=new Promise(res=>{r.mr.onstop=res});rpStop(r);await done;
+  RP.recs=RP.recs.filter(x=>x!==r);if(RP.on&&state==='play')try{RP.recs.push(rpMake())}catch(e){}
+  const type=(r.mr.mimeType||'video/webm').split(';')[0];const blob=new Blob(r.chunks,{type});const ext=type.includes('mp4')?'mp4':'webm';
+  const f=new File([blob],'nebula-swarm-clip.'+ext,{type});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Nebula Swarm',text:'Watch this! Play Nebula Swarm free: '+PLAY_URL});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+}
+NSX.saveClip=rpSave;
+function clipBtns(){
+  [['over','nsxClip1','chalBtn'],['paused','nsxClip2','resume']].forEach(([pid,id,after])=>{if(document.getElementById(id))return;const ref=document.getElementById(after);if(!ref)return;
+    const b=document.createElement('button');b.className='btn ghost';b.id=id;b.type='button';b.textContent='🎥 Save last 15 s';b.hidden=true;b.onclick=()=>{b.disabled=true;b.textContent='Saving…';rpSave().finally(()=>{b.disabled=false;b.textContent='🎥 Save last 15 s'})};
+    ref.parentNode.insertBefore(b,ref.nextSibling)})}
+clipBtns();
+setInterval(()=>{try{rpTick();const r=NSX.replayReady();['nsxClip1','nsxClip2'].forEach(id=>{const b=document.getElementById(id);if(b)b.hidden=!r})}catch(e){}},500);
+
+/* ---------- More tab: Boss Book row ---------- */
+(()=>{const ml=document.querySelector('#pgMore .mlist');if(!ml||document.getElementById('bookB'))return;const b=document.createElement('button');b.className='mrow';b.id='bookB';b.type='button';
+  b.innerHTML='<i>📖</i><span>Boss Book &amp; Titles<small>Your wins, best times and badges</small></span>';b.onclick=bookOpen;ml.insertBefore(b,ml.firstChild)})();
 
 /* ---------- per-frame tick ---------- */
 let last=performance.now();
