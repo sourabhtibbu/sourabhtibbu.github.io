@@ -1872,7 +1872,8 @@ SKINS.push(
   {id:'hornet',n:'Hornet Striker',cls:'Missile',cur:'gem',price:1700,iap:1,hull:0x2a2a2e,wing:0xffd23d,fin:0x1a1a1e,flame:0xffd23d,model:'trident',metal:.6,sPow:1.1,sSpd:1.02,ab:'missile'},
   {id:'bastion',n:'Bastion Dreadnought',cls:'Heavy',cur:'gem',price:2000,iap:1,hull:0x9aa4b6,wing:0xd23a2a,fin:0xe6ebf2,flame:0xff5a3c,model:'fortress',metal:.85,sPow:1.3,sSpd:.88,sHp:2},
   {id:'seraph',n:'Celestial Seraph',cls:'Legendary',cur:'gem',price:2600,iap:1,hull:0xfffaf0,wing:0xffd23d,fin:0x6ff3ff,flame:0x9ff3ff,model:'halo',metal:.95,sPow:1.3,sSpd:1.15,sHp:1,ab:'legend'},
-  {id:'voidking',n:'Void Emperor',cls:'Legendary',cur:'gem',price:3400,iap:1,hull:0x1a0a2e,wing:0x9b5cff,fin:0xff2e6d,flame:0xc06bff,model:'manta',metal:.9,sPow:1.35,sSpd:1.2,sHp:2,ab:'legend'});
+  {id:'voidking',n:'Void Emperor',cls:'Legendary',cur:'gem',price:3400,iap:1,hull:0x1a0a2e,wing:0x9b5cff,fin:0xff2e6d,flame:0xc06bff,model:'manta',metal:.9,sPow:1.35,sSpd:1.2,sHp:2,ab:'legend'},
+  {id:'aurora',n:'Aurora Sleigh',sub:'Frost Festival 2026',cls:'Festival',cur:'coin',price:0,ev:1,hull:0xf6f7fb,wing:0xd8203a,fin:0x2fbf5a,flame:0xffd23d,model:'halo',metal:.7,sPow:1.2,sSpd:1.15,sHp:1,ab:'missile'});
 /* boss ships: the five bosses' own fighters, sold only for real money through Google Play (never for coins or diamonds) */
 SKINS.push(
   {id:'frostblade',n:'Frostblade',sub:'The Ice Sovereign',cls:'Boss Ship',cur:'iap',iapOnly:1,price:0,hull:0xdfefff,wing:0x47c8ff,fin:0x9ff3ff,flame:0x7fe4ff,model:'frostblade',sPow:1.2,sSpd:1.15,sHp:1,ab:'prem'},
@@ -3627,7 +3628,7 @@ $('mapBack').onclick=()=>{cancelAnimationFrame(mkAnim);if(mapCtx==='run'){saveSh
 let shopBack='start',shopTab='sk';
 function renderShop(){try{const sb=$('shopBody'),st=$('shop').scrollTop;sb.dataset.cat=shopCat;sb.innerHTML=shopBodyHTML();$('shop').scrollTop=st;if(shopView==='ships')shipGridRender()}catch(e){}try{shipGridRender();if(sheetId&&!$('shipSheet').hidden)sheetRender()}catch(e){}$('walletN').textContent=wallet.toLocaleString();$('tabSk').classList.toggle('sel',shopTab==='sk');$('tabUp').classList.toggle('sel',shopTab==='up');$('gemN').textContent=gems.toLocaleString();$('tabDm').classList.toggle('sel',shopTab==='dm');$('dmL').hidden=shopTab!=='dm';if(shopTab==='dm')$('dmL').innerHTML=dmHTML();$('tabPu').classList.toggle('sel',shopTab==='pu');$('puL').hidden=shopTab!=='pu';
   $('shopG').hidden=shopTab!=='sk';$('upL').hidden=shopTab!=='up';if(shopTab!=='sk')document.querySelectorAll('.lgv video').forEach(v=>{v.pause();v.muted=true});
-  if(shopTab==='sk')$('shopG').innerHTML=lgHTML()+'<h3 class="lgh2">Hangar</h3>'+SKINS.filter(sk=>!sk.iapOnly).map(sk=>{const own=owned.includes(sk.id),e1=equip.p1===sk.id,e2=equip.p2===sk.id,cur=sk.cur||'coin';
+  if(shopTab==='sk')$('shopG').innerHTML=lgHTML()+'<h3 class="lgh2">Hangar</h3>'+SKINS.filter(sk=>!sk.iapOnly&&(!sk.ev||owned.includes(sk.id))).map(sk=>{const own=owned.includes(sk.id),e1=equip.p1===sk.id,e2=equip.p2===sk.id,cur=sk.cur||'coin';
     const b=own?`<button class="btn${e1?'':' ghost'}" data-eq="p1" data-id="${sk.id}"${e1?' disabled':''}>${e1?'P1 ✓':'Use P1'}</button><button class="btn${e2?'':' ghost'}" data-eq="p2" data-id="${sk.id}"${e2?' disabled':''}>${e2?'P2 ✓':'Use P2'}</button>`
       :sk.iapOnly?iapBtn('ship_'+sk.id,STORE):`<button class="btn${cur==='gem'?' gemb':''}" data-buy="${sk.id}"${!canPay(sk.price,cur)?' disabled':''}>Buy · ${priceTag(sk.price,cur)}</button>`;
     return `<div class="sk${e1||e2?' eq':''}${sk.cls==='Legendary'||sk.iapOnly?' leg':''}"><button class="skimg" data-ship="${sk.id}" aria-label="Details for ${sk.n}"><img alt="${sk.n} ship" src="${shipPreview(sk)}"></button><b>${sk.n}</b>
@@ -3636,7 +3637,7 @@ function renderShop(){try{const sb=$('shopBody'),st=$('shop').scrollTop;sb.datas
     return `<div class="up"><div><b>${u.n}</b>${cur==='gem'?' <i class="rar" style="--r:#6ff3ff">Diamond upgrade</i>':''}<small>${u.d}</small><div class="pips">${Array.from({length:u.max},(_,i)=>`<i style="${i<l?'background:#ffd23d':''}"></i>`).join('')}</div></div>
       <button class="btn${cur==='gem'?' gemb':''}" data-up="${u.id}"${mx||!canPay(c,cur)?' disabled':''}>${mx?'Maxed':'Upgrade · '+priceTag(c,cur)}</button></div>`}).join('');if(shopTab==='pu')$('puL').innerHTML=puShopHTML()}
 const clsTag=sk=>{const c={Starter:'#9aa4b8',Fighter:'#ff9b2e',Interceptor:'#47c8ff',Guardian:'#5fe36a',Striker:'#ff5a5a',Elite:'#ffd23d',Advanced:'#6e8bff',Speed:'#29e0ff',Missile:'#ffd23d',Heavy:'#ff7a5c',Legendary:'#ffc23d','Boss Ship':'#ff4fd8'}[sk.cls||'Starter'];return `<i class="rar" style="--r:${c}">${sk.cls||'Starter'}</i>`};
-const curTag=sk=>sk.iapOnly?'<i class="rar" style="--r:#ff6fb5">Real money only</i>':!sk.price?'<i class="rar" style="--r:#5fe36a">Free</i>':sk.cur==='gem'?'<i class="rar" style="--r:#6ff3ff">Diamonds</i>'+(sk.iap?'<i class="rar" style="--r:#ff6fb5">or real money</i>':''):'<i class="rar" style="--r:#ffd23d">Coins</i>';
+const curTag=sk=>sk.ev?'<i class="rar" style="--r:#ff4a5a">Frost Festival reward</i>':sk.iapOnly?'<i class="rar" style="--r:#ff6fb5">Real money only</i>':!sk.price?'<i class="rar" style="--r:#5fe36a">Free</i>':sk.cur==='gem'?'<i class="rar" style="--r:#6ff3ff">Diamonds</i>'+(sk.iap?'<i class="rar" style="--r:#ff6fb5">or real money</i>':''):'<i class="rar" style="--r:#ffd23d">Coins</i>';
 const SPMAX={pw:1.35,sp:1.35,hp:5};const stOf=sk=>({pw:sk.sPow||1,sp:sk.sSpd||1,hp:3+(sk.sHp||0)});
 const miniStats=sk=>{const s=stOf(sk);return `<span title="Firepower">⚔ ${Math.round(s.pw*100)}</span><span title="Speed">➤ ${Math.round(s.sp*100)}</span><span title="Lives">♥ ${s.hp}</span>`};
 const abText=sk=>{if(ABT[sk.ab||'none'])return ABT[sk.ab];const S=stOf(sk),p=[];if(S.pw>1)p.push(Math.round((S.pw-1)*100)+'% more firepower');if(S.sp>1)p.push(Math.round((S.sp-1)*100)+'% faster');if(S.sp<1)p.push(Math.round((1-S.sp)*100)+'% slower');if(S.hp>3)p.push('+'+(S.hp-3)+(S.hp-3>1?' lives':' life'));
@@ -3763,7 +3764,7 @@ function onShopClick(e){const b=e.target.closest('button');if(!b||b.disabled)ret
   if(b.dataset.ship){openShip(b.dataset.ship);return}
   if(b.dataset.iap){iapBuy(b.dataset.iap);return}
   if(b.dataset.restore){BILL.msg=('Checking '+STORE+'...');renderShop();billCall('restore').then(r=>{const n=iapHandle(r);if(!n&&BILL.msg===('Checking '+STORE+'...'))BILL.msg='Nothing new to restore. Your purchases are up to date.'}).catch(()=>{BILL.msg='Could not reach Google Play.'}).finally(()=>renderShop());return}
-  if(b.dataset.buy){const sk=skinById(b.dataset.buy),cur=sk.cur||'coin';if(sk.iapOnly)return;if(!canPay(sk.price,cur)||owned.includes(sk.id))return;pay(sk.price,cur);owned.push(sk.id);pgAch('ship');equip.p1=sk.id;chime()}
+  if(b.dataset.buy){const sk=skinById(b.dataset.buy),cur=sk.cur||'coin';if(sk.iapOnly||sk.ev)return;if(!canPay(sk.price,cur)||owned.includes(sk.id))return;pay(sk.price,cur);owned.push(sk.id);pgAch('ship');equip.p1=sk.id;chime()}
   else if(b.dataset.eq){if(owned.includes(b.dataset.id))equip[b.dataset.eq]=b.dataset.id}
   else if(b.dataset.uneq){if(equip.p1===b.dataset.uneq)equip.p1='classic';if(equip.p2===b.dataset.uneq)equip.p2='mint'}
   else if(b.dataset.lsnd){const v=b.closest('.lgv').querySelector('video');if(v){v.muted=!v.muted;if(!v.muted){document.querySelectorAll('.lgv video').forEach(o=>{if(o!==v)o.muted=true});v.play().catch(()=>{})}}lgSndIcons();return}
@@ -4466,7 +4467,7 @@ const ulv=(id,k)=>typeof shipUp==='function'?shipUp(id,k):U(k);
 function shipPrice(sk){if(sk.iapOnly){const d=window.PS&&PS.DEF[sk.id];return `<span class="pr">${esc(BILL.prices['ship_'+sk.id]||(d?inr(d.inr):''))}</span>`}
   return `<span class="pr"><i class="${sk.cur==='gem'?'i-gm':'i-cn'}"></i>${(sk.price||0).toLocaleString()}</span>`}
 function shipOrder(list){const rk=sk=>sk.id===equip.p1?0:owned.includes(sk.id)?1:2;return list.slice().sort((a,b)=>rk(a)-rk(b))}
-const REGS=()=>SKINS.filter(sk=>!sk.iapOnly),BOSSHIPS=()=>SKINS.filter(sk=>sk.iapOnly);
+const REGS=()=>SKINS.filter(sk=>!sk.iapOnly&&(!sk.ev||owned.includes(sk.id))),BOSSHIPS=()=>SKINS.filter(sk=>sk.iapOnly);
 function shipCard(sk){const own=owned.includes(sk.id),sel=equip.p1===sk.id,r=RAR[shipRar(sk)];
   return `<button class="sgc${own?' own':' lock'}${sel?' sel':''}" data-sship="${sk.id}" style="--r:${r.c}" aria-label="${esc(sk.n)}, ${r.n}${own?', level '+shipLv(sk.id):', locked'}${sel?', selected':''}">
     <div class="im"><img alt="" loading="lazy" src="${shipPreview(sk)}">${sel?'<span class="sb">Selected</span>':''}${own?'':'<span class="lk" aria-hidden="true">🔒</span>'}</div>
@@ -4740,7 +4741,7 @@ const shipTier=sk=>sk.iapOnly?'Boss':sk.cls==='Legendary'?'Legendary':!sk.price?
 function upCap(sk){const it=upItems(sk);return{max:it.reduce((a,x)=>a+x.max,0),now:it.reduce((a,x)=>a+x.l,0),ab:it.filter(x=>x.ab).reduce((a,x)=>a+x.max,0)}}
 /* ---------- purchase confirmation for ships and the bundle (the store's own payment screen still follows for real money) ---------- */
 let buyBtn=null;
-function buyAsk(b){const iap=b.dataset.iap,id=b.dataset.buy||(iap&&IAP[iap]&&IAP[iap].ship);
+function buyAsk(b){const iap=b.dataset.iap,id=b.dataset.buy||(iap&&IAP[iap]&&IAP[iap].ship);if(!iap&&id&&skinById(id).ev)return;
   if(iap&&!/^ship_/.test(iap)){iapBuy(iap);return}
   buyBtn=b;let h='';
   if(iap==='ship_armada'){const B=PS.BUNDLE;h=`<div class="bpart">${B.ships.map(i=>`<img alt="" src="${shipPreview(skinById(i))}">`).join('')}</div><b class="t" id="bpName">${esc(B.n)}</b>All five Boss ships: ${B.ships.map(i=>esc(skinById(i).n)).join(', ')}.<div class="bpprice">${esc(BILL.prices.ship_armada||inr(B.inr))}</div><small>Real money · paid through ${STORE}. You confirm the payment on the next screen.</small>`}
@@ -5160,7 +5161,7 @@ const PLAY_URL='https://sourabhtibbu.github.io';
 const dayN=()=>Math.floor(Date.now()/864e5);              // UTC day: every player gets the same challenge
 const rngOf=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const save=()=>{try{saveShop()}catch(e){}};
-const bossName=pi=>{try{return bossFor(pi).n}catch(e){return 'Boss'}};
+const bossName=pi=>{try{return String(bossFor(pi).n).replace(/^the\s+/i,'')}catch(e){return 'Boss'}};
 
 /* ---------- styles ---------- */
 const css=document.createElement('style');css.textContent=`
@@ -5205,7 +5206,13 @@ const MODS=[
   {k:'glass',n:'Glass Cannon',t:'Max weapon power, but only one life. Rewards x1.5.',x:1.5},
   {k:'perk',n:'Lucky Start',t:'Pick an upgrade before the fight.',x:1},
   {k:'coins',n:'Gold Rush',t:'Every coin you collect counts double.',x:1}];
-NSX.daily=()=>{const r=rngOf(dayN()*7919+11);const pi=1+Math.floor(r()*17);const mod=MODS[Math.floor(r()*MODS.length)];const wep=['red','green','blue'][Math.floor(r()*3)];return{d:dayN(),pi,level:pi*5+5,boss:bossName(pi),mod,wep}};
+/* ---------- Frost Festival: 24 Dec - 1 Jan (player's local date), switches itself on and off ---------- */
+const FEST_ON=()=>{try{if(/[?&]fest=1/.test(location.search))return true}catch(e){}const d=new Date(),m=d.getMonth(),dd=d.getDate();return(m===11&&dd>=24)||(m===0&&dd===1)};
+const FEST_NEED=5;
+const FMODS={onelife:'Ice Heart',rockets:'Snowball Barrage',glass:'Frozen Fury',perk:"Santa's Blessing",coins:'Gift Rush'};
+const fState=()=>{const f=LSG('nsxFest',{});return{wins:Array.isArray(f.wins)?f.wins.filter(Number.isFinite):[],gifts:Array.isArray(f.gifts)?f.gifts:[]}};
+NSX.festOn=FEST_ON;NSX.fest=fState;
+NSX.daily=()=>{const r=rngOf(dayN()*7919+11);const pi=1+Math.floor(r()*17);const mod0=MODS[Math.floor(r()*MODS.length)];const mod=FEST_ON()?{...mod0,n:FMODS[mod0.k]||mod0.n}:mod0;const wep=['red','green','blue'][Math.floor(r()*3)];return{d:dayN(),pi,level:pi*5+5,boss:bossName(pi),mod,wep}};
 const DREW={coins:800,gems:5};
 const dState=()=>{const s=LSG('nsxDaily',{});if(s.d!==dayN())return{d:dayN(),best:0,done:false,tries:0};return s};
 let DAILY=null;      // the challenge being played right now
@@ -5219,6 +5226,7 @@ function dailyOpen(){
    <div class="nsxbox"><b>Defeat the ${H(D.boss)}</b><p>Level ${D.level} · <span class="nsxtag">${H(D.mod.n)}</span></p><p>${H(D.mod.t)}</p>
    <p>Reward for finishing: <b>${Math.round(DREW.coins*D.mod.x).toLocaleString()} coins + ${DREW.gems} diamonds</b>${st.done?' · <b>claimed today ✓</b>':''}</p>
    <p>Your best today: <b>${(st.best||0).toLocaleString()}</b> points${st.tries?` · ${st.tries} ${st.tries>1?'tries':'try'}`:''}</p></div>
+   ${FEST_ON()?(()=>{const f=fState(),n=Math.min(f.wins.length,FEST_NEED),got=owned.includes('aurora');return `<div class="nsxbox" style="border-color:#ff4a5a;background:linear-gradient(135deg,rgba(216,32,58,.18),rgba(47,191,90,.12))"><b style="color:#ff8a94">❄ Frost Festival</b> <small>(until 1 Jan)</small><p>${got?'You earned the <b>Aurora Sleigh</b>! Find it in your Hangar.':`Win the Daily Challenge on <b>${FEST_NEED}</b> different days to unlock the free <b>Aurora Sleigh</b> spaceship. Only until 1 January!`}</p><p style="font-size:20px;letter-spacing:4px">${'🎁'.repeat(n)}${'▫️'.repeat(FEST_NEED-n)} <small style="font-size:12px;letter-spacing:0">${n}/${FEST_NEED}</small></p></div>`})():''}
    <div class="nsxbox" style="border-color:${ev.col}"><b style="color:${ev.col}">${H(ev.n)}</b> <small>(${evEnds()})</small><p>${H(ev.t)} in Campaign, Survival and the Daily Challenge.</p></div>
    <button class="btn hero nsxgo" id="nsxDGo">${st.tries?'Try again':'Start challenge'}</button></div>`;
   m.querySelector('.nsxx').onclick=()=>closeM('nsxDailyM');
@@ -5226,6 +5234,39 @@ function dailyOpen(){
   m.querySelector('#nsxDGo').onclick=()=>{closeM('nsxDailyM');dailyStart()};
 }
 NSX.dailyOpen=dailyOpen;
+
+/* festival daily gift and snow */
+const localDay=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function festGift(){
+  if(!FEST_ON())return;const f=fState(),k=localDay();if(f.gifts.includes(k))return;
+  if(typeof state==='undefined'||state!=='title'||NSX.dailyOn()||document.querySelector('.nsx:not([hidden])')){setTimeout(festGift,4000);return}
+  const d=new Date(),big=(d.getMonth()===11&&d.getDate()===25)||(d.getMonth()===0&&d.getDate()===1);
+  const c=big?2000:500,g=big?10:3;f.gifts.push(k);LSS('nsxFest',f);wallet+=c;gems+=g;save();try{hubBar()}catch(e){}
+  const m=modal('nsxGiftM','#ff4a5a');
+  m.innerHTML=`<div class="nsxc"><button class="nsxx" aria-label="Close">✕</button><div style="font-size:56px;line-height:1.1">🎁</div>
+   <h2>${big?(d.getMonth()===0?'Happy New Year!':'Merry Christmas!'):'Festival Gift'}</h2><small class="s">❄ Frost Festival · a new gift every day until 1 January</small>
+   <div class="nsxbox" style="text-align:center"><b>+${c.toLocaleString()} coins · +${g} diamonds</b>
+   <p>${owned.includes('aurora')?'You already own the Aurora Sleigh. Enjoy the festival!':`Win the Daily Challenge on ${FEST_NEED} days to unlock the free <b>Aurora Sleigh</b>.`}</p></div>
+   <button class="btn hero nsxgo" id="nsxGOk">${owned.includes('aurora')?'Collect':'Collect & see the challenge'}</button></div>`;
+  const done=()=>closeM('nsxGiftM');
+  m.querySelector('.nsxx').onclick=done;m.onclick=e=>{if(e.target===m)done()};
+  m.querySelector('#nsxGOk').onclick=()=>{done();if(!owned.includes('aurora'))dailyOpen()};
+}
+NSX.festGift=festGift;
+function festSnow(){
+  if(!FEST_ON()||document.getElementById('nsxSnow'))return;
+  try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
+  const c=document.createElement('canvas');c.id='nsxSnow';c.setAttribute('aria-hidden','true');
+  c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:83';document.body.appendChild(c);
+  const x=c.getContext('2d'),N=(typeof LOW!=='undefined'&&LOW)?28:60,F=[];let W=0,Hh=0,last=0;
+  const size=()=>{const r=Math.min(1.5,devicePixelRatio||1);W=innerWidth;Hh=innerHeight;c.width=W*r;c.height=Hh*r;x.setTransform(r,0,0,r,0,0)};size();addEventListener('resize',size);
+  for(let i=0;i<N;i++)F.push({x:Math.random()*W,y:Math.random()*Hh,r:1+Math.random()*2.4,v:18+Math.random()*30,w:Math.random()*6});
+  const tick=t=>{requestAnimationFrame(tick);const dt=Math.min(.05,(t-last)/1000||0);last=t;x.clearRect(0,0,W,Hh);
+    const play=typeof state!=='undefined'&&state==='play';x.fillStyle=play?'rgba(255,255,255,.35)':'rgba(255,255,255,.75)';x.beginPath();
+    for(const f of F){f.y+=f.v*dt;f.w+=dt;f.x+=Math.sin(f.w)*8*dt;if(f.y>Hh+4){f.y=-4;f.x=Math.random()*W}x.moveTo(f.x+f.r,f.y);x.arc(f.x,f.y,f.r,0,6.283)}x.fill()};
+  requestAnimationFrame(tick);
+}
+setTimeout(()=>{try{festSnow()}catch(e){}try{festGift()}catch(e){}},2500);
 
 function dailyStart(){
   const D=NSX.daily();DAILY={...D,coins0:0,won:false};
@@ -5245,6 +5286,10 @@ function dailyEnd(won){
   if(D.mod.k==='coins'&&runCoins>0){wallet+=runCoins;rw+=` Gold Rush doubled your ${runCoins.toLocaleString()} coins.`}
   if(won&&!st.done){st.done=true;LSS('nsxDailyN',LSG('nsxDailyN',0)+1);const c=Math.round(DREW.coins*D.mod.x);wallet+=c;gems+=DREW.gems;rw+=` Daily reward: +${c.toLocaleString()} coins and +${DREW.gems} diamonds!`}
   else if(won)rw+=' You already claimed today\'s reward. This run still counts for your best score.';
+  let festNew=false;
+  if(won&&FEST_ON()){const f=fState();if(!f.wins.includes(D.d)){f.wins.push(D.d);LSS('nsxFest',f)}const n=f.wins.length;
+    if(n>=FEST_NEED&&!owned.includes('aurora')){owned.push('aurora');festNew=true;rw+=' 🎁 You unlocked the Aurora Sleigh! Equip it in your Hangar.'}
+    else if(!owned.includes('aurora'))rw+=` ❄ Frost Festival: ${Math.min(n,FEST_NEED)}/${FEST_NEED} wins.`}
   LSS('nsxDaily',st);save();
   const keepM=mode;mode='daily';try{hi.daily=Number.MAX_SAFE_INTEGER;if(typeof SB==='object'&&SB&&!SB.daily)SB.daily=[]}catch(e){}
   NSX.lastDaily=true;
@@ -5253,7 +5298,7 @@ function dailyEnd(won){
     $('otitle').textContent=won?'Challenge complete!':'Challenge failed';
     $('otext').textContent=(won?`You defeated the ${D.boss} with ${sc.toLocaleString()} points.`:`The ${D.boss} won this time. ${sc.toLocaleString()} points.`)+rw+` Best today: ${(st.best||0).toLocaleString()}.`;
     $('orank').textContent=gotNew&&sc>0?'New best for today!':'';$('nameRow').style.display='none';$('chalBtn').hidden=true;$('again').textContent='Try again';
-    shareSet(won?{t:`I beat today's Daily Challenge!`,s:`${D.boss} · ${D.mod.n} · ${sc.toLocaleString()} pts`}:null);
+    shareSet(festNew?{t:'I unlocked the Aurora Sleigh in the Frost Festival!',s:'Only until 1 January · Can you get it?'}:won?{t:`I beat today's Daily Challenge!`,s:`${D.boss} · ${D.mod.n} · ${sc.toLocaleString()} pts`}:null);
   },1300);
 }
 
