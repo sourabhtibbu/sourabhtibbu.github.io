@@ -5212,7 +5212,11 @@ const FEST_NEED=5;
 const FMODS={onelife:'Ice Heart',rockets:'Snowball Barrage',glass:'Frozen Fury',perk:"Santa's Blessing",coins:'Gift Rush'};
 const fState=()=>{const f=LSG('nsxFest',{});return{wins:Array.isArray(f.wins)?f.wins.filter(Number.isFinite):[],gifts:Array.isArray(f.gifts)?f.gifts:[]}};
 NSX.festOn=FEST_ON;NSX.fest=fState;
-NSX.daily=()=>{const r=rngOf(dayN()*7919+11);const pi=1+Math.floor(r()*17);const mod0=MODS[Math.floor(r()*MODS.length)];const mod=FEST_ON()?{...mod0,n:FMODS[mod0.k]||mod0.n}:mod0;const wep=['red','green','blue'][Math.floor(r()*3)];return{d:dayN(),pi,level:pi*5+5,boss:bossName(pi),mod,wep}};
+const QS=k=>{try{return new RegExp('[?&]'+k+'=1').test(location.search)}catch(e){return false}};
+const FINALE=()=>{if(QS('nye'))return true;const d=new Date();return d.getMonth()===11&&d.getDate()===31};
+const KMOD={k:'coins',n:'Krampus Kraken',t:'The Krampus Kraken stole the festival gifts! Every coin counts double, and the reward is doubled.',x:2};
+NSX.finale=FINALE;
+NSX.daily=()=>{const r=rngOf(dayN()*7919+11);const pi=1+Math.floor(r()*17);const mod0=MODS[Math.floor(r()*MODS.length)];const mod=FINALE()?KMOD:FEST_ON()?{...mod0,n:FMODS[mod0.k]||mod0.n}:mod0;const wep=['red','green','blue'][Math.floor(r()*3)];if(FINALE()){const kp=1;return{d:dayN(),pi:kp,level:kp*5+5,boss:'Krampus Kraken',krampus:1,mod,wep}}return{d:dayN(),pi,level:pi*5+5,boss:bossName(pi),mod,wep}};
 const DREW={coins:800,gems:5};
 const dState=()=>{const s=LSG('nsxDaily',{});if(s.d!==dayN())return{d:dayN(),best:0,done:false,tries:0};return s};
 let DAILY=null;      // the challenge being played right now
@@ -5266,7 +5270,41 @@ function festSnow(){
     for(const f of F){f.y+=f.v*dt;f.w+=dt;f.x+=Math.sin(f.w)*8*dt;if(f.y>Hh+4){f.y=-4;f.x=Math.random()*W}x.moveTo(f.x+f.r,f.y);x.arc(f.x,f.y,f.r,0,6.283)}x.fill()};
   requestAnimationFrame(tick);
 }
-setTimeout(()=>{try{festSnow()}catch(e){}try{festGift()}catch(e){}},2500);
+function nyCountdown(){
+  const d=new Date();if(!(QS('nye')||(d.getMonth()===11&&d.getDate()===31)))return;
+  const el=document.createElement('div');el.id='nsxNY';el.setAttribute('aria-live','off');
+  el.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 62px);transform:translateX(-50%);z-index:82;padding:6px 14px;border-radius:18px;background:rgba(216,32,58,.85);border:1px solid #ffd23d;color:#fff;font:800 13px Nunito,sans-serif;pointer-events:none;white-space:nowrap;box-shadow:0 0 14px rgba(255,210,61,.5)';
+  document.body.appendChild(el);
+  const up=()=>{const now=new Date(),t=new Date(now.getFullYear()+(now.getMonth()===11?1:0),0,1)-now;
+    el.hidden=typeof state!=='undefined'&&state!=='title';
+    if(t<=0||t>864e5&&!QS('nye')){el.remove();clearInterval(iv);if(t<=0)fireworks();return}
+    const h=Math.floor(t/36e5),m=Math.floor(t/6e4)%60,sc=Math.floor(t/1e3)%60,p=n=>String(n).padStart(2,'0');
+    el.textContent=`🎆 New Year in ${p(h)}:${p(m)}:${p(sc)}`};
+  const iv=setInterval(up,1000);up();
+}
+function fireworks(){
+  if(document.getElementById('nsxFW'))return;
+  const c=document.createElement('canvas');c.id='nsxFW';c.setAttribute('aria-hidden','true');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:83';document.body.appendChild(c);
+  const msg=document.createElement('div');msg.id='nsxFWm';msg.textContent='Happy New Year '+(new Date().getMonth()===11?new Date().getFullYear()+1:new Date().getFullYear())+'!';
+  msg.style.cssText='position:fixed;left:50%;top:26%;transform:translateX(-50%);z-index:83;pointer-events:none;font:400 clamp(26px,7vw,56px) Bungee,sans-serif;color:#ffd86a;text-shadow:0 0 18px #ff7a00,0 2px 0 #000;white-space:nowrap';document.body.appendChild(msg);
+  let reduce=false;try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+  const x=c.getContext('2d'),P=[];let W=0,Hh=0,last=0,t0=0,nextB=0;const r=Math.min(1.5,devicePixelRatio||1);
+  W=innerWidth;Hh=innerHeight;c.width=W*r;c.height=Hh*r;x.setTransform(r,0,0,r,0,0);
+  const COLS=['#ff4a5a','#ffd23d','#3fd0ff','#5fe36a','#ff6fb5','#ffffff'];
+  const burst=()=>{const cx=W*(.15+Math.random()*.7),cy=Hh*(.12+Math.random()*.4),col=COLS[Math.floor(Math.random()*COLS.length)],n=(typeof LOW!=='undefined'&&LOW)?40:70;
+    for(let i=0;i<n;i++){const a=Math.random()*6.283,v=60+Math.random()*170;P.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1.2+Math.random()*.6,col})}
+    try{tone(220+Math.random()*120,.25,'triangle',.03)}catch(e){}};
+  const tick=t=>{if(!t0)t0=t;const el=(t-t0)/1000,dt=Math.min(.05,(t-last)/1000||0);last=t;
+    if(el>15){c.remove();msg.remove();return}requestAnimationFrame(tick);
+    if(reduce){return}
+    if(el<12&&el>=nextB){burst();nextB=el+.45+Math.random()*.5}
+    x.clearRect(0,0,W,Hh);
+    for(let i=P.length-1;i>=0;i--){const p=P[i];p.l-=dt;if(p.l<=0){P.splice(i,1);continue}p.vy+=90*dt;p.vx*=.985;p.vy*=.985;p.x+=p.vx*dt;p.y+=p.vy*dt;x.globalAlpha=Math.min(1,p.l);x.fillStyle=p.col;x.fillRect(p.x-1.5,p.y-1.5,3,3)}x.globalAlpha=1};
+  requestAnimationFrame(tick);
+}
+NSX.fireworks=fireworks;
+function nyCheck(){const d=new Date();if(QS('ny')||(d.getMonth()===0&&d.getDate()===1)){const k='nsxNY'+d.getFullYear();if(QS('ny')||!LSG(k,0)){LSS(k,1);const go=()=>{if(typeof state!=='undefined'&&state==='title'&&!document.querySelector('.nsx:not([hidden])'))fireworks();else setTimeout(go,2000)};go()}}}
+setTimeout(()=>{try{festSnow()}catch(e){}try{festGift()}catch(e){}try{nyCountdown()}catch(e){}try{nyCheck()}catch(e){}},2500);
 
 function dailyStart(){
   const D=NSX.daily();DAILY={...D,coins0:0,won:false};
@@ -5276,9 +5314,17 @@ function dailyStart(){
   try{pm='solo'}catch(e){}
   begin('campaign',sv);
   const wait=setInterval(()=>{if(state==='play'&&players.length){clearInterval(wait);if(!DAILY)return;
-    banner('Daily Challenge',D.mod.n+' · defeat the '+D.boss,2.6);if(D.mod.k==='perk')setTimeout(()=>{if(DAILY&&state==='play')perkPick('Lucky Start')},1800)}},200);
+    banner(D.krampus?'❄ Festival Finale':'Daily Challenge',D.krampus?'The Krampus Kraken stole the gifts!':D.mod.n+' · defeat the '+D.boss,2.6);
+    if(D.krampus){const hw=setInterval(()=>{if(!DAILY){clearInterval(hw);return}if(boss&&boss.m&&!boss.krHat){clearInterval(hw);try{krampusHat(boss)}catch(e){}}},250)}if(D.mod.k==='perk')setTimeout(()=>{if(DAILY&&state==='play')perkPick('Lucky Start')},1800)}},200);
 }
 
+function krampusHat(B){B.krHat=1;const g=new THREE.Group(),red=new THREE.MeshStandardMaterial({color:0xd8203a,roughness:.6}),wh=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.9});
+  const cone=new THREE.Mesh(new THREE.ConeGeometry(.75,1.6,20),red);cone.position.y=.8;cone.rotation.z=-.35;g.add(cone);
+  const brim=new THREE.Mesh(new THREE.TorusGeometry(.78,.2,10,28),wh);brim.rotation.x=Math.PI/2;g.add(brim);
+  const pom=new THREE.Mesh(new THREE.SphereGeometry(.26,14,10),wh);pom.position.set(.55,1.5,0);g.add(pom);
+  g.position.set(0,.78,.25);g.scale.setScalar(.9);B.m.add(g);
+  try{$('bossn').textContent='KRAMPUS KRAKEN'}catch(e){}
+  try{say(B.x,B.y-3.5,'Ho ho NO! These gifts are mine!','#ff8a94',21)}catch(e){}}
 function dailyEnd(won){
   const D=DAILY;if(!D)return;DAILY=null;
   const st=dState();const sc=Math.floor(score||0);let gotNew=sc>(st.best||0);if(gotNew)st.best=sc;
@@ -5287,6 +5333,7 @@ function dailyEnd(won){
   if(won&&!st.done){st.done=true;LSS('nsxDailyN',LSG('nsxDailyN',0)+1);const c=Math.round(DREW.coins*D.mod.x);wallet+=c;gems+=DREW.gems;rw+=` Daily reward: +${c.toLocaleString()} coins and +${DREW.gems} diamonds!`}
   else if(won)rw+=' You already claimed today\'s reward. This run still counts for your best score.';
   let festNew=false;
+  if(won&&D.krampus&&!LSG('nsxFestHero',0)){LSS('nsxFestHero',1);rw+=' 🎄 You won the title "Festival Hero 2026"! Wear it from the Boss Book.'}
   if(won&&FEST_ON()){const f=fState();if(!f.wins.includes(D.d)){f.wins.push(D.d);LSS('nsxFest',f)}const n=f.wins.length;
     if(n>=FEST_NEED&&!owned.includes('aurora')){owned.push('aurora');festNew=true;rw+=' 🎁 You unlocked the Aurora Sleigh! Equip it in your Hangar.'}
     else if(!owned.includes('aurora'))rw+=` ❄ Frost Festival: ${Math.min(n,FEST_NEED)}/${FEST_NEED} wins.`}
@@ -5298,7 +5345,7 @@ function dailyEnd(won){
     $('otitle').textContent=won?'Challenge complete!':'Challenge failed';
     $('otext').textContent=(won?`You defeated the ${D.boss} with ${sc.toLocaleString()} points.`:`The ${D.boss} won this time. ${sc.toLocaleString()} points.`)+rw+` Best today: ${(st.best||0).toLocaleString()}.`;
     $('orank').textContent=gotNew&&sc>0?'New best for today!':'';$('nameRow').style.display='none';$('chalBtn').hidden=true;$('again').textContent='Try again';
-    shareSet(festNew?{t:'I unlocked the Aurora Sleigh in the Frost Festival!',s:'Only until 1 January · Can you get it?'}:won?{t:`I beat today's Daily Challenge!`,s:`${D.boss} · ${D.mod.n} · ${sc.toLocaleString()} pts`}:null);
+    shareSet(won&&D.krampus?{t:'I saved the festival gifts from the Krampus Kraken!',s:'Frost Festival finale · Festival Hero 2026'}:festNew?{t:'I unlocked the Aurora Sleigh in the Frost Festival!',s:'Only until 1 January · Can you get it?'}:won?{t:`I beat today's Daily Challenge!`,s:`${D.boss} · ${D.mod.n} · ${sc.toLocaleString()} pts`}:null);
   },1300);
 }
 
@@ -5462,6 +5509,7 @@ const TITLES=[
   {k:'hunter',i:'🎯',n:'Boss Hunter',t:'Defeat 10 different bosses',ok:(b)=>Object.keys(b).length>=10},
   {k:'speed',i:'⏱️',n:'Speed Demon',t:'Defeat any boss in under 20 seconds',ok:(b)=>Object.values(b).some(r=>r.best&&r.best<20)},
   {k:'daily',i:'📅',n:'Daily Hero',t:'Complete 7 Daily Challenges',ok:()=>NSX.dailyWins()>=7},
+  {k:'festival',i:'🎄',n:'Festival Hero 2026',t:'Defeat the Krampus Kraken on New Year\'s Eve',ok:()=>!!LSG('nsxFestHero',0)},
   {k:'legend',i:'👑',n:'Galaxy Legend',t:'Defeat all 20 bosses',ok:(b)=>Object.keys(b).length>=20}];
 NSX.titles=()=>{const b=NSX.book();return TITLES.map(t=>({...t,got:!!t.ok(b)}))};
 NSX.title=()=>{const k=LSG('nsxTitle','');const t=NSX.titles().find(x=>x.k===k&&x.got);return t?t.n:''};
