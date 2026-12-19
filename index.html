@@ -1297,7 +1297,7 @@ body:has(.mbfx) #topbar,body:has(.mbfx) #navbar{z-index:86}
 <script src="lib/three.min.js"></script>
 <script src="lib/GLTFLoader.js"></script>
 <script src="vh/VoidHarbingerEffects.js"></script><script src="vh/VoidHarbingerAnimations.js"></script><script src="vh/VoidHarbingerAudio.js"></script><script src="vh/VoidHarbingerAttacks.js"></script><script src="vh/VoidHarbingerPhases.js"></script><script src="vh/VoidHarbingerAI.js"></script><script src="vh/VoidHarbingerBoss.js"></script>
-<script src="nb/NebulaBossKit.js"></script><script src="nb/WhiteDragonEffects.js"></script><script src="nb/WhiteDragonAnimations.js"></script><script src="nb/WhiteDragonAttacks.js"></script><script src="nb/WhiteDragonAI.js"></script><script src="nb/WhiteDragonBoss.js"></script><script src="nb/RedDragonEffects.js"></script><script src="nb/RedDragonAnimations.js"></script><script src="nb/RedDragonAttacks.js"></script><script src="nb/RedDragonAI.js"></script><script src="nb/RedDragonBoss.js"></script><script src="nb/PurpleAlienEffects.js"></script><script src="nb/PurpleAlienAnimations.js"></script><script src="nb/PurpleAlienAttacks.js"></script><script src="nb/PurpleAlienAI.js"></script><script src="nb/PurpleAlienBoss.js"></script><script src="nb/GoldAlienEffects.js"></script><script src="nb/GoldAlienAnimations.js"></script><script src="nb/GoldAlienAttacks.js"></script><script src="nb/GoldAlienAI.js"></script><script src="nb/GoldAlienBoss.js"></script><script src="ps/PremiumShips.js"></script><script src="config.js"></script>
+<script src="nb/NebulaBossKit.js"></script><script src="nb/WhiteDragonEffects.js"></script><script src="nb/WhiteDragonAnimations.js"></script><script src="nb/WhiteDragonAttacks.js"></script><script src="nb/WhiteDragonAI.js"></script><script src="nb/WhiteDragonBoss.js"></script><script src="nb/RedDragonEffects.js"></script><script src="nb/RedDragonAnimations.js"></script><script src="nb/RedDragonAttacks.js"></script><script src="nb/RedDragonAI.js"></script><script src="nb/RedDragonBoss.js"></script><script src="nb/PurpleAlienEffects.js"></script><script src="nb/PurpleAlienAnimations.js"></script><script src="nb/PurpleAlienAttacks.js"></script><script src="nb/PurpleAlienAI.js"></script><script src="nb/PurpleAlienBoss.js"></script><script src="nb/GoldAlienEffects.js"></script><script src="nb/GoldAlienAnimations.js"></script><script src="nb/GoldAlienAttacks.js"></script><script src="nb/GoldAlienAI.js"></script><script src="nb/GoldAlienBoss.js"></script><script src="nb/CrimsonAnnihilator.js"></script><script src="nb/VoidWarden.js"></script><script src="ps/PremiumShips.js"></script><script src="config.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1806,7 +1806,7 @@ try{if(GLL){const bin=atob(CRYS_GLB),u=new Uint8Array(bin.length);for(let i=0;i<
 // bosses are big (2048 textures): load each one just before its fight, keep at most two in memory
 const bossLoads={};
 function freeModel(k){const sc=MOD[k];if(!sc)return;sc.traverse(o=>{if(o.isMesh){o.geometry.dispose();const m=o.material;['map','normalMap','metalnessMap','roughnessMap','emissiveMap','aoMap'].forEach(t=>{if(m[t])m[t].dispose()});m.dispose()}});delete MOD[k];delete bossLoads[k]}
-function loadBoss(id){if(typeof NBX!=='undefined'&&NBX[id])return Promise.resolve();if(id==='overmind'&&!MOD.boss_overmind_true)loadModel('boss_overmind_true');const k='boss_'+id;if(!bossLoads[k]){bossLoads[k]=loadModel(k).then(()=>{Object.keys(MOD).filter(x=>x.startsWith('boss_')&&x!==k&&!(boss&&'boss_'+boss.def.id===x)).forEach(freeModel)})}return bossLoads[k]}
+function loadBoss(id){if(typeof NBX!=='undefined'&&NBX[id]&&!(window.NB&&NB.DEFS&&NB.DEFS[id]))return Promise.resolve();if(id==='overmind'&&!MOD.boss_overmind_true)loadModel('boss_overmind_true');const k='boss_'+id;if(!bossLoads[k]){bossLoads[k]=loadModel(k).then(()=>{Object.keys(MOD).filter(x=>x.startsWith('boss_')&&x!==k&&!(boss&&'boss_'+boss.def.id===x)).forEach(freeModel)})}return bossLoads[k]}
 // recolour a texture: saturated pixels take the new hue, neutral pixels are tinted by the hull colour
 const recolCache={};
 function recolTex(src,key,hueHex,hullHex,keepNeutral){if(recolCache[key])return recolCache[key];const img=src.image,w=img.width,hgt=img.height,c=document.createElement('canvas');c.width=w;c.height=hgt;const g=c.getContext('2d');g.drawImage(img,0,0);
@@ -3895,8 +3895,8 @@ function begin(m,sv){try{audioInit();ac.resume()}catch(e){}if(m)mode=m;
 const INTRO_STORY=[[0,6.2,'The Solar System. Eight worlds, billions of lives, all at peace.'],[6.6,12.4,'Then the Swarm arrived: a jelly-alien armada from beyond the galaxy.'],
   [12.8,19,'Their eggs rained from the sky. One by one, the planets fell silent.'],[19.4,25,'At the edge of the system, one starfighter is still flying.'],[25.6,31,'You are the last hope. Save the Solar System.']];
 const INTRO_CREDITS=[['Nebula Swarm','A game by Sourabh Manda Studios'],['Created and directed by','Sourabh Manda'],['Game design','Sourabh Manda'],['Programming, effects and sound design','Sourabh Manda with Claude'],
-  ['3D characters and ships','Made with Tripo AI'],['Void Harbinger model','Made with Higgsfield'],['Void Harbinger voice','eSpeak NG, processed'],['Engine','three.js'],['Special thanks','The Nebula testers'],['And you, pilot','Good luck out there']];
-const INTRO_LEN=44;let introOn=false,intro=null;
+  ['3D characters and ships','Made with Tripo AI'],['Void Harbinger model','Made with Higgsfield'],['Crimson Annihilator model','“Le Pink Mech” by Jungle Jim · CC BY 4.0'],['Void Warden model','“Alien Robot Draft” by OniRise · CC BY 4.0'],['Void Harbinger voice','eSpeak NG, processed'],['Engine','three.js'],['Special thanks','The Nebula testers'],['And you, pilot','Good luck out there']];
+const INTRO_LEN=Math.max(44,32.5+INTRO_CREDITS.length*1.55);let introOn=false,intro=null;
 /* the 30-second cinematic (rendered from the game's own 3D models): portrait or landscape file to match the screen.
    If the video cannot play, the drawn intro below takes over. */
 // the intro film comes in six shapes; play the one closest to the screen, and switch if the device is rotated
@@ -3936,7 +3936,7 @@ const END_SECTIONS=[
   ['Game creator / developer',[['Created and directed by','Sourabh Manda'],['A game by','Sourabh Manda Studios']]],
   ['Game design',[['Game design','Sourabh Manda']]],
   ['Game programming',[['Programming','Sourabh Manda with Claude'],['Engine','three.js']]],
-  ['3D art & visual design',[['3D characters and ships','Made with Tripo AI'],['Intro film','Rendered from the game in its own engine'],['Ending artwork','Earth and galaxy artwork supplied by Sourabh Manda'],['Typefaces','Bungee · Nunito · Russo One · Orbitron (SIL Open Font License)']]],
+  ['3D art & visual design',[['3D characters and ships','Made with Tripo AI'],['Intro film','Rendered from the game in its own engine'],['Crimson Annihilator','“Le Pink Mech” by Jungle Jim (sketchfab.com) · CC BY 4.0 · re-rigged and animated'],['Void Warden','“Alien Robot Draft” by OniRise (sketchfab.com) · CC BY 4.0 · re-rigged and animated'],['Ending artwork','Earth and galaxy artwork supplied by Sourabh Manda'],['Typefaces','Bungee · Nunito · Russo One · Orbitron (SIL Open Font License)']]],
   ['Spaceship design',[['Legendary Spaceship models','Made with Higgsfield']],'ships'],
   ['Boss design',[['Void Harbinger model','Made with Higgsfield']],'bosses'],
   ['Enemy design',[],'elites'],

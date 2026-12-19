@@ -124,7 +124,7 @@ FX.holoMat=(c1,c2)=>new T.ShaderMaterial({skinning:true,transparent:true,depthWr
     float fr=pow(1.-abs(dot(normalize(vN),normalize(vV))),2.);float scan=.5+.5*sin(vOP.y*200.-uTime*12.);vec3 c=mix(uC2,uC1,fr*.7+.3)*(fr*2.4+.25+scan*.22)*(1.+uHot);
     if(uDis>0.)c+=uC1*smoothstep(.1,0.,n-(uDis*1.15-.08))*4.;gl_FragColor=vec4(c*uA,1.);}`});
 /* body material: four mask glows, rim, rage, cracks, coat (ice / ash), dissolve, silhouette, hit flash */
-FX.patchBody=(mat,cols)=>{const v3=c=>({value:new T.Color(c)});const U={uTime:{value:0},uA:{value:0},uB:{value:0},uC:{value:0},uD:{value:0},uCrack:{value:0},uDis:{value:0},uDark:{value:0},uRim:{value:0},uFlash:{value:0},uRage:{value:0},uEmi:{value:1},uCoat:{value:0},
+FX.patchBody=(mat,cols,SH)=>{const v3=c=>({value:new T.Color(c)});const U=SH||{uTime:{value:0},uA:{value:0},uB:{value:0},uC:{value:0},uD:{value:0},uCrack:{value:0},uDis:{value:0},uDark:{value:0},uRim:{value:0},uFlash:{value:0},uRage:{value:0},uEmi:{value:1},uCoat:{value:0},
     cA:v3(cols.a),cB:v3(cols.b),cC:v3(cols.c),cD:v3(cols.d),cCrack:v3(cols.crack||cols.a),cRim:v3(cols.rim||cols.a),cRage:v3(cols.rage||cols.d),cCoat:v3(cols.coat||0xdff6ff),cDis:v3(cols.dis||cols.a)};
   mat.userData.nb=U;mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 _vhmask;varying vec4 vMask;varying vec3 vOP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvMask=_vhmask;vOP=position;');
@@ -296,9 +296,14 @@ NB.spawn=(e)=>{NB.reset();const def=REG[e.def.id];FX.init();SND.reset();NB.prelo
     if(!keepHz){B.hz.forEach(h=>h.kill&&h.kill());B.hz.length=0}if(B.U){B.U.uA.value=B.U.uB.value=B.U.uC.value=0}};
   B.say=(k,txt,dur)=>{SND.voice(def.id,k);if(txt)UI.sub(txt,dur||3)};
   A.scene.add(B.holder);B.holder.visible=false;document.body.classList.add('nbIntro');document.documentElement.style.setProperty('--nbs',def.uiGlow||'#7a2cff');
-  const go=()=>{if(!B||B.e!==e||B.model)return;const src=A.MOD[def.model];if(!src)return;const m=NB.cloneSkinned(src);let mesh=null;
+  const go=()=>{if(!B||B.e!==e||B.model)return;const src=A.MOD[def.model];if(!src)return;let m,mesh=null;
+    if(def.rigid){/* rigid rig: J_<name> pivot nodes turn whole mesh parts; every part shares one set of body uniforms */
+      m=src.clone(true);const mm=new Map();B.mats=[];
+      m.traverse(o=>{if(/^J_/.test(o.name)){o.isBone=true;o.name=o.name.slice(2)}if(o.isMesh){o.frustumCulled=false;let c=mm.get(o.material);if(!c){c=o.material.clone();c.envMapIntensity=def.env||1;mm.set(o.material,c);B.mats.push(c)}o.material=c;if(!mesh)mesh=o}});
+      B.U=FX.patchBody(B.mats[0],def.cols);for(let i=1;i<B.mats.length;i++)FX.patchBody(B.mats[i],def.cols,B.U);B.model=m;B.mesh=null}
+    else{m=NB.cloneSkinned(src);
     m.traverse(o=>{if(o.isSkinnedMesh){o.frustumCulled=false;o.material=o.material.clone();o.material.envMapIntensity=def.env||1;mesh=o}});
-    B.model=m;B.mesh=mesh;B.U=FX.patchBody(mesh.material,def.cols);m.scale.setScalar(def.scale);B.holder.add(m);B.an=AN.create(m,def.anim);B.CH=def.chest.clone().multiplyScalar(def.scale);
+    B.model=m;B.mesh=mesh;B.U=FX.patchBody(mesh.material,def.cols)}m.scale.setScalar(def.scale);B.holder.add(m);B.an=AN.create(m,def.anim);B.CH=def.chest.clone().multiplyScalar(def.scale);
     if(def.setup)def.setup(B);B.holder.visible=true};
   if(A.MOD[def.model])go();else (A.loadBoss(def.id)||Promise.resolve()).then(go);
   const seen=A.LS.get('nbIntro_'+def.id,0),sk=document.getElementById('nbSkip');if(sk)sk.style.display=seen?'block':'none';A.bossBar(false)};
@@ -352,7 +357,7 @@ NB.update=(e,dt)=>{if(!B||B.e!==e){e.y=60;return}B.time+=dt;if(!B.model){e.y=60;
 NB.frame=(dt)=>{uiStep(dt);if(!A)return;if(B||post)FX.update(dt);
   if(B&&(!A.boss||A.boss!==B.e)&&!B.dead){NB.reset();return}
   if(post){post.t+=dt;if(B)for(let i=B.hz.length-1;i>=0;i--){const h=B.hz[i];if(!h.u(dt)){h.kill&&h.kill();B.hz.splice(i,1)}}NB.cam.x*=.9;NB.cam.y*=.9;NB.cam.z*=.9;if(post.t>9){post=null;NB.reset()}}};
-NB.reset=()=>{if(B){B.acts.forEach(a=>a.cancel&&a.cancel());B.hz.forEach(h=>h.kill&&h.kill());if(B.holder&&B.holder.parent)B.holder.parent.remove(B.holder);if(B.mesh)B.mesh.material.dispose();if(B.def.cleanup)B.def.cleanup(B)}
+NB.reset=()=>{if(B){B.acts.forEach(a=>a.cancel&&a.cancel());B.hz.forEach(h=>h.kill&&h.kill());if(B.holder&&B.holder.parent)B.holder.parent.remove(B.holder);if(B.mesh)B.mesh.material.dispose();if(B.mats)B.mats.forEach(x=>x.dispose());if(B.def.cleanup)B.def.cleanup(B)}
   if(A)for(const p of A.players){p._nbSlow=0;p._nbSlowK=1}
   B=null;post=null;NB.cam.x=NB.cam.y=NB.cam.z=0;try{FX.reset()}catch(e){}if(ui){UI.hide();const sk=document.getElementById('nbSkip');if(sk)sk.style.display='none'}document.body.classList.remove('nbWin','nbIntro')};
 /* helpers the bosses share */
