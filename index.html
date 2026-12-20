@@ -1506,7 +1506,7 @@ const haze=(()=>{const c=document.createElement('canvas'),R=512;c.width=c.height
   const tx=new THREE.CanvasTexture(c);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(1.4,1.4);
   const m=new THREE.Mesh(new THREE.PlaneGeometry(220,220),new THREE.MeshBasicMaterial({map:tx,transparent:true,opacity:LOW?.35:.5,depthWrite:false}));m.position.z=-60;scene.add(m);return m})();
 let lastBp=-1;
-function bgTick(dt){beatTick(dt);emoTick(dt);popTick(dt);if(state==='play'){puCD-=dt;if(bonusT<=0&&!boss)puDry+=dt;holeTick(dt);sweepT-=dt;bonusTick(dt)}const bp=MB.pulse,sp=state==='play'?1:.3;
+function bgTick(dt){tgTick(dt);beatTick(dt);emoTick(dt);popTick(dt);if(state==='play'){puCD-=dt;if(bonusT<=0&&!boss)puDry+=dt;holeTick(dt);sweepT-=dt;bonusTick(dt)}const bp=MB.pulse,sp=state==='play'?1:.3;
   haze.material.map.offset.y+=dt*.012*sp;haze.material.map.offset.x=Math.sin(performance.now()*.00005)*.08;
   const px=players&&players[0]?players[0].x||0:0;neb.position.x+=((-px*.3)-neb.position.x)*Math.min(1,dt*1.5);haze.position.x+=((-px*.7)-haze.position.x)*Math.min(1,dt*1.5);
   starPts.material.size=STAR0*(1+.3*bp);starPts.material.opacity=.7+.3*bp;neb.material.color.setScalar(Math.min(1,.84+.16*bp*(boss?1.25:1)));
@@ -2254,7 +2254,7 @@ const TRKN={load:'Void Harbinger',menu:'Nebula Swarm Theme',aurora:'Aurora Run',
 const SYSK=['aurora','ember','frost','void'];
 
 const BEATS={load:{bpm:96,off:0.03,ls:5.0,le:45.0},menu:{bpm:112,off:0.06,ls:59.524,le:89.524},aurora:{bpm:128,off:0.06,ls:82.091,le:119.591},ember:{bpm:136,off:0.07,ls:87.864,le:119.629},frost:{bpm:132,off:0.065,ls:44.156,le:116.883},void:{bpm:140,off:0.07,ls:87.927,le:115.356},boss:{bpm:150,off:0.07,ls:12.87,le:116.87},final:{bpm:160,off:0.07,ls:12.07,le:117.07}};
-Object.keys({b_colossus:{bpm:152.0,off:0.05,ls:3.344,le:80.155},b_djinn:{bpm:143.6,off:0.05,ls:13.793,le:75.511},b_dragon:{bpm:152.0,off:0.05,ls:10.983,le:54.335},b_dreadnought:{bpm:129.2,off:0.05,ls:13.584,le:58.584},b_e_blinker:{bpm:143.6,off:0.05,ls:10.077,le:40.472},b_e_cyclops:{bpm:129.2,off:0.05,ls:13.955,le:36.107},b_e_grunt:{bpm:143.6,off:0.05,ls:13.375,le:39.845},b_e_guardian:{bpm:152.0,off:0.05,ls:3.32,le:41.726},b_e_heavy:{bpm:143.6,off:0.05,ls:2.694,le:36.989},b_e_medic:{bpm:129.2,off:0.05,ls:4.272,le:39.102},b_e_spitter:{bpm:152.0,off:0.05,ls:6.525,le:38.522},b_e_splitter:{bpm:69.8,off:0.05,ls:4.389,le:28.398},b_e_zoomer:{bpm:161.5,off:0.05,ls:4.11,le:40.496},b_gazer:{bpm:117.5,off:0.05,ls:8.591,le:82.083},b_golem:{bpm:172.3,off:0.05,ls:11.773,le:65.434},b_hive:{bpm:86.1,off:0.05,ls:12.771,le:73.12},b_hydra:{bpm:99.4,off:0.05,ls:8.522,le:78.925},b_kraken:{bpm:143.6,off:0.05,ls:3.019,le:80.805},b_leviathan:{bpm:112.3,off:0.05,ls:13.096,le:68.731},b_mantis:{bpm:129.2,off:0.05,ls:13.537,le:77.926},b_omtrue:{bpm:89.1,off:0.05,ls:8.777,le:83.453},b_overmind:{bpm:129.2,off:0.05,ls:4.249,le:96.572},b_prism:{bpm:136.0,off:0.05,ls:1.393,le:53.267},b_queen:{bpm:143.6,off:0.05,ls:12.121,le:80.689},b_reaper:{bpm:99.4,off:0.05,ls:10.913,le:75.72},b_spider:{bpm:172.3,off:0.05,ls:2.949,le:78.019},b_titan:{bpm:107.7,off:0.05,ls:1.579,le:83.36},b_warden:{bpm:95.7,off:0.05,ls:4.528,le:80.318},b_witch:{bpm:117.5,off:0.05,ls:6.618,le:80.132},b_wyrm:{bpm:161.5,off:0.05,ls:7.616,le:87.121}}).forEach(k=>{TRK[k]='music/'+k+'.mp3'});Object.assign(BEATS,{b_colossus:{bpm:152.0,off:0.05,ls:3.344,le:80.155},b_djinn:{bpm:143.6,off:0.05,ls:13.793,le:75.511},b_dragon:{bpm:152.0,off:0.05,ls:10.983,le:54.335},b_dreadnought:{bpm:129.2,off:0.05,ls:13.584,le:58.584},b_e_blinker:{bpm:143.6,off:0.05,ls:10.077,le:40.472},b_e_cyclops:{bpm:129.2,off:0.05,ls:13.955,le:36.107},b_e_grunt:{bpm:143.6,off:0.05,ls:13.375,le:39.845},b_e_guardian:{bpm:152.0,off:0.05,ls:3.32,le:41.726},b_e_heavy:{bpm:143.6,off:0.05,ls:2.694,le:36.989},b_e_medic:{bpm:129.2,off:0.05,ls:4.272,le:39.102},b_e_spitter:{bpm:152.0,off:0.05,ls:6.525,le:38.522},b_e_splitter:{bpm:69.8,off:0.05,ls:4.389,le:28.398},b_e_zoomer:{bpm:161.5,off:0.05,ls:4.11,le:40.496},b_gazer:{bpm:117.5,off:0.05,ls:8.591,le:82.083},b_golem:{bpm:172.3,off:0.05,ls:11.773,le:65.434},b_hive:{bpm:86.1,off:0.05,ls:12.771,le:73.12},b_hydra:{bpm:99.4,off:0.05,ls:8.522,le:78.925},b_kraken:{bpm:143.6,off:0.05,ls:3.019,le:80.805},b_leviathan:{bpm:112.3,off:0.05,ls:13.096,le:68.731},b_mantis:{bpm:129.2,off:0.05,ls:13.537,le:77.926},b_omtrue:{bpm:89.1,off:0.05,ls:8.777,le:83.453},b_overmind:{bpm:129.2,off:0.05,ls:4.249,le:96.572},b_prism:{bpm:136.0,off:0.05,ls:1.393,le:53.267},b_queen:{bpm:143.6,off:0.05,ls:12.121,le:80.689},b_reaper:{bpm:99.4,off:0.05,ls:10.913,le:75.72},b_spider:{bpm:172.3,off:0.05,ls:2.949,le:78.019},b_titan:{bpm:107.7,off:0.05,ls:1.579,le:83.36},b_warden:{bpm:95.7,off:0.05,ls:4.528,le:80.318},b_witch:{bpm:117.5,off:0.05,ls:6.618,le:80.132},b_wyrm:{bpm:161.5,off:0.05,ls:7.616,le:87.121}});Object.assign(TRKN,{b_colossus:"Boneflayer Theme",b_djinn:"Thunder Djinn Theme",b_dragon:"Nova Dragon Theme",b_dreadnought:"Iron Juggernaut Theme",b_e_blinker:"Phase Stalker Theme",b_e_cyclops:"Beam Sentinel Theme",b_e_grunt:"Swarm Mother Theme",b_e_guardian:"Shield Warlord Theme",b_e_heavy:"Siege Bomber Theme",b_e_medic:"Plague Doctor Theme",b_e_spitter:"Brood Captain Theme",b_e_splitter:"Hydra Spawn Theme",b_e_zoomer:"Comet Rider Theme",b_gazer:"Abyssal Drake Theme",b_golem:"Magma Golem Theme",b_hive:"Deathstalker Theme",b_hydra:"Ninefold Inferno Theme",b_kraken:"Storm Kraken Theme",b_leviathan:"Abyss Leviathan Theme",b_mantis:"Starblade Paladin Theme",b_omtrue:"True Form Theme",b_overmind:"The Overmind Theme",b_prism:"Gilded Warlord Theme",b_queen:"Jelly Queen Theme",b_reaper:"Spectral Revenant Theme",b_spider:"Brood Mother Theme",b_titan:"Titan Core Theme",b_warden:"Black Hole Warden Theme",b_witch:"Void Witch Theme",b_wyrm:"Inferno Wyrm Theme"});Object.assign(TRKN,{b_leviathan:'Frost Sovereign Theme',b_dragon:'Inferno Tyrant Theme',b_spider:'Void Predator Theme',b_djinn:'Celestial Overlord Theme'});
+Object.keys({b_colossus:{bpm:152.0,off:0.05,ls:3.344,le:80.155},b_djinn:{bpm:143.6,off:0.05,ls:13.793,le:75.511},b_dragon:{bpm:152.0,off:0.05,ls:10.983,le:54.335},b_dreadnought:{bpm:129.2,off:0.05,ls:13.584,le:58.584},b_e_blinker:{bpm:143.6,off:0.05,ls:10.077,le:40.472},b_e_cyclops:{bpm:129.2,off:0.05,ls:13.955,le:36.107},b_e_grunt:{bpm:143.6,off:0.05,ls:13.375,le:39.845},b_e_guardian:{bpm:152.0,off:0.05,ls:3.32,le:41.726},b_e_heavy:{bpm:143.6,off:0.05,ls:2.694,le:36.989},b_e_medic:{bpm:129.2,off:0.05,ls:4.272,le:39.102},b_e_spitter:{bpm:152.0,off:0.05,ls:6.525,le:38.522},b_e_splitter:{bpm:69.8,off:0.05,ls:4.389,le:28.398},b_e_zoomer:{bpm:161.5,off:0.05,ls:4.11,le:40.496},b_gazer:{bpm:117.5,off:0.05,ls:8.591,le:82.083},b_golem:{bpm:172.3,off:0.05,ls:11.773,le:65.434},b_hive:{bpm:86.1,off:0.05,ls:12.771,le:73.12},b_hydra:{bpm:99.4,off:0.05,ls:8.522,le:78.925},b_kraken:{bpm:143.6,off:0.05,ls:3.019,le:80.805},b_leviathan:{bpm:112.3,off:0.05,ls:13.096,le:68.731},b_mantis:{bpm:129.2,off:0.05,ls:13.537,le:77.926},b_omtrue:{bpm:89.1,off:0.05,ls:8.777,le:83.453},b_overmind:{bpm:129.2,off:0.05,ls:4.249,le:96.572},b_prism:{bpm:136.0,off:0.05,ls:1.393,le:53.267},b_queen:{bpm:143.6,off:0.05,ls:12.121,le:80.689},b_reaper:{bpm:99.4,off:0.05,ls:10.913,le:75.72},b_spider:{bpm:172.3,off:0.05,ls:2.949,le:78.019},b_titan:{bpm:107.7,off:0.05,ls:1.579,le:83.36},b_warden:{bpm:95.7,off:0.05,ls:4.528,le:80.318},b_witch:{bpm:117.5,off:0.05,ls:6.618,le:80.132},b_wyrm:{bpm:161.5,off:0.05,ls:7.616,le:87.121}}).forEach(k=>{TRK[k]='music/'+k+'.mp3'});Object.assign(BEATS,{b_colossus:{bpm:152.0,off:0.05,ls:3.344,le:80.155},b_djinn:{bpm:143.6,off:0.05,ls:13.793,le:75.511},b_dragon:{bpm:152.0,off:0.05,ls:10.983,le:54.335},b_dreadnought:{bpm:129.2,off:0.05,ls:13.584,le:58.584},b_e_blinker:{bpm:143.6,off:0.05,ls:10.077,le:40.472},b_e_cyclops:{bpm:129.2,off:0.05,ls:13.955,le:36.107},b_e_grunt:{bpm:143.6,off:0.05,ls:13.375,le:39.845},b_e_guardian:{bpm:152.0,off:0.05,ls:3.32,le:41.726},b_e_heavy:{bpm:143.6,off:0.05,ls:2.694,le:36.989},b_e_medic:{bpm:129.2,off:0.05,ls:4.272,le:39.102},b_e_spitter:{bpm:152.0,off:0.05,ls:6.525,le:38.522},b_e_splitter:{bpm:69.8,off:0.05,ls:4.389,le:28.398},b_e_zoomer:{bpm:161.5,off:0.05,ls:4.11,le:40.496},b_gazer:{bpm:117.5,off:0.05,ls:8.591,le:82.083},b_golem:{bpm:172.3,off:0.05,ls:11.773,le:65.434},b_hive:{bpm:86.1,off:0.05,ls:12.771,le:73.12},b_hydra:{bpm:99.4,off:0.05,ls:8.522,le:78.925},b_kraken:{bpm:143.6,off:0.05,ls:3.019,le:80.805},b_leviathan:{bpm:112.3,off:0.05,ls:13.096,le:68.731},b_mantis:{bpm:129.2,off:0.05,ls:13.537,le:77.926},b_omtrue:{bpm:89.1,off:0.05,ls:8.777,le:83.453},b_overmind:{bpm:129.2,off:0.05,ls:4.249,le:96.572},b_prism:{bpm:136.0,off:0.05,ls:1.393,le:53.267},b_queen:{bpm:143.6,off:0.05,ls:12.121,le:80.689},b_reaper:{bpm:99.4,off:0.05,ls:10.913,le:75.72},b_spider:{bpm:172.3,off:0.05,ls:2.949,le:78.019},b_titan:{bpm:107.7,off:0.05,ls:1.579,le:83.36},b_warden:{bpm:95.7,off:0.05,ls:4.528,le:80.318},b_witch:{bpm:117.5,off:0.05,ls:6.618,le:80.132},b_wyrm:{bpm:161.5,off:0.05,ls:7.616,le:87.121}});Object.assign(TRKN,{b_colossus:"Boneflayer Theme",b_djinn:"Thunder Djinn Theme",b_dragon:"Nova Dragon Theme",b_dreadnought:"Iron Juggernaut Theme",b_e_blinker:"Phase Stalker Theme",b_e_cyclops:"Beam Sentinel Theme",b_e_grunt:"Swarm Mother Theme",b_e_guardian:"Shield Warlord Theme",b_e_heavy:"Siege Bomber Theme",b_e_medic:"Plague Doctor Theme",b_e_spitter:"Brood Captain Theme",b_e_splitter:"Hydra Spawn Theme",b_e_zoomer:"Comet Rider Theme",b_gazer:"Abyssal Drake Theme",b_golem:"Magma Golem Theme",b_hive:"Deathstalker Theme",b_hydra:"Ninefold Inferno Theme",b_kraken:"Storm Kraken Theme",b_leviathan:"Abyss Leviathan Theme",b_mantis:"Starblade Paladin Theme",b_omtrue:"True Form Theme",b_overmind:"The Overmind Theme",b_prism:"Gilded Warlord Theme",b_queen:"Jelly Queen Theme",b_reaper:"Spectral Revenant Theme",b_spider:"Brood Mother Theme",b_titan:"Titan Core Theme",b_warden:"Black Hole Warden Theme",b_witch:"Void Witch Theme",b_wyrm:"Inferno Wyrm Theme"});Object.assign(TRKN,{b_mantis:'Solvarion Theme',b_prism:'Nyxarion Theme',b_colossus:'Bone Butcher Theme',b_leviathan:'Frost Sovereign Theme',b_dragon:'Inferno Tyrant Theme',b_spider:'Void Predator Theme',b_djinn:'Celestial Overlord Theme'});
 function trkWant(){if(introOn)return null;if(ending)return null;if(state==='loading')return'load';if(state!=='play')return'menu';if(boss){if(boss.vh)return VH.quiet()?null:'final';if(boss.nb)return NB.quiet()?null:(NB.track()||'boss');if(boss.stg)return'b_omtrue';const bk='b_'+boss.def.id;return TRK[bk]?bk:(boss.def.id==='overmind'?'final':'boss')}
   {const el=enemies.find(x=>x.type==='elite'&&!x.dead);if(el&&TRK['b_e_'+el.kind])return'b_e_'+el.kind}
   if(mode==='survival')return SYSK[Math.floor(survT/90)%4];return SYSK[Math.floor(Math.max(0,level-1)/25)%4]}
@@ -2814,8 +2814,25 @@ const BSHOT={queen:()=>{const g=new THREE.Group();g.add(new THREE.Mesh(G.bomb,PM
   titan:()=>new THREE.Mesh(G.bomb,PM(0xdfe5ee,{r:.06,m:1,cc:1}))};
 BSHOT.blood=()=>new THREE.Mesh(G.egg,PM(0x8a0010,{r:.12,m:.1,cc:1}));
 const BCOL={blood:0xb0101c,queen:0xff5fa8,kraken:0x3a6ad8,wyrm:0xff7a2a,witch:0xc98bff,titan:0xdfe5ee};
-let MBS_SHOT=null;// mini-bosses fire energy shots, never eggs (set by mb/MiniBosses.js while they fire)
-function eShot(x,y,vx,vy,col,size=1,home=0,cluster=0){if(MBS_SHOT)sfx('laser',.2,size>1?.7:1.1,.06);else sfx('egg',.22,size>1?.8:1,.09);if(boss&&eShots.length>=(SET.difficulty==='easy'?24:30))return;const bs=bossSty();const m=MBS_SHOT?MBS_SHOT():bs&&BSHOT[bs]?BSHOT[bs]():new THREE.Mesh(G.egg,eggM());if(bs&&BSHOT[bs])m.userData.bs=bs;m.rotation.z=Math.atan2(vx,-vy);scene.add(m);eShots.push({m,x,y,vx,vy,size,home,cluster,spin:rnd(-3,3)})}
+let MBS_SHOT=null;
+// projectile looks for the reworked bosses: each fires its own kind of energy, never eggs or rocks
+{const SG={},gm=c=>SG[c]||(SG[c]=new THREE.SpriteMaterial({map:glowTex,color:c,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false})),
+  bm=(c,o=1)=>new THREE.MeshBasicMaterial({color:c,transparent:o<1,opacity:o}),BM={};const mb=(k,c,o)=>BM[k]||(BM[k]=bm(c,o));
+  const mk=(geo,mat,sc,gc,gs)=>{const g=new THREE.Group(),m=new THREE.Mesh(geo,mat);if(sc)m.scale.set(...sc);g.add(m);const s=new THREE.Sprite(gm(gc));s.scale.setScalar(gs);g.add(s);return g};
+  Object.assign(BSHOT,{
+   spectral:()=>mk(G.bomb,mb('sp',0xf0e6ff,.92),[.42,.62,.42],0xa070ff,1.9),
+   abyss:()=>mk(G.bomb,mb('ab',0x2a0006),[.55,.55,.55],0xff2a3a,2.2),
+   starblade:()=>mk(G.star4,mb('sb',0xe6fbff),[.8,.8,.8],0x4fd8ff,1.9),
+   venom:()=>mk(G.egg,mb('vn',0xd8ff9a),[.75,.75,.75],0x6dff2a,1.8),
+   gilded:()=>mk(G.ember,PM(0xffd060,{m:1,r:.18,cc:1}),[1,1,1],0xffb020,1.7),
+   bone:()=>mk(G.horn,mb('bn',0xf4ead6),[.9,1.4,.9],0xff4060,1.5),
+   solar:()=>mk(G.ember,PM(0xffb040,{m:1,r:.2,cc:1}),[1.05,1.05,1.05],0xff6a10,1.9),
+ umbral:()=>mk(G.bomb,mb('um',0x1a0630),[.5,.5,.5],0xb050ff,2.1),
+ iron:()=>mk(G.bomb,mb('ir',0xfff0d0),[.28,.95,.28],0xff5030,1.6)});
+  Object.assign(BCOL,{spectral:0xb98cff,abyss:0xff2a3a,starblade:0x7fe6ff,venom:0x7dff3a,gilded:0xffd060,bone:0xf4ead6,iron:0xff7040})}
+
+// mini-bosses fire energy shots, never eggs (set by mb/MiniBosses.js while they fire)
+function eShot(x,y,vx,vy,col,size=1,home=0,cluster=0){if(MBS_SHOT)sfx('laser',.2,size>1?.7:1.1,.06);else sfx('egg',.22,size>1?.8:1,.09);if(boss&&eShots.length>=(SET.difficulty==='easy'?24:30))return;const bs=bossSty();const m=MBS_SHOT?MBS_SHOT():bs&&BSHOT[bs]?BSHOT[bs]():new THREE.Mesh(G.egg,eggM());if(bs&&BSHOT[bs])m.userData.bs=bs;m.rotation.z=Math.atan2(vx,-vy);scene.add(m);const o={m,x,y,vx,vy,size,home,cluster,spin:rnd(-3,3)};eShots.push(o);return o}
 // crazy boss projectiles: banana boomerangs, space mines, buzz saws, spike balls, meteors and bouncing tyres
 const SPECIALS={queen:['banana','mine'],kraken:['saw','spike'],wyrm:['meteor','tire'],witch:['mine','banana'],titan:['saw','spike'],overmind:['banana','mine','saw','spike','meteor','tire']};
 /* ---------- 14 new bosses (levels 30-95): each has its own body, movement, attacks and rage move ---------- */
@@ -2830,6 +2847,54 @@ function nbFan(x,y,n,spread,sp,base){for(let i=0;i<n;i++){const a=(base??Math.PI
 function nbRing(x,y,n,sp,off=0,size=1,home=0){for(let i=0;i<n;i++){const a=i/n*Math.PI*2+off;eShot(x,y,Math.cos(a)*sp,Math.sin(a)*sp,0,size,home)}}
 function nbMinion(e,n,col){for(let i=0;i<n;i++)addEnemy({type:'grid',kind:'grunt',hx:rnd(-10,10),hy:rnd(2,8),x:e.x,y:e.y,delay:0,dive:true,mode:'enter',hp:Math.ceil(2*diff),col,pts:80,s:0.7})}
 const nbTone=(f,d,w)=>tone(f,d||.3,w||'sawtooth',.05,.5);
+
+/* ---------- Dec 2026 boss rework: diegetic telegraphs (replace the cartoon "!" sticker on the reworked bosses) ----------
+   lock-on rings that track then lock, charge arcs/cones, aim lines, horizontal sweep bands, a boss-core charge ring,
+   an audio riser and a small attack-name chip under the boss bar. Everything here is visual only; the attack fires
+   from the boss's own AI after the telegraph, so the warning time is exactly the dodge window. */
+let TGS=[];
+const tgMat=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});
+function tgAdd(m,dur,upd){m.renderOrder=6;scene.add(m);const o={m,t:0,dur,upd,x:0,y:0};TGS.push(o);if(upd)upd(o,0);return o}
+function tgFree(m){m.traverse(c=>{if(c.geometry)c.geometry.dispose();if(c.material)c.material.dispose()})}
+function tgTick(dt){if(!TGS.length)return;TGS=TGS.filter(o=>{o.t+=dt;const k=o.t/o.dur;if(k>=1||!boss||state!=='play'){scene.remove(o.m);tgFree(o.m);return false}o.upd(o,k);return true})}
+const tgOp=(m,v)=>m.traverse(c=>{if(c.material)c.material.opacity=v});
+// lock-on ring: follows get() until lockAt, then holds and blinks; o.x/o.y = where it locked
+function tgLock(get,dur,col,R=1.6,lockAt=.72){const m=new THREE.Mesh(new THREE.RingGeometry(R*.84,R,48),tgMat(col,0));
+  for(let i=0;i<4;i++){const a=i*Math.PI/2,tk=new THREE.Mesh(new THREE.PlaneGeometry(R*.09,R*.5),tgMat(col,0));tk.position.set(Math.cos(a)*R*1.18,Math.sin(a)*R*1.18,0);tk.rotation.z=a+Math.PI/2;m.add(tk)}
+  const dot=new THREE.Mesh(new THREE.CircleGeometry(R*.12,16),tgMat(col,0));m.add(dot);let locked=false;
+  return tgAdd(m,dur,(o,k)=>{if(!locked){const p=get();o.x=p[0];o.y=p[1];if(k>=lockAt){locked=true;tone(1500,.07,'square',.025);tone(750,.12,'sine',.03)}}
+    m.position.set(o.x,o.y,.6);m.scale.setScalar(1.7-.7*Math.min(1,k/lockAt));m.rotation.z=locked?0:o.t*2.4;tgOp(m,locked?.95*(.55+.45*Math.sin(o.t*42)):.6*Math.min(1,k*5))})}
+// a straight line from a to b (aim line / sweep path); width grows as it charges
+function tgLine(a,b,col,dur,w=.18,live){const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),tgMat(col,0));
+  return tgAdd(m,dur,(o,k)=>{const A=live?live(o,k):[a,b],p=A[0],q=A[1],dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy)||.01;
+    m.position.set((p[0]+q[0])/2,(p[1]+q[1])/2,.55);m.rotation.z=Math.atan2(dy,dx);m.scale.set(L,w*(.4+1.2*k),1);m.material.opacity=k>.8?.9*(.5+.5*Math.sin(o.t*50)):.15+.5*k})}
+// a cone or crescent: ring segment centred on (x,y), pointing at angle a (radians, 0 = +x), width span
+function tgArc(x,y,R,a,span,col,dur,r0,follow){const m=new THREE.Mesh(new THREE.RingGeometry(r0??R*.15,R,40,1,-span/2,span),tgMat(col,0));
+  return tgAdd(m,dur,(o,k)=>{const P=follow?follow():[x,y,a];m.position.set(P[0],P[1],.5);m.rotation.z=P[2];m.material.opacity=k>.82?.7*(.5+.5*Math.sin(o.t*44)):.14+.42*k})}
+// horizontal band across the whole field at height y
+function tgBand(y,col,dur,h=1.2){const m=new THREE.Mesh(new THREE.PlaneGeometry(2*XB+4,h),tgMat(col,0));m.position.set(0,y,.5);
+  return tgAdd(m,dur,(o,k)=>{m.material.opacity=k>.8?.5*(.5+.5*Math.sin(o.t*44)):.06+.3*k;m.scale.y=1-.6*k})}
+// charge ring that shrinks onto a point that follows the boss (core lock-on before a big move)
+function tgCore(e,col,dur,dx=0,dy=0,R=3.4){const m=new THREE.Mesh(new THREE.RingGeometry(R*.9,R,56),tgMat(col,0)),c=glow(col,1,true);m.add(c);
+  return tgAdd(m,dur,(o,k)=>{m.position.set(e.x+dx,e.y+dy,.7);m.scale.setScalar(1.6-1.2*k);m.material.opacity=.15+.6*k;c.material.opacity=.3+.7*k;c.scale.setScalar(1+3*k)})}
+// a soft static ring outline (cage edges, snare radius, vortex points)
+function tgCircle(x,y,R,col,dur){const m=new THREE.Mesh(new THREE.RingGeometry(R-.12,R,56),tgMat(col,0));m.position.set(x,y,.5);
+  return tgAdd(m,dur,(o,k)=>{m.material.opacity=k>.8?.8*(.5+.5*Math.sin(o.t*40)):.15+.5*k})}
+// rising audio before a big attack (no voice clutter)
+function riser(d,f=220){if(!ac||muted||!SET.sfx)return;tone(f,d,'sawtooth',.018,4);tone(f/2,d,'sine',.05,2.2)}
+// attack name chip under the boss bar: small, fades by itself, never covers the field
+function atkChip(name,col){let c=$('nbAtk');if(!c){c=document.createElement('div');c.id='nbAtk';c.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 118px);transform:translateX(-50%);z-index:12;pointer-events:none;padding:4px 14px;border-radius:999px;font:800 13px Nunito,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(6,8,22,.72);border:1px solid;opacity:0;transition:opacity .25s';document.body.appendChild(c)}
+  const b=$('boss');if(b&&b.getBoundingClientRect){const r=b.getBoundingClientRect();if(r.height)c.style.top=(r.bottom+6)+'px'}
+  c.textContent=name;c.style.borderColor=c.style.boxShadow='';c.style.borderColor=col;c.style.boxShadow='0 0 12px '+col;c.style.opacity=1;clearTimeout(c._h);c._h=setTimeout(()=>c.style.opacity=0,1500)}
+// the reworked bosses' attack driver: one attack at a time, never the same twice in a row, telegraph -> strike
+function nbCycle(e,dt,sp,list,gap){if(!e.entered||e.charge&&!e.charge.back)return;e.busy=Math.max(0,(e.busy||0)-dt);if(e.busy>0)return;
+  if((e.cd=(e.cd??1.4)-dt)>0)return;let i;do{i=Math.floor(Math.random()*list.length)}while(list.length>1&&i===e.lastA);e.lastA=i;
+  const busy=list[i](e,sp)||1.5;e.busy=busy;e.cd=gap/Math.min(sp,2.6)}
+// animation hooks for the rigged bodies: wind-up while the telegraph runs, strike when it fires
+const nbAct=(e,k,tele)=>{e.act={k,tele,t:0,strike:false}};
+const nbHit=(e,k)=>{e.act={k,t:0,strike:true}};
+const tgP=()=>{const p=near(0,0);return[p.x,p.y]};
+
 
 const NBX={
  hydra:{n:'Ninefold Inferno',col:0xff7a1a,eyes:2,v:'wyrm',sty:'wyrm',pw:'Nine burning tails, triple volleys, toxic firestorms',sp:['spike','mine'],
@@ -2896,8 +2961,8 @@ const NBX={
    if((e.t3-=dt)<=0){e.t3=5/r;for(let i=0;i<4+e.phase;i++)nbLater(e,i*140,()=>{const v=aimAt(e.x,e.y-1.5,11);eShot(e.x,e.y-1.5,v[0],v[1],0,.8)});tone(1200,.3,'sine',.04,.3)}},
   rage(e){for(let i=0;i<5;i++)nbLater(e,i*200,()=>{laser(-XB+1+i*6.5*XS);laser(XB-1-i*6.5*XS)})}},
 
- mantis:{n:'Starblade Paladin',col:0x4fd8ff,eyes:2,v:'witch',sty:'kraken',pw:'Lightning dashes and slicing starblade waves',sp:['saw','saw','banana'],
-  lines:{hit:['Too slow!','Snip snip!'],intro:'Hold still. This will be quick.',die:'My blades... dulled...'},
+ mantis:{n:'Solvarion, Eclipse Nemesis',col:0xffb030,eyes:2,v:'witch',sty:'kraken',pw:'Crown flare pulses, magma greatsword cleaves, the solar eclipse slam',sp:['saw','saw','banana'],
+  lines:{hit:['The sun does not bleed.','Kneel to the corona!'],intro:'Behold the eclipse. Your light ends here.',die:'The sun... goes... dark...'},
   build(g,P){const gr=nbM(0x58b81e,{r:.3,cc:1}),dk=nbM(0x2d5a10,{r:.4}),bl=nbM(0xeaffd0,{m:.85,r:.15});
    nbA(g,new THREE.SphereGeometry(1,22,16),gr,[0,-.6,-.2],[.75,1.5,.7]);nbA(g,new THREE.SphereGeometry(.5,18,14),dk,[0,.75,0],[.8,1.2,.8]);
    const hd=new THREE.Group();hd.position.set(0,1.55,.2);g.add(hd);nbA(hd,new THREE.ConeGeometry(.55,.9,3),gr,[0,-.1,0],null,[Math.PI,0,0]);
@@ -2955,8 +3020,8 @@ const NBX={
    if((e.t3-=dt)<=0){e.t3=6/sp;laser(Math.max(-XB,tg.x-3));laser(Math.min(XB,tg.x+3))}},
   rage(e){for(let k=0;k<4;k++)nbLater(e,k*220,()=>nbRing(e.x,e.y,12,6.5,e.spin+k*.26,.8))}},
 
- prism:{n:'Gilded Warlord',col:0xffd060,eyes:1,v:'witch',sty:'witch',pw:'Splitting crystal orbs and refracted laser fans',sp:['spike','banana'],
-  lines:{hit:['You only crack the light.','Shatter!'],intro:'Behold perfection, flawed one.',die:'Shattered... into stardust...'},
+ prism:{n:'Nyxarion, the Violet Eclipse',col:0xa050ff,eyes:1,v:'witch',sty:'witch',pw:'Crescent orbit barrages, void scythe reaps, the umbral sovereign shift',sp:['spike','banana'],
+  lines:{hit:['The night is patient.','Your shadow belongs to me.'],intro:'When the violet moon rises, every light goes out.',die:'The eclipse... passes...'},
   build(g,P){const cr=nbM(0x9ff8ff,{r:.05,m:.1,cc:1,op:.72}),dk=nbM(0x1c4b66,{r:.2,m:.6}),vi=nbM(0xd49bff,{r:.05,op:.8});
    nbA(g,new THREE.OctahedronGeometry(1.35,0),cr,[0,0,0],[1,1.35,1]);nbA(g,new THREE.OctahedronGeometry(.6,0),dk,[0,0,0],[1,1.3,1]);nbEye(g,0,.1,.75,0xffffff,1.4);
    P.sh=[];for(let i=0;i<10;i++){const a=i/10*Math.PI*2,S=new THREE.Group();S.rotation.z=a;g.add(S);nbA(S,new THREE.ConeGeometry(.25,1.3,5),i%2?cr:vi,[0,2.05,0]);P.sh.push(S)}
@@ -2968,8 +3033,8 @@ const NBX={
    if((e.t3-=dt)<=0){e.t3=6.5/r;[-5,0,5].forEach((o,i)=>nbLater(e,i*150,()=>laser(Math.max(-XB,Math.min(XB,tg.x+o)))))}},
   rage(e){nbRing(e.x,e.y,16,6,t);nbLater(e,400,()=>nbRing(e.x,e.y,16,4.5,t+.2,1,0))}},
 
- colossus:{n:'Boneflayer',col:0xff4060,eyes:2,v:'overmind',sty:'wyrm',pw:'Flayer breath, bone rain, risen dead',sp:['tire','meteor'],
-  lines:{hit:['Bones mend. You will not.','Hehehe...'],intro:'Join my army of the dead.',die:'Back... to the grave...'},
+ colossus:{n:'Bone Butcher, the Flesh Harvester',col:0xff3040,eyes:2,v:'overmind',sty:'wyrm',pw:'Cleaver guillotines, spiked gauntlet rushes, the flesh and marrow cage',sp:['tire','meteor'],
+  lines:{hit:['MORE MEAT!','Hold still, morsel.'],intro:'Fresh cut. On the hook you go.',die:'The cleaver... falls... silent...'},
   build(g,P){const bn=nbM(0xe8dcc0,{r:.55,cc:.2,bm:'skin',bs:.03}),bk=new THREE.MeshBasicMaterial({color:0x050203}),hn=nbM(0x3a2a20,{r:.5});
    nbA(g,new THREE.SphereGeometry(1.45,30,22),bn,[0,.45,0],[1,.95,.95]);[-1,1].forEach(s=>{nbA(g,new THREE.SphereGeometry(.38,16,12),bk,[s*.52,.35,1.12],[1,1.1,.5]);nbEye(g,s*.52,.35,1.22,0xff1a1a,1.1);
     nbA(g,new THREE.ConeGeometry(.28,1.8,10),hn,[s*1.25,1.6,-.1],null,[0,0,s*-.55])});nbA(g,new THREE.ConeGeometry(.2,.35,3),bk,[0,-.05,1.3],null,[Math.PI,0,0]);
@@ -3080,6 +3145,182 @@ const NBSND={
  dragon:{enter:()=>{sfx('roar',.9,.55,.01);noiseSweep(200,3500,1.6,.12,'lowpass',.4);tone(80,2,'sawtooth',.08,.6,.2)},atk:()=>{noiseSweep(300,4000,.6,.12,'lowpass');noiseSweep(4000,800,.5,.05,'highpass',.1)},
   hurt:()=>tone(150,.2,'sawtooth',.07,.6),die:()=>{sfx('roar',.9,.4,.01);noiseSweep(3000,60,2.5,.14,'lowpass');tone(110,2,'sawtooth',.07,.3,.3)},roar:()=>{noiseSweep(250,3000,1.2,.13,'lowpass');tone(90,1.2,'sawtooth',.08,.7)}}};
 Object.entries(NBX).forEach(([id,d])=>{d.id=id;d.proc=1;BL[id]=d.lines;SPECIALS[id]=[]});
+
+/* ---------- Dec 2026 rework of seven bosses (Lv 35, 45, 50, 65, 70, 75, 90) ----------
+   Each has its own movement, three signature attacks with a diegetic telegraph (the warning time is the dodge window),
+   its own phase-2 shift and its own projectile look. No shared rock rain or column lasers. */
+const RSPD=(sp,b)=>b*Math.min(1.3,.8+sp*.1);
+const ANG=(x,y,p)=>Math.atan2(p.y-y,p.x-x);
+const okY=y=>y>YF+.4;
+/* --- The Solvarion (Lv 50): crown flare pulses, the magma greatsword cleave, the solar eclipse slam (Phase II) --- */
+function SV_pulse(e,sp){nbAct(e,'a1',.9);atkChip('Crown Flare Pulse','#ffc040');riser(.9,320);const waves=e.phase===2?4:3,n=18,lanes=[];
+ for(let w=0;w<waves;w++){const g=Math.PI*(1.15+Math.random()*.7);lanes.push(g)}
+ lanes.forEach((g,w)=>tgLine(null,null,0xffd060,.95,.16,()=>[[e.x,e.y-1],[e.x+Math.cos(g)*16,e.y-1+Math.sin(g)*16]]));
+ for(let w=0;w<3;w++)tgCircle(e.x,e.y-1,3+w*1.6,0xffb030,.95);
+ for(let w=0;w<waves;w++)nbLater(e,950+w*340,()=>{nbHit(e,'a1');const v=RSPD(sp,5.6+w*.5),g=lanes[w];for(let i=0;i<n;i++){const a=Math.PI+(i+.5)/n*Math.PI;let d=Math.abs(a-g);if(d<.13)continue;eShot(e.x+Math.cos(a)*2.4,e.y-1+Math.sin(a)*2.4,Math.cos(a)*v,Math.sin(a)*v,0,1)}tone(660+w*80,.12,'triangle',.03)});
+ return 1.4+waves*.34}
+function SV_cleave(e,sp){const A=ANG(e.x,e.y-1,near(e.x,e.y)),span=2.4,dir=Math.random()<.5?1:-1,n=e.phase===2?15:12;nbAct(e,'a2',.8);atkChip('Magma Greatsword Cleave','#ff7a2a');riser(.8,200);
+ tgArc(0,0,8,A,span,0xff6020,.85,6.8,()=>[e.x,e.y-1,A]);nbLater(e,850,()=>nbHit(e,'a2'));
+ for(let i=0;i<n;i++)nbLater(e,850+i*35,()=>{const b=A+dir*(i/(n-1)-.5)*span,v=RSPD(sp,9),s=eShot(e.x+Math.cos(b)*2.6,e.y-1+Math.sin(b)*2.6,Math.cos(b)*v,Math.sin(b)*v,0,1.15);
+  // the molten trail: the cleave wave slows, glows, then cools into harmless embers
+  if(s){nbLater(e,550,()=>{if(!s.dead){s.vx*=.15;s.vy*=.15}});nbLater(e,1250,()=>{if(!s.dead){s.dead=true;burst(s.x,s.y,0xff8a30,5,3)}})}});return 1.9}
+function SV_slam(e,sp,light){nbAct(e,'a3',1.2);atkChip('Solar Eclipse Slam','#ffc040');riser(1.2,140);const A=ANG(e.x,e.y,near(e.x,e.y)),span=.85;
+ tgCore(e,0xffb030,1.2,-1.6,0,2.4);tgArc(0,0,15,A,span,0xffb030,1.25,1.5,()=>[e.x,e.y,A]);
+ [-1,1].forEach(sg=>tgLine(null,null,0xffe080,1.25,.2,()=>[[e.x,e.y],[e.x+Math.cos(A+sg*span/2)*15,e.y+Math.sin(A+sg*span/2)*15]]));
+ nbLater(e,1250,()=>{nbHit(e,'a3');shake=Math.max(shake,1.8);boom(1,.4);blast(e.x,e.y-1,0xffb030,true);const rows=light?2:3;
+  for(let r=0;r<rows;r++)nbLater(e,r*120,()=>{const v=RSPD(sp,7+r*1.6),m=7+r;for(let i=0;i<m;i++){const b=A+(i/(m-1)-.5)*span;eShot(e.x+Math.cos(b)*1.8,e.y+Math.sin(b)*1.8,Math.cos(b)*v,Math.sin(b)*v,0,1.1)}})});
+ if(light)e.busy=1.9;return 2.1}
+
+/* --- Nyxarion (Lv 70): crescent orbit barrage, void scythe reap, umbral sovereign shift (Phase II) --- */
+function NX_orbit(e,sp){const n=e.phase===2?8:6,R=9.5,cs=[];nbAct(e,'a1',1.2);atkChip('Crescent Orbit Barrage','#c08cff');riser(1.2,280);let P0=tgP();
+ for(let k=0;k<n;k++){const m=new THREE.Mesh(new THREE.RingGeometry(1.05,1.25,24,1,-1.1,2.2),tgMat(0xb070ff,.9));
+  cs.push(tgAdd(m,1.25,(o)=>{if(o.t<.95)P0=tgP();const a=k/n*Math.PI*2+o.t*1.6,rr=R-o.t*1.2;o.x=P0[0]+Math.cos(a)*rr;o.y=Math.max(YF+.8,P0[1]+Math.sin(a)*rr);o.a=a;m.position.set(o.x,o.y,.7);m.rotation.z=a+Math.PI;m.material.opacity=.4+.5*Math.min(1,o.t*2)}))}
+ nbLater(e,1250,()=>{nbHit(e,'a1');const v=RSPD(sp,8.5);cs.forEach(o=>{const dx=P0[0]-o.x,dy=P0[1]-o.y,d=Math.hypot(dx,dy)||1;if(Math.abs(o.x)<XB+3)eShot(o.x,o.y,dx/d*v,dy/d*v,0,1.2)});sfx('whoosh',.8,1.4)});return 2.0}
+function NX_reap(e,sp){const ang=pick([0,.42,-.42]),W=2.4,L={p:tgP()};nbAct(e,'a2',.9);atkChip('Void Scythe Reap','#c08cff');riser(.9,180);
+ tgLine(null,null,0x7a30d0,.95,W,(o,k)=>{if(k<.7)L.p=tgP();const c=Math.cos(ang),s=Math.sin(ang);return[[L.p[0]-c*26,L.p[1]-s*26],[L.p[0]+c*26,L.p[1]+s*26]]});
+ nbLater(e,950,()=>{nbHit(e,'a2');const c=Math.cos(ang),s=Math.sin(ang),dir=Math.random()<.5?1:-1,v=RSPD(sp,4);e.reap={x:L.p[0],y:L.p[1],ang,t:.6};
+  for(let i=0;i<14;i++)nbLater(e,i*40,()=>{const d=(i-6.5)*2.6*dir,x=L.p[0]+c*d,y=L.p[1]+s*d;if(okY(y)&&Math.abs(x)<XB+2)eShot(x,y,-s*v*dir*.2,c*v*.1-1.5,0,1)});sfx('whoosh',.9,.7)});return 1.8}
+function NX_umbral(e,sp,light){atkChip('Umbral Sovereign Shift','#c08cff');nbAct(e,'a3',1.1);riser(1.1,120);e.umbral=3.2;umbralDim(3.2);const L=tgLock(tgP,1.1,0xb070ff,1.4,.7),D=13*.707;
+ [[1,1],[1,-1]].forEach(([a,b])=>tgLine(null,null,0xb070ff,1.1,.26,()=>[[L.x-a*D,L.y-b*D],[L.x+a*D,L.y+b*D]]));
+ nbLater(e,1100,()=>{nbHit(e,'a3');const v=RSPD(sp,11);[[1,1],[-1,-1],[1,-1],[-1,1]].forEach(([a,b])=>{const sx=L.x-a*D,sy=L.y-b*D;if(!okY(sy)||Math.abs(sx)>XB+5)return;for(let j=0;j<3;j++)nbLater(e,j*100,()=>eShot(sx,sy,a*.707*v,b*.707*v,0,1.1))});
+  tgCircle(L.x,L.y,2.2,0xb070ff,1);nbLater(e,1000,()=>{blast(L.x,L.y,0xa050ff,false);boom(.7,.3);const m=light?8:12,vv=RSPD(sp,5.5);for(let i=0;i<m;i++){const a=i/m*Math.PI*2;if(okY(L.y+Math.sin(a)*.6))eShot(L.x+Math.cos(a)*.6,L.y+Math.sin(a)*.6,Math.cos(a)*vv,Math.sin(a)*vv,0,.9)}})});
+ if(light)e.busy=2.4;return 2.6}
+// arena dims while the Umbral Sovereign Shift runs (an overlay that leaves the centre readable)
+function umbralDim(d){let o=$('umbral');if(!o){o=document.createElement('div');o.id='umbral';o.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:5;background:radial-gradient(ellipse at 50% 55%,rgba(20,0,40,.15) 0%,rgba(10,0,25,.62) 70%,rgba(5,0,15,.8) 100%);opacity:0;transition:opacity .5s';document.body.appendChild(o)}
+ o.style.opacity=1;clearTimeout(o._h);o._h=setTimeout(()=>o.style.opacity=0,d*1000)}
+
+/* --- Bone Butcher (Lv 75): cleaver guillotine, spiked gauntlet rush, the flesh & marrow cage (Phase II) --- */
+function BB_guillotine(e,sp){const A=ANG(e.x,e.y-1,near(e.x,e.y));nbAct(e,'a1',.9);atkChip('Cleaver Guillotine','#ff5a5a');riser(.9,160);
+ tgArc(e.x+1.6,e.y+1.8,3.2,Math.PI/2,2.6,0xd01020,.95,2.6);tgArc(0,0,12,A,1.25,0xd01020,.95,2,()=>[e.x,e.y-1,A]);
+ nbLater(e,950,()=>{nbHit(e,'a1');shake=Math.max(shake,1.4);boom(.7,.3);burst(e.x,e.y-2,0xf4ead6,16,8);const n=e.phase===2?15:12;for(let i=0;i<n;i++){const b=A+rnd(-.62,.62),v=RSPD(sp,rnd(6.5,10.5));eShot(e.x,e.y-1.5,Math.cos(b)*v,Math.sin(b)*v,0,rnd(.8,1.3))}});return 1.6}
+function BB_rush(e,sp){nbAct(e,'a2',.85);atkChip('Spiked Gauntlet Rush','#ff5a5a');riser(.85,110);const L=tgLock(tgP,.85,0xd01020,2);tgLine(null,null,0xd01020,.85,3.1,()=>[[e.x,e.y],[L.x,L.y+3.5]]);
+ nbLater(e,850,()=>{nbHit(e,'a2');e.charge={tx:L.x,ty:Math.max(L.y+3.5,YB+7),time:0};sfx('roar',.6,.8);
+  nbLater(e,560,()=>{shake=Math.max(shake,2);boom(1,.4);burst(e.x,e.y-2,0xcfc6b4,30,10);const v=RSPD(sp,5);for(let j=0;j<11;j++){const a=j/11*Math.PI*2+.2;if(okY(e.y+Math.sin(a)*2))eShot(e.x+Math.cos(a)*2,e.y+Math.sin(a)*2,Math.cos(a)*v,Math.sin(a)*v,0,.8)}})});return 2.3}
+function BB_cage(e,sp,light){atkChip('Flesh & Marrow Cage','#ff5a5a');nbAct(e,'a3',.9);riser(.9,130);const rows=9,gapL=Math.floor(rnd(1,rows-2)),gapR=Math.floor(rnd(1,rows-2)),y0=YF+1.2,y1=YT-6,dy=(y1-y0)/(rows-1);
+ [-1,1].forEach(sd=>tgLine(null,null,0xd01020,.9,.5,()=>[[sd*(XB-.5),y0],[sd*(XB-.5),y1]]));
+ nbLater(e,900,()=>{nbHit(e,'a3');shake=Math.max(shake,1.5);boom(.9,.35);const v=light?2.6:3.1;
+  [-1,1].forEach(sd=>{const gap=sd<0?gapL:gapR;for(let i=0;i<rows;i++){if(i===gap||i===gap+1)continue;eShot(sd*(XB-.5),y0+i*dy,-sd*v,0,0,1.15)}});
+  for(let k=0;k<(light?2:3);k++)nbLater(e,500+k*700,()=>{const p=near(e.x,e.y),vv=aimAt(e.x,e.y-1.5,RSPD(sp,9));eShot(e.x,e.y-1.5,vv[0],vv[1],0,1.25);tone(300,.1,'sawtooth',.03)})});
+ if(light)e.busy=2.6;return 3.0}
+
+const NBR={
+ reaper:{sty:'spectral',ph:'THE VEIL TEARS',
+  ai(e,dt,sp){if(!e.charge){e.rt=(e.rt||0)+dt;nbMove(e,dt,Math.sin(e.rt*.45)*9,YT-4.4+Math.sin(e.rt*.9)*1.3,1.6)}nbCycle(e,dt,sp,[RV_crescent,RV_echoes,RV_snare,RV_blink],1.5)},
+  rage(e){RV_harvest(e,1)},shift(e){RV_harvest(e,0)}},
+ gazer:{sty:'abyss',ph:'THE ABYSS RISES',
+  ai(e,dt,sp){if(!e.charge){e.rt=(e.rt||0)+dt;nbMove(e,dt,Math.sin(e.rt*.32)*8,YT-4.8+Math.sin(e.rt*.7)*.9,1.1)}nbCycle(e,dt,sp,[AD_breath,AD_ripple,AD_dive],1.6)},
+  rage(e){AD_vortex(e,2)},shift(e){AD_vortex(e,3)}},
+ mantis:{sty:'solar',ph:'SOLAR ECLIPSE',
+  ai(e,dt,sp){if(!e.charge){if((e.mvT=(e.mvT??0)-dt)<=0){e.mvT=rnd(1.8,2.6);e.gx=rnd(-9,9)}nbMove(e,dt,e.gx||0,YT-4.5+Math.sin(t*1.3)*.4,2.2)}nbCycle(e,dt,sp,[SV_pulse,SV_cleave,SV_pulse,SV_cleave],1.4)},
+  rage(e){SV_slam(e,1,1)},shift(e){SV_slam(e,1,0)}},
+ hive:{sty:'venom',ph:'DEATHSTALKER FRENZY',
+  ai(e,dt,sp){if(e.frenzy>0){e.frenzy-=dt;if((e.fzT=(e.fzT||0)-dt)<=0){e.fzT=.4;e.gx=e.gx>0?-12:12}nbMove(e,dt,e.gx,YT-5,3.5);if((e.fnT=(e.fnT||0)-dt)<=0){e.fnT=.14;eShot(e.x,e.y-1.2,0,-RSPD(sp,9),0,.8)}return}
+   if(!e.charge){if((e.mvT=(e.mvT??0)-dt)<=0){e.mvT=rnd(.8,1.4);e.gx=rnd(-11,11)}nbMove(e,dt,e.gx||0,YT-5+Math.sin(t*3)*.25,4.5)}nbCycle(e,dt,sp,[DS_mortar,DS_lash,DS_brood],1.5)},
+  rage(e){DS_frenzy(e,1.3)},shift(e){DS_frenzy(e,2.2)}},
+ prism:{sty:'umbral',ph:'UMBRAL SOVEREIGN',
+  ai(e,dt,sp){if(!e.charge){if((e.mvT=(e.mvT??0)-dt)<=0){e.mvT=rnd(2.4,3.4);e.gx=pick([-8,-3,3,8])}nbMove(e,dt,e.gx||0,YT-4.6+Math.sin(t*1.1)*.35,1.4)}
+   if(e.reap&&(e.reap.t-=dt)>0){const c=Math.cos(e.reap.ang),s2=Math.sin(e.reap.ang),f=2.6*dt;players.forEach(p=>{if(!p.alive)return;const d=(p.x-e.reap.x)*-s2+(p.y-e.reap.y)*c;p.x+=s2*Math.sign(d)*f*Math.min(1,Math.abs(d));p.y-=c*Math.sign(d)*f*Math.min(1,Math.abs(d))})}
+   nbCycle(e,dt,sp,e.phase===2?[NX_orbit,NX_reap,NX_umbral]:[NX_orbit,NX_reap],1.4)},
+  rage(e){NX_umbral(e,1,1)},shift(e){NX_umbral(e,1,0)}},
+ colossus:{sty:'bone',ph:'FLESH & MARROW',
+  ai(e,dt,sp){if(!e.charge){e.rt=(e.rt||0)+dt;nbMove(e,dt,Math.sin(e.rt*.45)*8,YT-4.6-Math.abs(Math.sin(e.rt*1.1))*.8,1.5)}nbCycle(e,dt,sp,e.phase===2?[BB_guillotine,BB_rush,BB_cage]:[BB_guillotine,BB_rush,BB_guillotine],1.25)},
+  rage(e){BB_cage(e,1,1)},shift(e){BB_cage(e,1,0)}},
+ dreadnought:{sty:'iron',ph:'ORBITAL STRIKE',
+  ai(e,dt,sp){if(!e.charge&&!(e.plant>0)){e.rt=(e.rt||0)+dt;nbMove(e,dt,Math.sin(e.rt*.28)*9,YT-4.4,.9);if((e.stT=(e.stT||1.6)-dt)<=0){e.stT=1.6;shake=Math.max(shake,.25)}}e.plant=Math.max(0,(e.plant||0)-dt);nbCycle(e,dt,sp,[IJ_gatling,IJ_missiles,IJ_rail],1.5)},
+  rage(e){IJ_orbital(e,2)},shift(e){IJ_orbital(e,3)}}};
+
+/* --- Spectral Revenant (Lv 35): phases through space, scythes crescents, snares souls --- */
+function RV_crescent(e,sp){const A=ANG(e.x,e.y-1,near(e.x,e.y));nbAct(e,'a1',.8);atkChip('Soul Scythe','#b98cff');riser(.8,260);tgArc(e.x,e.y-1,5,A,1.9,0xa070ff,.85,4.1);
+ const fire=d=>nbLater(e,820+d,()=>{nbHit(e,'a1');const v=RSPD(sp,6.2);for(let i=0;i<9;i++){const b=A+(i/8-.5)*1.7;eShot(e.x+Math.cos(b)*2.2,e.y-1+Math.sin(b)*2.2,Math.cos(A)*v,Math.sin(A)*v)}sfx('whoosh',.6,.8)});
+ fire(0);if(e.phase===2)fire(380);return 1.7}
+function RV_echoes(e,sp){const n=e.phase===2?4:3;nbAct(e,'a2',1);atkChip('Phantom Echoes','#b98cff');
+ for(let k=0;k<n;k++){const ex=rnd(-XB+3,XB-3),ey=rnd(1,YT-3),L={t:tgP()};tgCircle(ex,ey,1,0xc9a8ff,1.2+k*.16);
+  tgLine(null,null,0xa070ff,1.1+k*.16,.12,(o,kk)=>{if(o.t<.8)L.t=tgP();return[[ex,ey],L.t]});
+  nbLater(e,1100+k*160,()=>{nbHit(e,'a2');const dx=L.t[0]-ex,dy=L.t[1]-ey,d=Math.hypot(dx,dy)||1,v=RSPD(sp,9);for(let j=0;j<2;j++)nbLater(e,j*120,()=>eShot(ex,ey,dx/d*v,dy/d*v));burst(ex,ey,0xa070ff,10,5)})}
+ return 1.5+n*.16}
+function RV_snare(e,sp){nbAct(e,'a3',1.1);atkChip('Soul Snare','#b98cff');riser(1.1,200);const L=tgLock(tgP,1.15,0xb98cff,1.5);
+ nbLater(e,1150,()=>{nbHit(e,'a3');const cx=L.x,cy=L.y,R=5.2,n=e.phase===2?14:10,sh=[];tgCircle(cx,cy,R,0xb98cff,.5);
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2,y=cy+Math.sin(a)*R;if(!okY(y))continue;const s=eShot(cx+Math.cos(a)*R,y,0,0);if(s)sh.push([s,a])}
+  nbLater(e,450,()=>{const v=RSPD(sp,6);sh.forEach(([s,a])=>{s.vx=-Math.cos(a)*v;s.vy=-Math.sin(a)*v})})});return 2.0}
+function RV_blink(e,sp){const nx=-Math.sign(e.x||1)*rnd(6,11);atkChip('Phase Walk','#b98cff');tgCircle(nx,e.y,2.2,0xb98cff,.7);e.fade=1;nbAct(e,'a2',.6);
+ nbLater(e,620,()=>{burst(e.x,e.y,0x8a5cff,24,8);e.x=nx;burst(e.x,e.y,0x58f0ff,24,8);e.fade=0;nbHit(e,'a2');for(let i=-2;i<=2;i++){const v=aimAt(e.x,e.y-1,RSPD(sp,7),i*.16);eShot(e.x,e.y-1,v[0],v[1])}});return 1.2}
+function RV_harvest(e,light){atkChip('Soul Harvest','#b98cff');const pts=light?2:3;e.busy=pts*.7+.7;
+ for(let k=0;k<pts;k++)nbLater(e,k*700,()=>{const nx=rnd(-XB+4,XB-4);tgCircle(nx,e.y,2,0xb98cff,.4);e.fade=1;
+  nbLater(e,350,()=>{burst(e.x,e.y,0x8a5cff,16,7);e.x=nx;e.fade=0;nbHit(e,'a1');const A=ANG(e.x,e.y,near(e.x,e.y)),v=RSPD(2.2,6.5);for(let i=0;i<5;i++){const b=A+(i/4-.5)*1.2;eShot(e.x+Math.cos(b)*1.6,e.y+Math.sin(b)*1.6,Math.cos(A)*v,Math.sin(A)*v)}})})}
+
+/* --- Abyssal Drake (Lv 45): sweeping void breath, tidal ripples, dives that sow mines --- */
+function AD_breath(e,sp){const A=ANG(e.x,e.y,near(e.x,e.y)),span=1.0,n=e.phase===2?20:14,dir=Math.random()<.5?1:-1;nbAct(e,'a1',1);atkChip('Abyssal Breath','#ff4a5a');riser(1,180);
+ tgArc(0,0,14,A,span,0xff2a3a,1.05,1.5,()=>[e.x,e.y,A]);nbLater(e,1050,()=>nbHit(e,'a1'));
+ for(let i=0;i<n;i++)nbLater(e,1050+i*85,()=>{const b=A+dir*(i/(n-1)-.5)*span,v=RSPD(sp,9);eShot(e.x+Math.cos(b)*1.5,e.y+Math.sin(b)*1.5,Math.cos(b)*v,Math.sin(b)*v,0,1.1)});return 1.35+n*.085}
+function AD_ripple(e,sp){nbAct(e,'a2',.8);atkChip('Tidal Ripple','#ff4a5a');tgBand(e.y-3,0xff2a3a,.85,2.4);
+ const wave=(d,ph)=>nbLater(e,850+d,()=>{nbHit(e,'a2');const n=14,gap=Math.floor(rnd(2,n-3)),v=RSPD(sp,5.2);for(let i=0;i<n;i++){if(i===gap||i===gap+1)continue;eShot(-XB+1.2+i*(2*XB-2.4)/(n-1),e.y-3+Math.sin(i*.9+ph)*1.3,0,-v,0,1.05)}sfx('whoosh',.6,.7)});
+ wave(0,0);if(e.phase===2)wave(800,Math.PI);return e.phase===2?2.1:1.4}
+function AD_dive(e,sp){nbAct(e,'a3',1);atkChip('Abyss Dive','#ff4a5a');riser(1,150);const L=tgLock(tgP,1,0xff2a3a,1.8);tgLine(null,null,0xff2a3a,1,.25,()=>[[e.x,e.y],[L.x,L.y+3]]);
+ nbLater(e,1000,()=>{nbHit(e,'a3');e.charge={tx:L.x,ty:Math.max(L.y+5,YB+8),time:0};sfx('whoosh',.8,.6);
+  for(let k=0;k<4;k++)nbLater(e,120+k*130,()=>{const s=eShot(e.x,e.y,rnd(-1,1),-1,0,1.35);if(s)nbLater(e,1100,()=>{if(s.dead)return;s.dead=true;burst(s.x,s.y,0xff2a3a,8,5);const v=RSPD(sp,5);for(let j=0;j<4;j++){const a=j*Math.PI/2+.4;eShot(s.x,s.y,Math.cos(a)*v,Math.sin(a)*v)}})})});return 2.6}
+function AD_vortex(e,n){atkChip('The Abyss Rises','#ff4a5a');e.busy=1.9;for(let k=0;k<n;k++){const x=rnd(-XB+4,XB-4),y=rnd(-1,6);tgCircle(x,y,1.4,0xff2a3a,.9);
+  for(let w=0;w<2;w++)nbLater(e,900+w*300,()=>{const v=4.5;for(let j=0;j<6;j++){const a=j/6*Math.PI*2+w*.5;eShot(x,y,Math.cos(a)*v,Math.sin(a)*v)}})}}
+
+/* --- Starblade Paladin (Lv 50): crescent blades, comet lunges, the judgment cross --- */
+function SP_crescents(e,sp){const A=ANG(e.x,e.y,near(e.x,e.y));nbAct(e,'a1',.65);atkChip('Starblade Crescents','#7fe6ff');riser(.65,330);tgArc(0,0,4.2,A,2.2,0x4fd8ff,.7,3.2,()=>[e.x,e.y,A]);
+ nbLater(e,700,()=>{nbHit(e,'a1');const n=e.phase===2?6:4,v=RSPD(sp,8.5);for(let i=0;i<n;i++){const b=A+(i/(n-1)-.5)*.9;eShot(e.x+Math.cos(b)*2,e.y+Math.sin(b)*2,Math.cos(b)*v,Math.sin(b)*v,0,1.5)}sfx('whoosh',.8,1.2)});return 1.3}
+function SP_lunge(e,sp){nbAct(e,'a2',.9);atkChip('Comet Lunge','#7fe6ff');riser(.9,280);const L=tgLock(tgP,.9,0x4fd8ff,1.6);tgLine(null,null,0x4fd8ff,.9,.35,()=>[[e.x,e.y],[L.x,L.y+3]]);
+ nbLater(e,900,()=>{nbHit(e,'a2');e.charge={tx:L.x,ty:Math.max(L.y+3.5,YB+7),time:0};sfx('whoosh',.9,1.3);
+  nbLater(e,650,()=>{burst(e.x,e.y,0x7fe6ff,20,8);const v=RSPD(sp,4.5);for(let j=0;j<6;j++){const a=j/6*Math.PI*2+.26;eShot(e.x,e.y,Math.cos(a)*v,Math.sin(a)*v,0,1.1)}})});return 2.3}
+function SP_cross(e,sp){nbAct(e,'a3',1.05);atkChip('Judgment Cross','#7fe6ff');riser(1.05,300);const L=tgLock(tgP,1.05,0x4fd8ff,1.3,.7),D=13*.707;
+ [[1,1],[1,-1]].forEach(([a,b])=>tgLine(null,null,0x4fd8ff,1.05,.22,()=>[[L.x-a*D,L.y-b*D],[L.x+a*D,L.y+b*D]]));
+ nbLater(e,1050,()=>{nbHit(e,'a3');const v=RSPD(sp,11);[[1,1],[-1,-1],[1,-1],[-1,1]].forEach(([a,b])=>{const sx=L.x-a*D,sy=L.y-b*D;if(!okY(sy)||Math.abs(sx)>XB+5)return;for(let j=0;j<(e.phase===2?4:3);j++)nbLater(e,j*110,()=>eShot(sx,sy,a*.707*v,b*.707*v,0,1.1))})});return 2.0}
+function SP_wheel(e,light){atkChip('Star Wheel','#7fe6ff');e.busy=light?1.4:2;const arms=light?1:2,n=light?10:16;for(let i=0;i<n;i++)nbLater(e,i*95,()=>{nbHit(e,'a1');const v=6.5;for(let k=0;k<arms;k++){const a=i*.42+k*Math.PI;eShot(e.x,e.y,Math.cos(a)*v,Math.sin(a)*v,0,1.2)}})}
+
+/* --- Deathstalker (Lv 65): venom mortars that burst, a sweeping tail lash, a brood with stinger needles --- */
+function DS_mortar(e,sp){nbAct(e,'a1',.8);atkChip('Venom Mortar','#9dff5a');const L=tgLock(tgP,.85,0x7dff3a,1.7);
+ nbLater(e,850,()=>{const n=e.phase===2?4:3;for(let k=0;k<n;k++)nbLater(e,k*160,()=>{nbHit(e,'a1');const tx=L.x+rnd(-2.5,2.5),ty=Math.max(YF+1.5,L.y+rnd(0,3)),T=.9,s=eShot(e.x,e.y+1,(tx-e.x)/T,(ty-e.y-1)/T,0,1.5);
+  if(s)nbLater(e,900,()=>{if(s.dead)return;s.dead=true;burst(s.x,s.y,0x7dff3a,10,5);const m=e.phase===2?8:6,v=RSPD(sp,4.2);for(let j=0;j<m;j++){const a=j/m*Math.PI*2;eShot(s.x,s.y,Math.cos(a)*v,Math.sin(a)*v,0,.8)}})})});return 2.3}
+function DS_lash(e,sp){const y=e.y-3.5,dir=Math.random()<.5?1:-1;nbAct(e,'a2',.75);atkChip('Tail Lash','#9dff5a');tgBand(y,0x7dff3a,.8,1);riser(.75,320);
+ for(let i=0;i<13;i++)nbLater(e,800+i*55,()=>{if(i===0)nbHit(e,'a2');eShot(dir*(-XB+1+i*(2*XB-2)/12),y,0,-RSPD(sp,7.5),0,1)});return 1.7}
+function DS_brood(e,sp){nbAct(e,'a3',.8);atkChip('Brood Burst','#9dff5a');tgCore(e,0x7dff3a,.8);riser(.8,240);
+ nbLater(e,800,()=>{nbHit(e,'a3');nbMinion(e,e.phase===2?3:2,0x7dff3a);for(let i=-1;i<=1;i+=2){const v=aimAt(e.x,e.y-1,RSPD(sp,13),i*.12);eShot(e.x,e.y-1,v[0],v[1],0,.8)}});return 1.6}
+function DS_frenzy(e,d){atkChip('Frenzy','#9dff5a');e.frenzy=d;e.busy=d+.4;nbHit(e,'a1')}
+
+/* --- Gilded Warlord (Lv 70): orbiting crown orbs, a royal shockwave, the spear of kings --- */
+function GW_orbs(e,sp){const n=e.phase===2?6:4,orbs=[];nbAct(e,'a1',1.1);atkChip('Crown Orbs','#ffd36a');riser(1.1,300);
+ for(let k=0;k<n;k++){const m=new THREE.Mesh(new THREE.CircleGeometry(.6,20),tgMat(0xffd060,.95));orbs.push(tgAdd(m,1.1+k*.22,(o)=>{const a=o.t*3+k/n*Math.PI*2;o.x=e.x+Math.cos(a)*3.2;o.y=e.y+Math.sin(a)*2.2;m.position.set(o.x,o.y,.7);m.scale.setScalar(.6+.6*Math.min(1,o.t))}))}
+ tgLock(tgP,1.1+n*.22,0xffd060,1.4,.9);
+ for(let k=0;k<n;k++)nbLater(e,1100+k*220,()=>{nbHit(e,'a1');const o=orbs[k],p=near(o.x,o.y),dx=p.x-o.x,dy=p.y-o.y,d=Math.hypot(dx,dy)||1,v=RSPD(sp,9);eShot(o.x,o.y,dx/d*v,dy/d*v,0,1.4);tone(980,.08,'triangle',.03)});return 1.3+n*.22}
+function GW_shock(e,sp){nbAct(e,'a2',.9);atkChip('Royal Shockwave','#ffd36a');riser(.9,160);tgCircle(e.x,e.y-1,7,0xffd060,.95);
+ const half=(d,n,v,off)=>nbLater(e,950+d,()=>{nbHit(e,'a2');shake=Math.max(shake,1.2);boom(.6,.25);for(let i=0;i<n;i++){const a=Math.PI+(i+off)/(n-1)*Math.PI;eShot(e.x,e.y-1,Math.cos(a)*v,Math.sin(a)*v,0,1.1)}});
+ half(0,13,RSPD(sp,6),0);half(380,12,RSPD(sp,7.5),.5);return 1.8}
+function GW_spear(e,sp){nbAct(e,'a3',1.15);atkChip('Spear of Kings','#ffd36a');riser(1.15,240);const L={t:tgP()};
+ tgLine(null,null,0xffd060,1.15,.3,(o,k)=>{if(k<.72)L.t=tgP();return[[e.x,e.y-1.4],L.t]});
+ nbLater(e,1150,()=>{nbHit(e,'a3');const sx=e.x,sy=e.y-1.4,dx=L.t[0]-sx,dy=L.t[1]-sy,d=Math.hypot(dx,dy)||1;eShot(sx,sy,dx/d*RSPD(sp,14),dy/d*RSPD(sp,14),0,2.2);for(let j=1;j<=5;j++)nbLater(e,j*70,()=>eShot(sx,sy,dx/d*RSPD(sp,12),dy/d*RSPD(sp,12),0,.9));shake=Math.max(shake,.8)});return 1.7}
+function GW_wall(e,waves){atkChip('Midas Wall','#ffd36a');e.busy=waves*1+.8;for(let w=0;w<waves;w++){const y=e.y-2,gap=Math.floor(rnd(2,12));tgBand(y,0xffd060,.7,.8);
+  nbLater(e,700+w*1000,()=>{nbHit(e,'a2');for(let i=0;i<15;i++){if(i===gap||i===gap+1)continue;eShot(-XB+1+i*(2*XB-2)/14,y,0,-3.4,0,1.1)}})}}
+
+/* --- Boneflayer (Lv 75): a flayer-breath spray, a closing bone cage, grave hands from below --- */
+function BF_breath(e,sp){const A=ANG(e.x,e.y-1,near(e.x,e.y)),span=.9;nbAct(e,'a1',.9);atkChip('Flayer Breath','#ff6a80');riser(.9,140);tgArc(0,0,13,A,span,0xff4060,.95,1.4,()=>[e.x,e.y-1,A]);
+ nbLater(e,950,()=>nbHit(e,'a1'));const n=e.phase===2?20:15;for(let i=0;i<n;i++)nbLater(e,950+i*85,()=>{const b=A+rnd(-span/2,span/2),v=RSPD(sp,rnd(8,10));eShot(e.x+Math.cos(b)*1.3,e.y-1+Math.sin(b)*1.3,Math.cos(b)*v,Math.sin(b)*v)});return 1.3+n*.085}
+function BF_cage(e,sp){nbAct(e,'a2',.85);atkChip('Bone Cage','#ff6a80');riser(.85,200);const L=tgLock(tgP,.85,0xff4060,1.5);
+ nbLater(e,850,()=>{const H=4.6,pts=[],skip=Math.floor(rnd(0,12));for(const o of [-3,0,3]){pts.push([L.x-H,L.y+o,1,0],[L.x+H,L.y+o,-1,0],[L.x+o,L.y+H,0,-1],[L.x+o,L.y-H,0,1])}
+  const use=pts.filter((q,i)=>i!==skip&&okY(q[1])&&Math.abs(q[0])<XB+4);use.forEach(q=>tgCircle(q[0],q[1],.6,0xff4060,.4));
+  nbLater(e,400,()=>{nbHit(e,'a2');const v=RSPD(sp,5);use.forEach(q=>eShot(q[0],q[1],q[2]*v,q[3]*v,0,1.1))})});return 2.0}
+function BF_graves(e,sp,nn){const p=near(e.x,e.y),n=nn||(e.phase===2?5:3);nbAct(e,'a3',.95);atkChip('Grave Hands','#ff6a80');
+ const xs=[];for(let i=0;i<n;i++)xs.push(Math.max(-XB+1,Math.min(XB-1,p.x+(i-(n-1)/2)*3.4)));xs.forEach(x=>tgCircle(x,YF+1.2,1,0xff4060,.95));
+ nbLater(e,950,()=>{nbHit(e,'a3');const v=RSPD(sp,9);xs.forEach(x=>{for(let j=-1;j<=1;j++)eShot(x+j*.3,YF+.9,j*1.2,v,0,1)});boom(.4,.15)});if(nn)e.busy=1.5;return 1.5}
+function BF_rise(e){atkChip('The Dead Rise','#ff6a80');e.busy=2;nbMinion(e,3,0xcfc6b4);nbLater(e,500,()=>BF_graves(e,2.4,5))}
+
+/* --- Iron Juggernaut (Lv 90): a gatling sweep, homing missile salvos, the rail cannon --- */
+function IJ_gatling(e,sp){const p=near(e.x,e.y),ax=e.x+(p.x<e.x?-1.8:1.8),ay=e.y-1,A=ANG(ax,ay,p),span=2.2,dir=p.x<e.x?1:-1,n=e.phase===2?24:18;
+ nbAct(e,'a1',.7);atkChip('Gatling Sweep','#ff8a60');tgArc(0,0,14,A,span,0xff5030,.75,1.6,()=>[ax,ay,A]);riser(.7,400);e.plant=.75+n*.08;
+ for(let i=0;i<n;i++)nbLater(e,750+i*80,()=>{if(i===0)nbHit(e,'a1');const b=A+dir*(i/(n-1)-.5)*span,v=RSPD(sp,10);eShot(ax,ay,Math.cos(b)*v,Math.sin(b)*v,0,.9)});return 1+n*.08}
+function IJ_missiles(e,sp){nbAct(e,'a2',.6);atkChip('Missile Salvo','#ff8a60');tgCore(e,0xff5030,.6,0,1.5,2.6);
+ nbLater(e,600,()=>{nbHit(e,'a2');const n=e.phase===2?6:4;for(let k=0;k<n;k++)nbLater(e,k*110,()=>{const sd=k%2?1:-1;eShot(e.x+sd*2,e.y+1.6,sd*rnd(2,4),5,0,1.2,2.2);sfx('rocket',.4,1.2)})});return 1.8}
+function IJ_rail(e,sp){nbAct(e,'a3',1.25);atkChip('Rail Cannon','#ff8a60');riser(1.25,120);e.plant=1.9;const L={t:tgP()},ax=()=>e.x-1.8,ay=()=>e.y-1;
+ tgLine(null,null,0xff5030,1.25,.42,(o,k)=>{if(k<.7)L.t=tgP();return[[ax(),ay()],L.t]});
+ nbLater(e,1250,()=>{nbHit(e,'a3');const sx=ax(),sy=ay(),dx=L.t[0]-sx,dy=L.t[1]-sy,d=Math.hypot(dx,dy)||1,v=RSPD(sp,18);for(let j=0;j<10;j++)nbLater(e,j*45,()=>eShot(sx,sy,dx/d*v,dy/d*v,0,1));shake=Math.max(shake,1.3);boom(.8,.3)});return 2.0}
+function IJ_orbital(e,n){atkChip('Orbital Strike','#ff8a60');e.busy=n*.85+.5;for(let k=0;k<n;k++)nbLater(e,k*850,()=>{const L=tgLock(tgP,.8,0xff5030,2);
+  nbLater(e,800,()=>{nbHit(e,'a2');blast(L.x,L.y,0xff5030,false);shake=Math.max(shake,1);boom(.6,.25);for(let j=0;j<8;j++){const a=j/8*Math.PI*2;if(okY(L.y+Math.sin(a)))eShot(L.x+Math.cos(a)*.8,L.y+Math.sin(a)*.8,Math.cos(a)*5,Math.sin(a)*5,0,.9)}})})}
+for(const id in NBR)Object.assign(NBX[id],NBR[id]);
+
 const BOSS20=['queen','kraken','wyrm','wdragon','titan','hydra','reaper','rdragon','gazer','mantis','golem','palien','hive','prism','colossus','galien','warden','dreadnought','dragon'];
 function nbSpawn(e,def){const b=e.m;b.children.forEach(c=>c.visible=false);const g=new THREE.Group(),P={};def.build(g,P);
   const mats=new Set();g.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshPhysicalMaterial)mats.add(o.material)});b.add(g);
@@ -3088,7 +3329,7 @@ function nbSpawn(e,def){const b=e.m;b.children.forEach(c=>c.visible=false);const
   const aura=glow(def.col,3);aura.material=aura.material.clone();aura.material.opacity=.55;b.add(aura);aura.visible=false;e.aura=aura}
 
 // swap the shape body for the rigged 3D model: the shape parts stay (hidden) because the boss AI reads their positions
-function nbRig(e,def){try{const P=e.nbP,g=e.m.userData.glb;g.visible=false;const h=new THREE.Group();e.m.add(h);NBM.build(h,P,def.id,e);P.rigG=h}catch(err){console.warn('boss model',err);if(e.nbP)delete e.nbP.rig;if(e.m.userData.glb)e.m.userData.glb.visible=true}}
+function nbRig(e,def){try{const P=e.nbP,g=e.m.userData.glb;g.visible=false;const h=new THREE.Group();e.m.add(h);NBM.build(h,P,def.id,e);P.rigG=h;if(def.ph)e.noEmo=1}catch(err){console.warn('boss model',err);if(e.nbP)delete e.nbP.rig;if(e.m.userData.glb)e.m.userData.glb.visible=true}}
 const SPN={banana:'Banana boomerangs!',mine:'Space mines!',saw:'Buzz saws!',spike:'Spike balls!',meteor:'Meteor shower!',tire:'Bouncing tyres!'};
 const HR={banana:.75,mine:.7,saw:1.0,spike:.85,meteor:1.0,tire:.8};
 const SPD=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[.7,.7,0],[-.7,.7,0],[.7,-.7,0],[-.7,-.7,0],[0,.7,.7]];
@@ -3404,7 +3645,7 @@ function emoTex(k){if(EMO[k])return EMO[k];const c=document.createElement('canva
   else if(k==='dizzy'){for(const [x,y,s] of [[38,50,1],[86,44,.8],[64,90,.7]]){g.save();g.translate(x,y);g.scale(s,s);g.beginPath();for(let i=0;i<10;i++){const a=i/10*6.283-Math.PI/2,r=i%2?9:22;g[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}g.closePath();g.fillStyle='#fff7a8';g.fill();g.lineWidth=5;g.strokeStyle='#14102a';g.stroke();g.restore()}}
   return EMO[k]=new THREE.CanvasTexture(c)}
 let emos=[];
-function emote(e,k){if(!e||!e.m||(e.emCD||0)>0)return;e.emCD=1.4;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:emoTex(k),transparent:true,depthWrite:false}));s.renderOrder=7;scene.add(s);
+function emote(e,k){if(!e||!e.m||e.noEmo||(e.emCD||0)>0)return;e.emCD=1.4;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:emoTex(k),transparent:true,depthWrite:false}));s.renderOrder=7;scene.add(s);
   emos.push({m:s,e,t:0,side:Math.random()<.5?-1:1,life:k==='sweat'?1.6:1.15})}
 function emoTick(dt){emos=emos.filter(o=>{o.t+=dt;const k=o.t/o.life;if(k>=1||!o.e.m.parent){scene.remove(o.m);o.m.material.dispose();return false}
   const s=3.2*backOut(Math.min(1,o.t*4))*(k>.8?(1-k)*5:1);o.m.scale.set(s,s,1);o.m.position.set(o.e.x+o.side*2.6,o.e.y+2.4+o.t*.6,1.2);o.m.material.rotation=Math.sin(o.t*9)*.12;return true})}
@@ -3501,7 +3742,7 @@ function bossAI0(e,dt){
   if(e.entered&&e.phase===1&&!e.stg&&e.hp<e.max*0.5&&!(d.id==='overmind'&&e.hp>e.max*.6)){e.phase=2;e.rageT=2.4;e.rageN=(e.rageN||0)+1;e.rgR=0;
     if(e.glbMats)e.glbMats.forEach(mm=>d.proc?mm.color.multiply(new THREE.Color(1,.82,.8)):mm.color.setRGB(1,.55,.55));else e.m.children[0].material=PM(0xd02a2a,{r:.22,cc:1,bm:'skin',bs:.012});
     if(e.m.userData.bs)e.m.userData.bs*=1.15;e.aura.visible=true;e.aura.material.color.setHex(0xff3030);e.aura.scale.multiplyScalar(1.5);
-    banner('BOSS ENRAGED!',d.n+' transforms. Faster, angrier, deadlier!',2.4);bRoar(d.id,1);setTimeout(()=>{bvT=0;const rl=RAGEL[d.id]||'RAAAGH! YOU WILL PAY!';if(boss===e)say(e.x,e.y-3.5,rl,'#ff6a6a',21);bVoice(d.id,rl)},900);rageSting();rageT=3.5;shake=1.6;
+    banner(d.ph?'PHASE II':'BOSS ENRAGED!',d.ph?d.n+' · '+d.ph:d.n+' transforms. Faster, angrier, deadlier!',2.4);if(d.ph){e.busy=0;e.cd=3.2;TGS.forEach(o=>o.t=o.dur)}bRoar(d.id,1);setTimeout(()=>{bvT=0;const rl=RAGEL[d.id]||'RAAAGH! YOU WILL PAY!';if(boss===e)say(e.x,e.y-3.5,rl,'#ff6a6a',21);bVoice(d.id,rl)},900);rageSting();rageT=3.5;shake=1.6;
     eShots.forEach(x=>{if(!x.dead){x.dead=true;burst(x.x,x.y,0xff5a3c,2,3)}});emote(e,'angry');
     try{if(mPlay&&mPlay.g)mPlay.g.gain.setTargetAtTime(1.3,ac.currentTime,.5)}catch(x){}
     puCD=0;dropPU(e.x-2,e.y-2.5,'shield');dropItem(e.x+2,e.y-2.5,'bomb');if(d.id==='titan')turrets(e)}
@@ -3509,9 +3750,9 @@ function bossAI0(e,dt){
   if(e.phase===2&&Math.random()<dt*(e.rageT>0?40:12)){const f=glow(pick([0xff3a1a,0xff7a1a,0xffc23d]),rnd(1.2,2.2),true);f.position.set(e.x+rnd(-2.6,2.6),e.y+rnd(-2.2,1.2),.4);scene.add(f);fx.push({m:f,own:1,life:.6,max:.6,g:-1,vy:6,kind:'trail'})}
   if(e.rageT>0){e.rageT-=dt;e.acc.forEach((a,i)=>a.rotation.x=t*6);e.aura.material.opacity=.6+.35*Math.sin(t*30);
     if((e.rgR-=dt)<=0){e.rgR=.6;ringFx(e.x,e.y,0xff3030,11,.5);shake=Math.max(shake,.9);boom(.5,.2)}
-    if(e.rageT<=0){for(let i=0;i<22;i++){const a=i/22*Math.PI*2;eShot(e.x,e.y,Math.cos(a)*7,Math.sin(a)*7)}blast(e.x,e.y,0xff3030,true);ringFx(e.x,e.y,0xffd23d,16,.7);shake=1.8;boom(1.2,.45);bAttack(d.id);e.rpT=3}
+    if(e.rageT<=0){if(d.shift){blast(e.x,e.y,d.col,true);shake=1.4;boom(1,.4);d.shift(e);e.rpT=6}else{for(let i=0;i<22;i++){const a=i/22*Math.PI*2;eShot(e.x,e.y,Math.cos(a)*7,Math.sin(a)*7)}blast(e.x,e.y,0xff3030,true);ringFx(e.x,e.y,0xffd23d,16,.7);shake=1.8;boom(1.2,.45);bAttack(d.id);e.rpT=3}}
     return}
-  if(e.phase===2&&e.entered){if((e.rpT=(e.rpT??3)-dt)<=0){e.rpT=6.5/Math.min(Math.max(diff,1),2);ragePat(e)}}
+  if(e.phase===2&&e.entered){if((e.rpT=(e.rpT??3)-dt)<=0){e.rpT=6.5/Math.min(Math.max(diff,1),2);if(d.ph){if(e.busy>0)e.rpT=1;else e.rpT=9/Math.min(Math.max(diff,1),2),ragePat(e)}else ragePat(e)}}
   e.acc.forEach((a,i)=>{if(a.geometry===G.tent)a.rotation.z=Math.sin(t*4+i)*0.5;else if(d.id==='wyrm')a.rotation.x=Math.sin(t*8)*0.5;else a.rotation.x=t*1.5});
   e.aura.material.opacity=.4+.25*Math.sin(t*(e.phase===2?10:4));
   if(!e.entered){e.y-=dt*2.6;if(e.y<=YT-5.6){e.entered=true;e.ty=e.y;bRoar(d.id);banner('',d.n+' is open to attack!',1.4);if(d.id==='titan')turrets(e)}return}
@@ -3922,7 +4163,7 @@ function begin(m,sv){try{audioInit();ac.resume()}catch(e){}if(m)mode=m;
 const INTRO_STORY=[[0,6.2,'The Solar System. Eight worlds, billions of lives, all at peace.'],[6.6,12.4,'Then the Swarm arrived: a jelly-alien armada from beyond the galaxy.'],
   [12.8,19,'Their eggs rained from the sky. One by one, the planets fell silent.'],[19.4,25,'At the edge of the system, one starfighter is still flying.'],[25.6,31,'You are the last hope. Save the Solar System.']];
 const INTRO_CREDITS=[['Nebula Swarm','A game by Sourabh Manda Studios'],['Created and directed by','Sourabh Manda'],['Game design','Sourabh Manda'],['Programming, effects and sound design','Sourabh Manda with Claude'],
-  ['3D characters and ships','Made with Tripo AI'],['Void Harbinger model','Made with Higgsfield'],['Crimson Annihilator model','“Le Pink Mech” by Jungle Jim · CC BY 4.0'],['Void Warden model','“Alien Robot Draft” by OniRise · CC BY 4.0'],['Void Harbinger voice','eSpeak NG, processed'],['Engine','three.js'],['Special thanks','The Nebula testers'],['© 2026 Sourabh Manda Studios','All rights reserved'],['And you, pilot','Good luck out there']];
+  ['3D characters and ships','Made with Tripo AI'],['Void Harbinger model','Made with Higgsfield'],['Crimson Annihilator model','“Le Pink Mech” by Jungle Jim · CC BY 4.0'],['Void Warden model','“Alien Robot Draft” by OniRise · CC BY 4.0'],['Solvarion model','“ECLIPSE NEMESIS // The Solvarion” by Atahan3D · CC BY 4.0'],['Nyxarion model','“NYXARION NEMESIS // The Violet Eclipse” by Atahan3D · CC BY 4.0'],['Bone Butcher model','“BONE BUTCHER // The Flesh Harvester” by Atahan3D · CC BY 4.0'],['Void Harbinger voice','eSpeak NG, processed'],['Engine','three.js'],['Special thanks','The Nebula testers'],['© 2026 Sourabh Manda Studios','All rights reserved'],['And you, pilot','Good luck out there']];
 const INTRO_LEN=Math.max(44,32.5+INTRO_CREDITS.length*1.55);let introOn=false,intro=null;
 /* the 30-second cinematic (rendered from the game's own 3D models): portrait or landscape file to match the screen.
    If the video cannot play, the drawn intro below takes over. */
@@ -3963,7 +4204,7 @@ const END_SECTIONS=[
   ['Game creator / developer',[['Created and directed by','Sourabh Manda'],['A game by','Sourabh Manda Studios']]],
   ['Game design',[['Game design','Sourabh Manda']]],
   ['Game programming',[['Programming','Sourabh Manda with Claude'],['Engine','three.js']]],
-  ['3D art & visual design',[['3D characters and ships','Made with Tripo AI'],['Intro film','Rendered from the game in its own engine'],['Crimson Annihilator','“Le Pink Mech” by Jungle Jim (sketchfab.com) · CC BY 4.0 · re-rigged and animated'],['Void Warden','“Alien Robot Draft” by OniRise (sketchfab.com) · CC BY 4.0 · re-rigged and animated'],['Ending artwork','Earth and galaxy artwork supplied by Sourabh Manda'],['Typefaces','Bungee · Nunito · Russo One · Orbitron (SIL Open Font License)']]],
+  ['3D art & visual design',[['3D characters and ships','Made with Tripo AI'],['Intro film','Rendered from the game in its own engine'],['Crimson Annihilator','“Le Pink Mech” by Jungle Jim (sketchfab.com) · CC BY 4.0 · re-rigged and animated'],['Void Warden','“Alien Robot Draft” by OniRise (sketchfab.com) · CC BY 4.0 · re-rigged and animated'],['Solvarion','“ECLIPSE NEMESIS // The Solvarion” by Atahan3D (sketchfab.com) · CC BY 4.0 · simplified and animated'],['Nyxarion','“NYXARION NEMESIS // The Violet Eclipse” by Atahan3D (sketchfab.com) · CC BY 4.0 · simplified and animated'],['Bone Butcher','“BONE BUTCHER // The Flesh Harvester” by Atahan3D (sketchfab.com) · CC BY 4.0 · simplified and animated'],['Ending artwork','Earth and galaxy artwork supplied by Sourabh Manda'],['Typefaces','Bungee · Nunito · Russo One · Orbitron (SIL Open Font License)']]],
   ['Spaceship design',[['Legendary Spaceship models','Made with Higgsfield']],'ships'],
   ['Boss design',[['Void Harbinger model','Made with Higgsfield']],'bosses'],
   ['Enemy design',[],'elites'],

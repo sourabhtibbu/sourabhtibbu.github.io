@@ -19,6 +19,18 @@ owner and is used under its own licence, which `LICENSE` does not change.
   https://sketchfab.com/3d-models/alien-robot-draft-bf66d1e13fcd48ddae18aba92ceea625
   Licence: Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
   Changes: split into parts, re-rigged, animated, simplified and compressed for the game.
+- **Solvarion, Eclipse Nemesis** (level 50 boss): "ECLIPSE NEMESIS // The Solvarion" by Atahan3D.
+  https://sketchfab.com/3d-models/eclipse-nemesis-the-solvarion-dca314c275e84a6789f1e13db12b4907
+  Licence: Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+  Changes: simplified, compressed and animated as one solid piece for the game (the mesh itself is not deformed).
+- **Nyxarion, the Violet Eclipse** (level 70 boss): "NYXARION NEMESIS // The Violet Eclipse" by Atahan3D.
+  https://sketchfab.com/3d-models/nyxarion-nemesis-the-violet-eclipse-e6c60be90b8c48b9b8d45b38aa71f9cf
+  Licence: Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+  Changes: simplified, compressed, the crescent separated so it can turn, animated for the game.
+- **Bone Butcher, the Flesh Harvester** (level 75 boss): "BONE BUTCHER // The Flesh Harvester" by Atahan3D.
+  https://sketchfab.com/3d-models/bone-butcher-the-flesh-harvester-53b55689f8b640adbe550f8353ba7691
+  Licence: Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+  Changes: simplified, compressed and animated as one solid piece for the game (the mesh itself is not deformed).
 - **Crystal meteor**: a quartz model from Fab (fab.com), used under the Fab Standard
   License. It may be used inside this game only. It may not be extracted, shared or
   sold as a separate asset.
