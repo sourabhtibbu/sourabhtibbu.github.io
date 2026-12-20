@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- Nebula Swarm © 2026 Sourabh Manda Studios. All rights reserved. Not open source: copying, re-uploading, modifying or redistributing this game or its code is not permitted without written permission. See LICENSE. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#000000">
 <meta name="theme-color" content="#050719">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Nebula Swarm</title>
+<meta name="author" content="Sourabh Manda Studios">
+<meta name="copyright" content="© 2026 Sourabh Manda Studios. All rights reserved.">
 <meta name="description" content="A 3D arcade space shooter: blast jelly-alien waves across 100 levels and 4 solar systems, upgrade your starfighter and beat giant bosses. Solo, with a CPU buddy, or 2 players.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -3895,7 +3898,7 @@ function begin(m,sv){try{audioInit();ac.resume()}catch(e){}if(m)mode=m;
 const INTRO_STORY=[[0,6.2,'The Solar System. Eight worlds, billions of lives, all at peace.'],[6.6,12.4,'Then the Swarm arrived: a jelly-alien armada from beyond the galaxy.'],
   [12.8,19,'Their eggs rained from the sky. One by one, the planets fell silent.'],[19.4,25,'At the edge of the system, one starfighter is still flying.'],[25.6,31,'You are the last hope. Save the Solar System.']];
 const INTRO_CREDITS=[['Nebula Swarm','A game by Sourabh Manda Studios'],['Created and directed by','Sourabh Manda'],['Game design','Sourabh Manda'],['Programming, effects and sound design','Sourabh Manda with Claude'],
-  ['3D characters and ships','Made with Tripo AI'],['Void Harbinger model','Made with Higgsfield'],['Crimson Annihilator model','“Le Pink Mech” by Jungle Jim · CC BY 4.0'],['Void Warden model','“Alien Robot Draft” by OniRise · CC BY 4.0'],['Void Harbinger voice','eSpeak NG, processed'],['Engine','three.js'],['Special thanks','The Nebula testers'],['And you, pilot','Good luck out there']];
+  ['3D characters and ships','Made with Tripo AI'],['Void Harbinger model','Made with Higgsfield'],['Crimson Annihilator model','“Le Pink Mech” by Jungle Jim · CC BY 4.0'],['Void Warden model','“Alien Robot Draft” by OniRise · CC BY 4.0'],['Void Harbinger voice','eSpeak NG, processed'],['Engine','three.js'],['Special thanks','The Nebula testers'],['© 2026 Sourabh Manda Studios','All rights reserved'],['And you, pilot','Good luck out there']];
 const INTRO_LEN=Math.max(44,32.5+INTRO_CREDITS.length*1.55);let introOn=false,intro=null;
 /* the 30-second cinematic (rendered from the game's own 3D models): portrait or landscape file to match the screen.
    If the video cannot play, the drawn intro below takes over. */
@@ -3943,7 +3946,7 @@ const END_SECTIONS=[
   ['Visual effects',[['Effects','Sourabh Manda with Claude']]],
   ['Sound design',[['Sound design','Sourabh Manda with Claude'],['Sound effects','Mirelo via Higgsfield'],['Boss voices','Seed Audio via Higgsfield'],['Sovereign and Harbinger voices','eSpeak NG, processed']]],
   ['Music & audio',[['Title and system music','ElevenLabs Music via Higgsfield'],['Boss and elite music','Made with vidIQ'],['Intro film score','Void Harbinger theme'],['Ending theme “Earthrise”','Original score, composed with Claude for Nebula Swarm'],['Ending theme instruments','GeneralUser GS by S. Christian Collins']]],
-  ['Special thanks',[['Special thanks','The Nebula testers']]],
+  ['Special thanks',[['Special thanks','The Nebula testers']]],['Copyright',[['© 2026 Sourabh Manda Studios','All rights reserved. Nebula Swarm, its code, design, characters and story belong to Sourabh Manda Studios. Third-party assets are used under their own licences, as credited above.']]],
   ['Players & community',[['And you, pilot','Thank you for playing']]]];
 let ending=null;
 function endingHTML(run){const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
