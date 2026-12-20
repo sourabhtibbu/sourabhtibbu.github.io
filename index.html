@@ -2115,8 +2115,8 @@ let bvT=0;
 
 /* recorded boss voices: voice/<boss>_<line>.mp3, each boss with its own voice actor and effect chain; falls back to the synth voice */
 const RAGEL={queen:'Now you have made me ANGRY!',kraken:'The storm awakens!',wyrm:'Feel my FIRE!',witch:'No more tricks! Only CURSES!',titan:'OVERDRIVE ENGAGED.',overmind:'ENOUGH! FACE MY TRUE POWER!',
- hydra:'Every head wants you DEAD!',reaper:'Your time is UP.',spider:'Children! FEAST!',gazer:'Look into my eye... and DIE!',mantis:'I will slice you to ribbons!',golem:'The mountain AWAKENS!',
- leviathan:'Drown in the abyss!',hive:'All drones: ATTACK!',prism:'Witness my brilliance!',colossus:'Your bones will join mine!',djinn:'I grant you... DEATH!',warden:'There is no escape!',
+ hydra:'Every head wants you DEAD!',reaper:'Your time is UP.',spider:'Children! FEAST!',gazer:'Look into my eye... and DIE!',mantis:'The sun goes black!',golem:'The mountain AWAKENS!',
+ leviathan:'Drown in the abyss!',hive:'All drones: ATTACK!',prism:'Kneel, before the eclipse!',colossus:'Into the cage, meat!',djinn:'I grant you... DEATH!',warden:'There is no escape!',
  dreadnought:'All cannons: FIRE!',dragon:'BURN! BURN IT ALL!'};
 const VXB={},VXL={};
 function voxKey(id,text){const b=BL[id];if(!b)return null;if(text===b.intro)return'intro';if(text===b.die)return'die';const h=(b.hit||[]).indexOf(text);if(h>=0)return'hit'+h;if(text===RAGEL[id])return'rage';
