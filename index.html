@@ -1300,7 +1300,7 @@ body:has(.mbfx) #topbar,body:has(.mbfx) #navbar{z-index:86}
 <script src="lib/three.min.js"></script>
 <script src="lib/GLTFLoader.js"></script>
 <script src="vh/VoidHarbingerEffects.js"></script><script src="vh/VoidHarbingerAnimations.js"></script><script src="vh/VoidHarbingerAudio.js"></script><script src="vh/VoidHarbingerAttacks.js"></script><script src="vh/VoidHarbingerPhases.js"></script><script src="vh/VoidHarbingerAI.js"></script><script src="vh/VoidHarbingerBoss.js"></script>
-<script src="nb/NebulaBossKit.js"></script><script src="nb/WhiteDragonEffects.js"></script><script src="nb/WhiteDragonAnimations.js"></script><script src="nb/WhiteDragonAttacks.js"></script><script src="nb/WhiteDragonAI.js"></script><script src="nb/WhiteDragonBoss.js"></script><script src="nb/RedDragonEffects.js"></script><script src="nb/RedDragonAnimations.js"></script><script src="nb/RedDragonAttacks.js"></script><script src="nb/RedDragonAI.js"></script><script src="nb/RedDragonBoss.js"></script><script src="nb/PurpleAlienEffects.js"></script><script src="nb/PurpleAlienAnimations.js"></script><script src="nb/PurpleAlienAttacks.js"></script><script src="nb/PurpleAlienAI.js"></script><script src="nb/PurpleAlienBoss.js"></script><script src="nb/GoldAlienEffects.js"></script><script src="nb/GoldAlienAnimations.js"></script><script src="nb/GoldAlienAttacks.js"></script><script src="nb/GoldAlienAI.js"></script><script src="nb/GoldAlienBoss.js"></script><script src="nb/CrimsonAnnihilator.js"></script><script src="nb/VoidWarden.js"></script><script src="ps/PremiumShips.js"></script><script src="config.js"></script>
+<script src="nb/NebulaBossKit.js"></script><script src="nb/WhiteDragonEffects.js"></script><script src="nb/WhiteDragonAnimations.js"></script><script src="nb/WhiteDragonAttacks.js"></script><script src="nb/WhiteDragonAI.js"></script><script src="nb/WhiteDragonBoss.js"></script><script src="nb/RedDragonEffects.js"></script><script src="nb/RedDragonAnimations.js"></script><script src="nb/RedDragonAttacks.js"></script><script src="nb/RedDragonAI.js"></script><script src="nb/RedDragonBoss.js"></script><script src="nb/PurpleAlienEffects.js"></script><script src="nb/PurpleAlienAnimations.js"></script><script src="nb/PurpleAlienAttacks.js"></script><script src="nb/PurpleAlienAI.js"></script><script src="nb/PurpleAlienBoss.js"></script><script src="nb/GoldAlienEffects.js"></script><script src="nb/GoldAlienAnimations.js"></script><script src="nb/GoldAlienAttacks.js"></script><script src="nb/GoldAlienAI.js"></script><script src="nb/GoldAlienBoss.js"></script><script src="nb/CrimsonAnnihilator.js"></script><script src="nb/VoidWarden.js"></script><script src="nb/BossModels.js"></script><script src="ps/PremiumShips.js"></script><script src="config.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1812,7 +1812,7 @@ try{if(GLL){const bin=atob(CRYS_GLB),u=new Uint8Array(bin.length);for(let i=0;i<
 // bosses are big (2048 textures): load each one just before its fight, keep at most two in memory
 const bossLoads={};
 function freeModel(k){const sc=MOD[k];if(!sc)return;sc.traverse(o=>{if(o.isMesh){o.geometry.dispose();const m=o.material;['map','normalMap','metalnessMap','roughnessMap','emissiveMap','aoMap'].forEach(t=>{if(m[t])m[t].dispose()});m.dispose()}});delete MOD[k];delete bossLoads[k]}
-function loadBoss(id){if(typeof NBX!=='undefined'&&NBX[id]&&!(window.NB&&NB.DEFS&&NB.DEFS[id]))return Promise.resolve();if(id==='overmind'&&!MOD.boss_overmind_true)loadModel('boss_overmind_true');const k='boss_'+id;if(!bossLoads[k]){bossLoads[k]=loadModel(k).then(()=>{Object.keys(MOD).filter(x=>x.startsWith('boss_')&&x!==k&&!(boss&&'boss_'+boss.def.id===x)).forEach(freeModel)})}return bossLoads[k]}
+function loadBoss(id){if(typeof NBX!=='undefined'&&NBX[id]&&!(window.NB&&NB.DEFS&&NB.DEFS[id])&&!(window.NBM&&NBM.has(id)))return Promise.resolve();if(id==='overmind'&&!MOD.boss_overmind_true)loadModel('boss_overmind_true');const k='boss_'+id;if(!bossLoads[k]){bossLoads[k]=loadModel(k).then(()=>{Object.keys(MOD).filter(x=>x.startsWith('boss_')&&x!==k&&!(boss&&'boss_'+boss.def.id===x)).forEach(freeModel)})}return bossLoads[k]}
 // recolour a texture: saturated pixels take the new hue, neutral pixels are tinted by the hull colour
 const recolCache={};
 function recolTex(src,key,hueHex,hullHex,keepNeutral){if(recolCache[key])return recolCache[key];const img=src.image,w=img.width,hgt=img.height,c=document.createElement('canvas');c.width=w;c.height=hgt;const g=c.getContext('2d');g.drawImage(img,0,0);
@@ -2254,7 +2254,7 @@ const TRKN={load:'Void Harbinger',menu:'Nebula Swarm Theme',aurora:'Aurora Run',
 const SYSK=['aurora','ember','frost','void'];
 
 const BEATS={load:{bpm:96,off:0.03,ls:5.0,le:45.0},menu:{bpm:112,off:0.06,ls:59.524,le:89.524},aurora:{bpm:128,off:0.06,ls:82.091,le:119.591},ember:{bpm:136,off:0.07,ls:87.864,le:119.629},frost:{bpm:132,off:0.065,ls:44.156,le:116.883},void:{bpm:140,off:0.07,ls:87.927,le:115.356},boss:{bpm:150,off:0.07,ls:12.87,le:116.87},final:{bpm:160,off:0.07,ls:12.07,le:117.07}};
-Object.keys({b_colossus:{bpm:152.0,off:0.05,ls:3.344,le:80.155},b_djinn:{bpm:143.6,off:0.05,ls:13.793,le:75.511},b_dragon:{bpm:152.0,off:0.05,ls:10.983,le:54.335},b_dreadnought:{bpm:129.2,off:0.05,ls:13.584,le:58.584},b_e_blinker:{bpm:143.6,off:0.05,ls:10.077,le:40.472},b_e_cyclops:{bpm:129.2,off:0.05,ls:13.955,le:36.107},b_e_grunt:{bpm:143.6,off:0.05,ls:13.375,le:39.845},b_e_guardian:{bpm:152.0,off:0.05,ls:3.32,le:41.726},b_e_heavy:{bpm:143.6,off:0.05,ls:2.694,le:36.989},b_e_medic:{bpm:129.2,off:0.05,ls:4.272,le:39.102},b_e_spitter:{bpm:152.0,off:0.05,ls:6.525,le:38.522},b_e_splitter:{bpm:69.8,off:0.05,ls:4.389,le:28.398},b_e_zoomer:{bpm:161.5,off:0.05,ls:4.11,le:40.496},b_gazer:{bpm:117.5,off:0.05,ls:8.591,le:82.083},b_golem:{bpm:172.3,off:0.05,ls:11.773,le:65.434},b_hive:{bpm:86.1,off:0.05,ls:12.771,le:73.12},b_hydra:{bpm:99.4,off:0.05,ls:8.522,le:78.925},b_kraken:{bpm:143.6,off:0.05,ls:3.019,le:80.805},b_leviathan:{bpm:112.3,off:0.05,ls:13.096,le:68.731},b_mantis:{bpm:129.2,off:0.05,ls:13.537,le:77.926},b_omtrue:{bpm:89.1,off:0.05,ls:8.777,le:83.453},b_overmind:{bpm:129.2,off:0.05,ls:4.249,le:96.572},b_prism:{bpm:136.0,off:0.05,ls:1.393,le:53.267},b_queen:{bpm:143.6,off:0.05,ls:12.121,le:80.689},b_reaper:{bpm:99.4,off:0.05,ls:10.913,le:75.72},b_spider:{bpm:172.3,off:0.05,ls:2.949,le:78.019},b_titan:{bpm:107.7,off:0.05,ls:1.579,le:83.36},b_warden:{bpm:95.7,off:0.05,ls:4.528,le:80.318},b_witch:{bpm:117.5,off:0.05,ls:6.618,le:80.132},b_wyrm:{bpm:161.5,off:0.05,ls:7.616,le:87.121}}).forEach(k=>{TRK[k]='music/'+k+'.mp3'});Object.assign(BEATS,{b_colossus:{bpm:152.0,off:0.05,ls:3.344,le:80.155},b_djinn:{bpm:143.6,off:0.05,ls:13.793,le:75.511},b_dragon:{bpm:152.0,off:0.05,ls:10.983,le:54.335},b_dreadnought:{bpm:129.2,off:0.05,ls:13.584,le:58.584},b_e_blinker:{bpm:143.6,off:0.05,ls:10.077,le:40.472},b_e_cyclops:{bpm:129.2,off:0.05,ls:13.955,le:36.107},b_e_grunt:{bpm:143.6,off:0.05,ls:13.375,le:39.845},b_e_guardian:{bpm:152.0,off:0.05,ls:3.32,le:41.726},b_e_heavy:{bpm:143.6,off:0.05,ls:2.694,le:36.989},b_e_medic:{bpm:129.2,off:0.05,ls:4.272,le:39.102},b_e_spitter:{bpm:152.0,off:0.05,ls:6.525,le:38.522},b_e_splitter:{bpm:69.8,off:0.05,ls:4.389,le:28.398},b_e_zoomer:{bpm:161.5,off:0.05,ls:4.11,le:40.496},b_gazer:{bpm:117.5,off:0.05,ls:8.591,le:82.083},b_golem:{bpm:172.3,off:0.05,ls:11.773,le:65.434},b_hive:{bpm:86.1,off:0.05,ls:12.771,le:73.12},b_hydra:{bpm:99.4,off:0.05,ls:8.522,le:78.925},b_kraken:{bpm:143.6,off:0.05,ls:3.019,le:80.805},b_leviathan:{bpm:112.3,off:0.05,ls:13.096,le:68.731},b_mantis:{bpm:129.2,off:0.05,ls:13.537,le:77.926},b_omtrue:{bpm:89.1,off:0.05,ls:8.777,le:83.453},b_overmind:{bpm:129.2,off:0.05,ls:4.249,le:96.572},b_prism:{bpm:136.0,off:0.05,ls:1.393,le:53.267},b_queen:{bpm:143.6,off:0.05,ls:12.121,le:80.689},b_reaper:{bpm:99.4,off:0.05,ls:10.913,le:75.72},b_spider:{bpm:172.3,off:0.05,ls:2.949,le:78.019},b_titan:{bpm:107.7,off:0.05,ls:1.579,le:83.36},b_warden:{bpm:95.7,off:0.05,ls:4.528,le:80.318},b_witch:{bpm:117.5,off:0.05,ls:6.618,le:80.132},b_wyrm:{bpm:161.5,off:0.05,ls:7.616,le:87.121}});Object.assign(TRKN,{b_colossus:"Bone Colossus Theme",b_djinn:"Thunder Djinn Theme",b_dragon:"Nova Dragon Theme",b_dreadnought:"Doom Dreadnought Theme",b_e_blinker:"Phase Stalker Theme",b_e_cyclops:"Beam Sentinel Theme",b_e_grunt:"Swarm Mother Theme",b_e_guardian:"Shield Warlord Theme",b_e_heavy:"Siege Bomber Theme",b_e_medic:"Plague Doctor Theme",b_e_spitter:"Brood Captain Theme",b_e_splitter:"Hydra Spawn Theme",b_e_zoomer:"Comet Rider Theme",b_gazer:"Gazer Prime Theme",b_golem:"Magma Golem Theme",b_hive:"Hive Engine Theme",b_hydra:"Hydra Maw Theme",b_kraken:"Storm Kraken Theme",b_leviathan:"Abyss Leviathan Theme",b_mantis:"Blade Mantis Theme",b_omtrue:"True Form Theme",b_overmind:"The Overmind Theme",b_prism:"Prism Tyrant Theme",b_queen:"Jelly Queen Theme",b_reaper:"Void Reaper Theme",b_spider:"Brood Mother Theme",b_titan:"Titan Core Theme",b_warden:"Black Hole Warden Theme",b_witch:"Void Witch Theme",b_wyrm:"Inferno Wyrm Theme"});Object.assign(TRKN,{b_leviathan:'Frost Sovereign Theme',b_dragon:'Inferno Tyrant Theme',b_spider:'Void Predator Theme',b_djinn:'Celestial Overlord Theme'});
+Object.keys({b_colossus:{bpm:152.0,off:0.05,ls:3.344,le:80.155},b_djinn:{bpm:143.6,off:0.05,ls:13.793,le:75.511},b_dragon:{bpm:152.0,off:0.05,ls:10.983,le:54.335},b_dreadnought:{bpm:129.2,off:0.05,ls:13.584,le:58.584},b_e_blinker:{bpm:143.6,off:0.05,ls:10.077,le:40.472},b_e_cyclops:{bpm:129.2,off:0.05,ls:13.955,le:36.107},b_e_grunt:{bpm:143.6,off:0.05,ls:13.375,le:39.845},b_e_guardian:{bpm:152.0,off:0.05,ls:3.32,le:41.726},b_e_heavy:{bpm:143.6,off:0.05,ls:2.694,le:36.989},b_e_medic:{bpm:129.2,off:0.05,ls:4.272,le:39.102},b_e_spitter:{bpm:152.0,off:0.05,ls:6.525,le:38.522},b_e_splitter:{bpm:69.8,off:0.05,ls:4.389,le:28.398},b_e_zoomer:{bpm:161.5,off:0.05,ls:4.11,le:40.496},b_gazer:{bpm:117.5,off:0.05,ls:8.591,le:82.083},b_golem:{bpm:172.3,off:0.05,ls:11.773,le:65.434},b_hive:{bpm:86.1,off:0.05,ls:12.771,le:73.12},b_hydra:{bpm:99.4,off:0.05,ls:8.522,le:78.925},b_kraken:{bpm:143.6,off:0.05,ls:3.019,le:80.805},b_leviathan:{bpm:112.3,off:0.05,ls:13.096,le:68.731},b_mantis:{bpm:129.2,off:0.05,ls:13.537,le:77.926},b_omtrue:{bpm:89.1,off:0.05,ls:8.777,le:83.453},b_overmind:{bpm:129.2,off:0.05,ls:4.249,le:96.572},b_prism:{bpm:136.0,off:0.05,ls:1.393,le:53.267},b_queen:{bpm:143.6,off:0.05,ls:12.121,le:80.689},b_reaper:{bpm:99.4,off:0.05,ls:10.913,le:75.72},b_spider:{bpm:172.3,off:0.05,ls:2.949,le:78.019},b_titan:{bpm:107.7,off:0.05,ls:1.579,le:83.36},b_warden:{bpm:95.7,off:0.05,ls:4.528,le:80.318},b_witch:{bpm:117.5,off:0.05,ls:6.618,le:80.132},b_wyrm:{bpm:161.5,off:0.05,ls:7.616,le:87.121}}).forEach(k=>{TRK[k]='music/'+k+'.mp3'});Object.assign(BEATS,{b_colossus:{bpm:152.0,off:0.05,ls:3.344,le:80.155},b_djinn:{bpm:143.6,off:0.05,ls:13.793,le:75.511},b_dragon:{bpm:152.0,off:0.05,ls:10.983,le:54.335},b_dreadnought:{bpm:129.2,off:0.05,ls:13.584,le:58.584},b_e_blinker:{bpm:143.6,off:0.05,ls:10.077,le:40.472},b_e_cyclops:{bpm:129.2,off:0.05,ls:13.955,le:36.107},b_e_grunt:{bpm:143.6,off:0.05,ls:13.375,le:39.845},b_e_guardian:{bpm:152.0,off:0.05,ls:3.32,le:41.726},b_e_heavy:{bpm:143.6,off:0.05,ls:2.694,le:36.989},b_e_medic:{bpm:129.2,off:0.05,ls:4.272,le:39.102},b_e_spitter:{bpm:152.0,off:0.05,ls:6.525,le:38.522},b_e_splitter:{bpm:69.8,off:0.05,ls:4.389,le:28.398},b_e_zoomer:{bpm:161.5,off:0.05,ls:4.11,le:40.496},b_gazer:{bpm:117.5,off:0.05,ls:8.591,le:82.083},b_golem:{bpm:172.3,off:0.05,ls:11.773,le:65.434},b_hive:{bpm:86.1,off:0.05,ls:12.771,le:73.12},b_hydra:{bpm:99.4,off:0.05,ls:8.522,le:78.925},b_kraken:{bpm:143.6,off:0.05,ls:3.019,le:80.805},b_leviathan:{bpm:112.3,off:0.05,ls:13.096,le:68.731},b_mantis:{bpm:129.2,off:0.05,ls:13.537,le:77.926},b_omtrue:{bpm:89.1,off:0.05,ls:8.777,le:83.453},b_overmind:{bpm:129.2,off:0.05,ls:4.249,le:96.572},b_prism:{bpm:136.0,off:0.05,ls:1.393,le:53.267},b_queen:{bpm:143.6,off:0.05,ls:12.121,le:80.689},b_reaper:{bpm:99.4,off:0.05,ls:10.913,le:75.72},b_spider:{bpm:172.3,off:0.05,ls:2.949,le:78.019},b_titan:{bpm:107.7,off:0.05,ls:1.579,le:83.36},b_warden:{bpm:95.7,off:0.05,ls:4.528,le:80.318},b_witch:{bpm:117.5,off:0.05,ls:6.618,le:80.132},b_wyrm:{bpm:161.5,off:0.05,ls:7.616,le:87.121}});Object.assign(TRKN,{b_colossus:"Boneflayer Theme",b_djinn:"Thunder Djinn Theme",b_dragon:"Nova Dragon Theme",b_dreadnought:"Iron Juggernaut Theme",b_e_blinker:"Phase Stalker Theme",b_e_cyclops:"Beam Sentinel Theme",b_e_grunt:"Swarm Mother Theme",b_e_guardian:"Shield Warlord Theme",b_e_heavy:"Siege Bomber Theme",b_e_medic:"Plague Doctor Theme",b_e_spitter:"Brood Captain Theme",b_e_splitter:"Hydra Spawn Theme",b_e_zoomer:"Comet Rider Theme",b_gazer:"Abyssal Drake Theme",b_golem:"Magma Golem Theme",b_hive:"Deathstalker Theme",b_hydra:"Ninefold Inferno Theme",b_kraken:"Storm Kraken Theme",b_leviathan:"Abyss Leviathan Theme",b_mantis:"Starblade Paladin Theme",b_omtrue:"True Form Theme",b_overmind:"The Overmind Theme",b_prism:"Gilded Warlord Theme",b_queen:"Jelly Queen Theme",b_reaper:"Spectral Revenant Theme",b_spider:"Brood Mother Theme",b_titan:"Titan Core Theme",b_warden:"Black Hole Warden Theme",b_witch:"Void Witch Theme",b_wyrm:"Inferno Wyrm Theme"});Object.assign(TRKN,{b_leviathan:'Frost Sovereign Theme',b_dragon:'Inferno Tyrant Theme',b_spider:'Void Predator Theme',b_djinn:'Celestial Overlord Theme'});
 function trkWant(){if(introOn)return null;if(ending)return null;if(state==='loading')return'load';if(state!=='play')return'menu';if(boss){if(boss.vh)return VH.quiet()?null:'final';if(boss.nb)return NB.quiet()?null:(NB.track()||'boss');if(boss.stg)return'b_omtrue';const bk='b_'+boss.def.id;return TRK[bk]?bk:(boss.def.id==='overmind'?'final':'boss')}
   {const el=enemies.find(x=>x.type==='elite'&&!x.dead);if(el&&TRK['b_e_'+el.kind])return'b_e_'+el.kind}
   if(mode==='survival')return SYSK[Math.floor(survT/90)%4];return SYSK[Math.floor(Math.max(0,level-1)/25)%4]}
@@ -2832,7 +2832,7 @@ function nbMinion(e,n,col){for(let i=0;i<n;i++)addEnemy({type:'grid',kind:'grunt
 const nbTone=(f,d,w)=>tone(f,d||.3,w||'sawtooth',.05,.5);
 
 const NBX={
- hydra:{n:'Hydra Maw',col:0x3ddc84,eyes:2,v:'wyrm',sty:'wyrm',pw:'Three heads, three volleys, toxic sprays',sp:['spike','mine'],
+ hydra:{n:'Ninefold Inferno',col:0xff7a1a,eyes:2,v:'wyrm',sty:'wyrm',pw:'Nine burning tails, triple volleys, toxic firestorms',sp:['spike','mine'],
   lines:{hit:['Cut one, two grow back!','Hsssss!'],intro:'Three heads. One hunger. YOU.',die:'All... my... heads...'},
   build(g,P){const sk=nbM(0x1d6b3f,{r:.45,m:.2,cc:.4,bm:'skin',bs:.02}),bel=nbM(0x9be27a,{r:.5}),fang=nbM(0xfff6d8,{r:.3});
    nbA(g,new THREE.SphereGeometry(1,28,20),sk,[0,-.4,0],[1.45,1.05,1]);nbA(g,new THREE.SphereGeometry(1,20,16),bel,[0,-.65,.45],[.9,.7,.6]);P.heads=[];
@@ -2849,7 +2849,7 @@ const NBX={
    if((e.t3-=dt)<=0){e.t3=8/r;nbMinion(e,1+e.phase,0x5fe39b)}},
   rage(e){for(let k=0;k<3;k++)nbLater(e,k*300,()=>nbRing(e.x,e.y,12,6,k*.3))}},
 
- reaper:{n:'Void Reaper',col:0x8a5cff,eyes:2,v:'witch',sty:'witch',pw:'Scythe sweeps, soul seekers, death marks',sp:['banana','saw'],
+ reaper:{n:'Spectral Revenant',col:0xa070ff,eyes:2,v:'witch',sty:'witch',pw:'Phantom sweeps, soul seekers, death marks',sp:['banana','saw'],
   lines:{hit:['You cannot cut a shadow.','Your time is short.'],intro:'Your soul is overdue, pilot.',die:'The void... reclaims me...'},
   build(g,P){const cl=nbM(0x14101f,{r:.8,m:.1,cc:.1}),bone=nbM(0xe9e2cf,{r:.4}),st=nbM(0x3a2b1a,{r:.6}),bl=nbM(0xd8dcff,{m:.95,r:.15});
    nbA(g,new THREE.ConeGeometry(1.5,3.4,20,1,true),cl,[0,-.5,0]);nbA(g,new THREE.SphereGeometry(.85,20,16,0,Math.PI*2,0,Math.PI*.62),cl,[0,1.05,0]);
@@ -2881,7 +2881,7 @@ const NBX={
    if((e.t3-=dt)<=0){e.t3=6.5/r;nbMinion(e,2+e.phase,0x8a1022);banner('','The brood hatches!',1)}},
   rage(e){e.low=2.5;nbLater(e,500,()=>nbRing(e.x,e.y,16,5.5))}},
 
- gazer:{n:'Gazer Prime',col:0xffe14d,eyes:1,v:'titan',sty:'titan',pw:'Sweeping death rays and a stare that hunts you',sp:['saw','spike'],
+ gazer:{n:'Abyssal Drake',col:0xff2a3a,eyes:1,v:'titan',sty:'titan',pw:'Sweeping death rays and a hunting stare',sp:['saw','spike'],
   lines:{hit:['I SEE YOU.','Blink and you die.'],intro:'I have watched you since level one.',die:'Darkness... at last...'},
   build(g,P){const wh=nbM(0xf2ede4,{r:.25,cc:1}),ir=nbM(0xffb020,{r:.2,cc:1}),bk=new THREE.MeshBasicMaterial({color:0x000000}),tn=nbM(0x5a2238,{r:.45,bm:'skin',bs:.02});
    nbA(g,new THREE.SphereGeometry(1.5,36,28),wh);const iris=new THREE.Group();g.add(iris);nbA(iris,new THREE.CylinderGeometry(.62,.62,.08,30),ir,[0,0,1.45],null,[Math.PI/2,0,0]);
@@ -2896,7 +2896,7 @@ const NBX={
    if((e.t3-=dt)<=0){e.t3=5/r;for(let i=0;i<4+e.phase;i++)nbLater(e,i*140,()=>{const v=aimAt(e.x,e.y-1.5,11);eShot(e.x,e.y-1.5,v[0],v[1],0,.8)});tone(1200,.3,'sine',.04,.3)}},
   rage(e){for(let i=0;i<5;i++)nbLater(e,i*200,()=>{laser(-XB+1+i*6.5*XS);laser(XB-1-i*6.5*XS)})}},
 
- mantis:{n:'Blade Mantis',col:0x9dff3a,eyes:2,v:'witch',sty:'kraken',pw:'Lightning dashes and slicing blade waves',sp:['saw','saw','banana'],
+ mantis:{n:'Starblade Paladin',col:0x4fd8ff,eyes:2,v:'witch',sty:'kraken',pw:'Lightning dashes and slicing starblade waves',sp:['saw','saw','banana'],
   lines:{hit:['Too slow!','Snip snip!'],intro:'Hold still. This will be quick.',die:'My blades... dulled...'},
   build(g,P){const gr=nbM(0x58b81e,{r:.3,cc:1}),dk=nbM(0x2d5a10,{r:.4}),bl=nbM(0xeaffd0,{m:.85,r:.15});
    nbA(g,new THREE.SphereGeometry(1,22,16),gr,[0,-.6,-.2],[.75,1.5,.7]);nbA(g,new THREE.SphereGeometry(.5,18,14),dk,[0,.75,0],[.8,1.2,.8]);
@@ -2941,7 +2941,7 @@ const NBX={
    if((e.t3-=dt)<=0){e.t3=8/r;const sg=pick([-1,1]),gy=rnd(YL+3,YL+9);banner('','Tidal wave!',1.2);bRoar('leviathan');for(let i=0;i<9;i++){const y=YL+1+i*2.6;if(Math.abs(y-gy)>2.4)nbLater(e,i*40,()=>eShot(sg*(XB+2),y,-sg*6,0,0,1.1))}}},
   rage(e){for(let k=0;k<12;k++)nbLater(e,k*90,()=>{const a=k*.55;eShot(e.x,e.y,Math.cos(a)*6,Math.sin(a)*6);eShot(e.x,e.y,-Math.cos(a)*6,-Math.sin(a)*6)})}},
 
- hive:{n:'Hive Engine',col:0xffb000,eyes:1,v:'titan',sty:'titan',pw:'Orbiting gun drones and endless swarms',sp:['saw','mine'],
+ hive:{n:'Deathstalker',col:0xffa020,eyes:1,v:'titan',sty:'titan',pw:'Venom volleys, endless broods, twin stinger beams',sp:['saw','mine'],
   lines:{hit:['Buzz buzz, insect.','The hive endures.'],intro:'All units: EXTERMINATE.',die:'Hive... offline...'},
   build(g,P){const hx=nbM(0x3a2a08,{m:.8,r:.3,cc:.8}),am=nbM(0xffb000,{r:.15,cc:1,op:.9}),bk=nbM(0x14100a,{m:.6,r:.4});
    nbA(g,new THREE.CylinderGeometry(1.3,1.3,1.1,6),hx,[0,0,0],null,[Math.PI/2,0,0]);for(let i=0;i<7;i++){const a=i/6*Math.PI*2;nbA(g,new THREE.CylinderGeometry(.36,.36,.25,6),am,i?[Math.cos(a)*.68,Math.sin(a)*.68,.6]:[0,0,.62],null,[Math.PI/2,0,0])}
@@ -2955,7 +2955,7 @@ const NBX={
    if((e.t3-=dt)<=0){e.t3=6/sp;laser(Math.max(-XB,tg.x-3));laser(Math.min(XB,tg.x+3))}},
   rage(e){for(let k=0;k<4;k++)nbLater(e,k*220,()=>nbRing(e.x,e.y,12,6.5,e.spin+k*.26,.8))}},
 
- prism:{n:'Prism Tyrant',col:0x7ff6ff,eyes:1,v:'witch',sty:'witch',pw:'Splitting crystals and refracted laser fans',sp:['spike','banana'],
+ prism:{n:'Gilded Warlord',col:0xffd060,eyes:1,v:'witch',sty:'witch',pw:'Splitting crystal orbs and refracted laser fans',sp:['spike','banana'],
   lines:{hit:['You only crack the light.','Shatter!'],intro:'Behold perfection, flawed one.',die:'Shattered... into stardust...'},
   build(g,P){const cr=nbM(0x9ff8ff,{r:.05,m:.1,cc:1,op:.72}),dk=nbM(0x1c4b66,{r:.2,m:.6}),vi=nbM(0xd49bff,{r:.05,op:.8});
    nbA(g,new THREE.OctahedronGeometry(1.35,0),cr,[0,0,0],[1,1.35,1]);nbA(g,new THREE.OctahedronGeometry(.6,0),dk,[0,0,0],[1,1.3,1]);nbEye(g,0,.1,.75,0xffffff,1.4);
@@ -2968,7 +2968,7 @@ const NBX={
    if((e.t3-=dt)<=0){e.t3=6.5/r;[-5,0,5].forEach((o,i)=>nbLater(e,i*150,()=>laser(Math.max(-XB,Math.min(XB,tg.x+o)))))}},
   rage(e){nbRing(e.x,e.y,16,6,t);nbLater(e,400,()=>nbRing(e.x,e.y,16,4.5,t+.2,1,0))}},
 
- colossus:{n:'Bone Colossus',col:0xe8dcc0,eyes:2,v:'overmind',sty:'wyrm',pw:'Jaw cannon breath, bone rain, risen dead',sp:['tire','meteor'],
+ colossus:{n:'Boneflayer',col:0xff4060,eyes:2,v:'overmind',sty:'wyrm',pw:'Flayer breath, bone rain, risen dead',sp:['tire','meteor'],
   lines:{hit:['Bones mend. You will not.','Hehehe...'],intro:'Join my army of the dead.',die:'Back... to the grave...'},
   build(g,P){const bn=nbM(0xe8dcc0,{r:.55,cc:.2,bm:'skin',bs:.03}),bk=new THREE.MeshBasicMaterial({color:0x050203}),hn=nbM(0x3a2a20,{r:.5});
    nbA(g,new THREE.SphereGeometry(1.45,30,22),bn,[0,.45,0],[1,.95,.95]);[-1,1].forEach(s=>{nbA(g,new THREE.SphereGeometry(.38,16,12),bk,[s*.52,.35,1.12],[1,1.1,.5]);nbEye(g,s*.52,.35,1.22,0xff1a1a,1.1);
@@ -3011,7 +3011,7 @@ const NBX={
    if((e.t3-=dt)<=0){e.t3=6/sp;nbRing(e.x,e.y,16,3.6,t)}},
   rage(e){e.pull=3.5;nbRing(e.x,e.y,20,4.5,0)}},
 
- dreadnought:{n:'Doom Dreadnought',col:0xff3a3a,eyes:1,v:'titan',sty:'titan',pw:'Broadside cannons, homing missiles, main gun',sp:['saw','meteor'],
+ dreadnought:{n:'Iron Juggernaut',col:0xff5030,eyes:1,v:'titan',sty:'titan',pw:'Arm cannon barrages, missile salvos, main gun',sp:['saw','meteor'],
   lines:{hit:['Hull breach? Irrelevant.','Return fire!'],intro:'Target acquired. Fire at will.',die:'Abandon... ship...'},
   build(g,P){const st=nbM(0x5c6370,{m:.9,r:.35,cc:.6,bm:'panel',bs:.01}),dk=nbM(0x1d2027,{m:.8,r:.4}),rd=new THREE.MeshBasicMaterial({color:0xff2020});
    nbA(g,new THREE.BoxGeometry(4.2,1.1,1.5),st,[0,0,0]);nbA(g,new THREE.ConeGeometry(.75,1.4,4),st,[0,-1.2,0],[1.4,1,1],[Math.PI,Math.PI/4,0]);nbA(g,new THREE.BoxGeometry(1.4,.9,1.2),dk,[0,.95,0]);
@@ -3084,8 +3084,11 @@ const BOSS20=['queen','kraken','wyrm','wdragon','titan','hydra','reaper','rdrago
 function nbSpawn(e,def){const b=e.m;b.children.forEach(c=>c.visible=false);const g=new THREE.Group(),P={};def.build(g,P);
   const mats=new Set();g.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshPhysicalMaterial)mats.add(o.material)});b.add(g);
   Object.assign(b.userData,{mats:[...mats],glb:g,fl:0,bs:1,by:0});e.glbMats=[...mats];e.nbP=P;
+  if(window.NBM&&NBM.has(def.id)){if(NBM.ready(def.id))nbRig(e,def);else loadBoss(def.id).then(()=>{if(boss===e&&!P.rig&&NBM.ready(def.id))nbRig(e,def)})}
   const aura=glow(def.col,3);aura.material=aura.material.clone();aura.material.opacity=.55;b.add(aura);aura.visible=false;e.aura=aura}
 
+// swap the shape body for the rigged 3D model: the shape parts stay (hidden) because the boss AI reads their positions
+function nbRig(e,def){try{const P=e.nbP,g=e.m.userData.glb;g.visible=false;const h=new THREE.Group();e.m.add(h);NBM.build(h,P,def.id,e);P.rigG=h}catch(err){console.warn('boss model',err);if(e.nbP)delete e.nbP.rig;if(e.m.userData.glb)e.m.userData.glb.visible=true}}
 const SPN={banana:'Banana boomerangs!',mine:'Space mines!',saw:'Buzz saws!',spike:'Spike balls!',meteor:'Meteor shower!',tire:'Bouncing tyres!'};
 const HR={banana:.75,mine:.7,saw:1.0,spike:.85,meteor:1.0,tire:.8};
 const SPD=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[.7,.7,0],[-.7,.7,0],[.7,-.7,0],[-.7,-.7,0],[0,.7,.7]];
@@ -3335,7 +3338,7 @@ function kill(e){
     if(streak>=3){const c=$('combo');c.textContent='Combo x'+streak+(streak>=5?'  ·  points x'+mult():'');c.classList.add('on');c.style.transform='scale(1.15)';setTimeout(()=>c.style.transform='',120)}}
   addScore(o,e.pts*diff*(e.type==='boss'?1:mult()));
   burst(e.x,e.y,e.col,e.type==='boss'?90:16,e.type==='boss'?18:9);blast(e.x,e.y,e.col,e.type==='boss');boom(e.type==='boss'?1.4:0.35,e.type==='boss'?0.45:0.18);
-  if(e.type==='boss'){pgAch('boss1');if(e.def&&e.def.id==='overmind')pgAch('overmind');shake=2.2;slowT=1.1;bossBar(false);boss=null;enemies.forEach(x=>{if(x.type==='turret')x.hp=0});lasers.forEach(l=>scene.remove(l.m));lasers=[];
+  if(e.type==='boss'){if(window.NBM&&e.nbP&&e.nbP.rig)NBM.death(e);pgAch('boss1');if(e.def&&e.def.id==='overmind')pgAch('overmind');shake=2.2;slowT=1.1;bossBar(false);boss=null;enemies.forEach(x=>{if(x.type==='turret')x.hp=0});lasers.forEach(l=>scene.remove(l.m));lasers=[];
     if(e.def.id==='overmind'){goreBurst(e.x,e.y,120,true);bloodSplat(1);document.body.classList.remove('blood','dark');for(let i=1;i<=6;i++)setTimeout(()=>goreBurst(e.x+rnd(-4,4),e.y+rnd(-3,3),30,true),i*200)}
     if(!e.vh&&!e.nb)try{const v=BVX[e.def.id]||BVX.queen;sfx('roar',1,Math.max(.4,(v.ro||.8)*.8),.01)}catch(x){}
     if(!e.vh&&!e.nb){say(e.x,e.y+3,BL[e.def.id].die,'#ff9ad5',23);bDeath(e.def.id);setTimeout(()=>{bvT=0;bVoice(e.def.id,BL[e.def.id].die)},700)}
@@ -3405,17 +3408,19 @@ function emote(e,k){if(!e||!e.m||(e.emCD||0)>0)return;e.emCD=1.4;const s=new THR
   emos.push({m:s,e,t:0,side:Math.random()<.5?-1:1,life:k==='sweat'?1.6:1.15})}
 function emoTick(dt){emos=emos.filter(o=>{o.t+=dt;const k=o.t/o.life;if(k>=1||!o.e.m.parent){scene.remove(o.m);o.m.material.dispose();return false}
   const s=3.2*backOut(Math.min(1,o.t*4))*(k>.8?(1-k)*5:1);o.m.scale.set(s,s,1);o.m.position.set(o.e.x+o.side*2.6,o.e.y+2.4+o.t*.6,1.2);o.m.material.rotation=Math.sin(o.t*9)*.12;return true})}
-function bossAnim(e,dt){const u=e.m.userData,g=u.glb;if(!g)return;if(e.def.proc&&e.nbP)e.def.anim(e,dt,e.nbP);e.at=(e.at||0)+dt*(e.phase===2?1.5:1);const tt=e.at;e.emCD=Math.max(0,(e.emCD||0)-dt);
+function bossAnim(e,dt){const u=e.m.userData,g=u.glb;if(!g)return;if(e.def.proc&&e.nbP)e.def.anim(e,dt,e.nbP);const RG=e.nbP&&e.nbP.rig;e.at=(e.at||0)+dt*(e.phase===2?1.5:1);const tt=e.at;e.emCD=Math.max(0,(e.emCD||0)-dt);
   let mn=9,fired=false;for(const k of BTK){const v=e[k];if(typeof v==='number'){if(v>0)mn=Math.min(mn,v);if(e['_'+k]!=null&&v>e['_'+k]+.15)fired=true;e['_'+k]=v}}
   if(fired&&e.entered){e.lunge=.4;bAttack(e.def.id);const r=Math.random();emote(e,r<.45?'shout':r<.7?'laugh':e.phase===2?'angry':'shout')}
   e.lunge=Math.max(0,(e.lunge||0)-dt);const L=e.lunge/.4,wind=e.entered&&mn<.55?1-mn/.55:0;
+  if(RG){if(e.flash>0&&e.hp<(e.lhp??e.hp)-e.max*.012&&Math.random()<.5)emote(e,'dizzy');if(e.entered&&e.hp<(e.lhp??e.hp)-.05)bHurt(e.def.id);e.lhp=e.hp;NBM.anim(e,dt,e.nbP,{L});return}
   if(e.flash>0&&e.hp<(e.lhp??e.hp)-e.max*.012&&Math.random()<.5)emote(e,'dizzy');if(e.entered&&e.hp<(e.lhp??e.hp)-.05)bHurt(e.def.id);e.lhp=e.hp;
   if(e.entered&&(e.emT=(e.emT??3)-dt)<=0){e.emT=rnd(2.6,4);if(e.hp<e.max*.3)emote(e,'sweat');else if(e.phase===2)emote(e,'angry')}
   const tp=near(e.x,e.y),lean=tp?Math.max(-.4,Math.min(.4,(tp.x-e.x)*.05)):0,br=Math.sin(tt*2.6),hit=e.flash>0?1:0;
   g.scale.set(u.bs*(1+br*.045-wind*.09+L*.2),u.bs*(1-br*.04+wind*.16-L*.18),u.bs*(1+br*.045));
   g.rotation.set(.4-wind*.4+L*.5,lean+Math.sin(tt*.9)*.28,Math.sin(tt*1.4)*.14+(hit?rnd(-.16,.16):0)+wind*Math.sin(tt*42)*.07);
   g.position.set(Math.sin(tt*1.7)*.3+(hit?rnd(-.15,.15):0),u.by+Math.sin(tt*2.2)*.28-L*1.1+wind*.3,L*.8);if(e.rageT>0){g.position.x+=rnd(-.22,.22);g.position.y+=rnd(-.22,.22)}
-  if(e.phase===2&&e.glbMats){const k=.3+.25*Math.sin(tt*9);e.glbMats.forEach(mm=>{if(mm.emissive)mm.emissive.setRGB(k,0,0)})}}
+  if(e.phase===2&&e.glbMats){const k=.3+.25*Math.sin(tt*9);e.glbMats.forEach(mm=>{if(mm.emissive)mm.emissive.setRGB(k,0,0)})}
+  if(e.stg&&e.omFx)omFx(e,dt)}
 // enraged-only attacks: every boss gets its own extra pattern (the Overmind borrows all of them)
 function ragePat(e){const id=e.def.id==='overmind'?pick(['queen','kraken','wyrm','witch','titan']):e.def.id,x=e.x,y=e.y-1.5;e.lunge=.4;bAttack(e.def.id);
   const later=(ms,f)=>setTimeout(()=>{if(boss===e&&state==='play')f()},ms);
@@ -3431,7 +3436,7 @@ function warDrum(down){if(!ac||muted||!SET.sfx)return;tone(62,.28,'sine',.13,.5)
    Stage 0 (100-60%): the Overmind as before.  Stage 1 "True Form" (heals to 80%): the shell bursts open into a flesh horror with a maw, eyes and tendrils.
    Stage 2 "Last Breath" (below 30%): the lights go out (you only see around your ship), the tendrils drag you in, attacks double.
    Hook for custom art: put models/boss_overmind_true.glb in the game and it replaces the code-built body automatically. */
-function omBuild(e){const b=e.m,u=b.userData;if(u.glb)u.glb.visible=false;b.children.forEach(c=>{if(c!==e.aura)c.visible=false});const g=new THREE.Group(),P={};
+function omBuild(e){const b=e.m,u=b.userData;const g=new THREE.Group(),P={};
   if(MOD.boss_overmind_true){const {m,mats}=cloneModel('boss_overmind_true');m.scale.setScalar(2.6);g.add(m);P.glb=1;e.glbMats=mats}
   else{const fl=nbM(0x240205,{r:.62,m:.05,cc:.45,ccr:.25,bm:'skin',bs:.08}),fl2=nbM(0x3d060c,{r:.5,m:.05,cc:.7,ccr:.2,bm:'skin',bs:.07}),th=nbM(0xbfb29a,{r:.45}),bk=new THREE.MeshBasicMaterial({color:0x000000}),vein=nbM(0x2a0408,{r:.6});
    nbA(g,new THREE.SphereGeometry(1.7,36,28),fl,[0,0,0],[1.25,1.1,1]);for(let i=0;i<9;i++)nbA(g,new THREE.SphereGeometry(rnd(.45,.8),16,12),fl2,[rnd(-1.8,1.8),rnd(-1.4,1.5),rnd(.3,1.1)]);
@@ -3444,7 +3449,23 @@ function omBuild(e){const b=e.m,u=b.userData;if(u.glb)u.glb.visible=false;b.chil
     nbA(E,new THREE.SphereGeometry(.32-(i>4?.1:0),18,14),nbM(0xd8cdb8,{r:.25,cc:1}));nbA(E,new THREE.SphereGeometry(.15-(i>4?.05:0),12,10),bk,[0,0,.22]);const gl=glow(0xff1a1a,.55,true);gl.position.z=.3;E.add(gl);P.eyes.push(E)});
    P.ten=[];for(let i=0;i<8;i++){const T=new THREE.Group(),a=-Math.PI*.95+i/7*Math.PI*.9;T.position.set(Math.cos(a)*1.7,Math.sin(a)*1.4-.3,0);T.rotation.z=a+Math.PI/2;g.add(T);
     for(let k=0;k<8;k++)nbA(T,new THREE.SphereGeometry(.3-k*.028,12,10),k%2?fl:fl2,[0,-.35-k*.38,0]);nbA(T,new THREE.ConeGeometry(.12,.7,6),th,[0,-3.5,0],1,[Math.PI,0,0]);P.ten.push(T)}}
-  b.add(g);u.glb=g;u.bs=1;u.by=0;if(!P.glb){const mats=new Set();g.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshPhysicalMaterial)mats.add(o.material)});e.glbMats=[...mats];u.mats=[...mats]}e.omP=P}
+  /* Dec 2026: the Overmind keeps its own body in every phase. The flesh form is still built (hidden) because its tendrils
+     are where the phase attacks fire from, so the fight plays exactly as before; the escalation is shown on the real model. */
+  g.visible=false;b.add(g);e.omP=P;omFxInit(e)}
+function omFxInit(e){const b=e.m;if(e.omFx)return;const core=glow(0xff2a2a,2.6);core.material=core.material.clone();core.material.opacity=0;core.position.set(0,-.1,.9);b.add(core);
+  const halo=glow(0x9a1030,5.2);halo.material=halo.material.clone();halo.material.opacity=0;halo.position.z=-.6;b.add(halo);
+  e.omFx={core,halo,stg:0,tr:0,cols:(e.glbMats||[]).map(m=>m.color?m.color.clone():null)};e.aura&&(e.aura.visible=true)}
+// escalation on the Overmind's own model: stage 1 burns red, stage 2 ("Last Breath") turns crimson-violet, faster and angrier
+function omFx(e,dt){const F=e.omFx;if(!F)return;const u=e.m.userData,g=u.glb,S=e.stg||0,T=t;
+  if(F.stg!==S){F.stg=S;F.tr=1;ringFx(e.x,e.y,S===2?0xb01060:0xff2020,S===2?16:12,.8);burst(e.x,e.y,S===2?0xd0306a:0xff3a2a,LOW?30:70,14);shake=Math.max(shake,1.6)}
+  F.tr=Math.max(0,F.tr-dt*.9);const k=S===2?1:.6,pul=.5+.5*Math.sin(T*(S===2?7:4.5)),jaw=Math.min(1,e.jaw||0);
+  const er=S===2?.55:.5,eg=S===2?.04:.06,eb=S===2?.28:.04,em=(.25+.45*pul)*k+F.tr*.8+jaw*.5+(e.flash>0?.6:0);
+  (e.glbMats||[]).forEach((m,i)=>{if(m.emissive)m.emissive.setRGB(er*em,eg*em,eb*em);const c0=F.cols[i];if(c0&&m.color)m.color.setRGB(c0.r*(1-.35*k),c0.g*(1-.6*k),c0.b*(1-.5*k+(S===2?.25:0)))});
+  if(e.aura){e.aura.visible=true;e.aura.material.color.setHex(S===2?0xc0185a:0xff2a1a);e.aura.material.opacity=.35+.3*pul*k+F.tr*.4;e.aura.scale.setScalar(3.4+1.2*pul*k+F.tr*3+jaw*1.2)}
+  F.core.material.color.setHex(S===2?0xff3aa0:0xff3a2a);F.core.material.opacity=Math.min(1,.25*k+jaw*.9+F.tr*.6);F.core.scale.setScalar(1.6+jaw*2.4+pul*.4);
+  F.halo.material.color.setHex(S===2?0x6a0a50:0x8a0a10);F.halo.material.opacity=(.25+.2*pul)*k+F.tr*.3;F.halo.scale.setScalar(5+pul*1.4*k);F.halo.material.rotation+=dt*(S===2?1.2:.5);
+  if(g){const ag=S===2?1:.5;g.rotation.z+=Math.sin(T*13)*.04*ag+(Math.random()-.5)*.03*ag;g.position.x+=(Math.random()-.5)*.12*ag;g.position.y+=(Math.random()-.5)*.08*ag;g.scale.multiplyScalar(1+.04*k*pul+jaw*.05)}
+  if(Math.random()<dt*(LOW?6:14)*k){const f=glow(S===2?pick([0xd0206a,0x7a1aa0,0xff3a6a]):pick([0xff3a1a,0xff7a2a,0xb01010]),rnd(.3,.7),true);f.position.set(e.x+rnd(-3.2,3.2),e.y+rnd(-2.5,1.5),.8);scene.add(f);fx.push({m:f,own:1,life:1.3,max:1.3,vy:rnd(2,4.5),kind:'trail'})}}
 function goreBurst(x,y,n,big){if(!SET.gore){burst(x,y,0xff2d6f,Math.min(n,60),big?14:8);return}for(let i=0;i<n;i++){const f=glow(pick([0x8a0010,0xb0101c,0x5a0008,0xd01a24]),rnd(.5,big?2.2:1.2),true);f.material.blending=THREE.NormalBlending;f.position.set(x+rnd(-1,1),y+rnd(-1,1),.6);scene.add(f);
   const a=rnd(0,Math.PI*2),v=rnd(3,big?14:8);fx.push({m:f,own:1,life:rnd(.7,1.4),max:1.2,g:-1,vx:Math.cos(a)*v,vy:Math.sin(a)*v,kind:'trail'})}}
 function bloodSplat(k){if(!SET.gore)return;const el=$('splat');el.style.transition='none';el.style.opacity=k;void el.offsetWidth;el.style.transition='opacity 2.6s ease-out';el.style.opacity=0}
@@ -5166,7 +5187,7 @@ if(location.search.includes('test'))window.__t={get:()=>({state,mode,pm,level,sc
 const NSAPI=({get scene(){return scene},get camera(){return camera},renderer,get players(){return players},get enemies(){return enemies},get pShots(){return pShots},
   get boss(){return boss},get t(){return t},get state(){return state},get level(){return level},get diff(){return diff},get mode(){return mode},get studio(){return studio},
   get shake(){return shake},set shake(v){shake=v},get slowT(){return slowT},set slowT(v){slowT=v},get XB(){return XB},fieldHW,YT,get YB(){return Math.min(YB,YL)},get YF(){return YF},LOW:()=>LOW,touch,MOD,loadModel,loadBoss,
-  hurt,burst,blast,glow,glowTex,hitSpark,banner,bossBar,bossHP,say,dropPU,dropItem,LS,$,SET,ringFx,impactSnd,bossShielded,get fx(){return fx},get eShots(){return eShots},get ac(){return ac},get sfxG(){return sfxG},get muted(){return muted},SFXB,duckM,rageSting});if(window.VH&&VH.bind)VH.bind(NSAPI);if(window.NB&&NB.bind)NB.bind(NSAPI);if(window.PS&&PS.bind)PS.bind(NSAPI);
+  hurt,burst,blast,glow,glowTex,hitSpark,banner,bossBar,bossHP,say,dropPU,dropItem,LS,$,SET,ringFx,impactSnd,bossShielded,get fx(){return fx},get eShots(){return eShots},get ac(){return ac},get sfxG(){return sfxG},get muted(){return muted},SFXB,duckM,rageSting});if(window.VH&&VH.bind)VH.bind(NSAPI);if(window.NB&&NB.bind)NB.bind(NSAPI);if(window.NBM)NBM.bind(NSAPI);if(window.PS&&PS.bind)PS.bind(NSAPI);
 /* ===== features (daily challenge, events, upgrades, share) ===== */
 /* Nebula Swarm — Daily Challenge, weekly events, run upgrades, share card, near misses, "so close" retry, boss book records.
    Loaded after the main game script; it hooks the game's own functions and never touches the campaign save while a daily run is on. */
