@@ -14,7 +14,7 @@ let A=null,B=null,post=null;const REG={};NB.cam={x:0,y:0,z:0};
 NB.register=(def)=>{REG[def.id]=def;def.nb=1};
 NB.has=id=>!!REG[id];NB.def=id=>REG[id];NB.DEFS=REG;
 NB.hitP=(fn)=>{let n=0;for(const p of A.players)if(p.alive&&fn(p)){A.hurt(p);n++}return n};
-NB.rayLen=(x,y,a)=>{let L=70;const c=Math.cos(a),s=Math.sin(a);if(s<-1e-3)L=Math.min(L,(y-(A.YB-2.5))/-s);if(c>1e-3)L=Math.min(L,(A.XB+6-x)/c);if(c<-1e-3)L=Math.min(L,(x+A.XB+6)/-c);if(s>1e-3)L=Math.min(L,(A.YT+6-y)/s);return Math.max(2,L)};
+NB.rayLen=(x,y,a)=>{return A.shotRay(x,y,a)};
 
 /* =================== effects =================== */
 const FX=NB.FX={};let root=null,ps=null,pf=null;const flashes=[];
@@ -60,8 +60,8 @@ const WAVE_F=`varying vec2 vP;uniform float uR,uW,uAng,uSpan,uAlpha,uTime,uMode;
   else if(uMode<1.5){float fill=step(d,uR)*(.16+.1*sin(uTime*14.))*(.4+.6*d/uR);float rim=exp(-pow((d-uR)/.18,2.))*.8;float edge=uSpan>3.1?0.:exp(-pow((ad(a,uAng)-uSpan)*d/.16,2.))*step(d,uR)*.9;I=fill+rim+edge;c=mix(uC2,uC1,clamp(rim+edge,0.,1.));span=uSpan>3.1?1.:step(ad(a,uAng),uSpan+.05);}
   else{float ring=exp(-pow((d-uR)/max(.08,uW*.25),2.))*1.2;float fill=step(d,uR)*(.12+.08*sin(uTime*12.));I=ring+fill;c=mix(uC2,uC1,clamp(ring,0.,1.));}
   gl_FragColor=vec4(c*I*span*uAlpha,1.);}`;
-FX.wave=(o)=>{const size=o.size||30,m=new T.ShaderMaterial({uniforms:{uR:{value:o.r||1},uW:{value:o.w||1},uAng:{value:o.ang||0},uSpan:{value:o.span==null?4:o.span},uAlpha:{value:o.alpha==null?1:o.alpha},uTime:{value:0},uMode:{value:o.mode||0},uC1:{value:(o.c1||C.white).clone()},uC2:{value:(o.c2||C.ice).clone()}},
-    vertexShader:`varying vec2 vP;uniform float uSize;void main(){vP=(uv-.5)*2.*${size.toFixed(2)};gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:WAVE_F,transparent:true,depthWrite:false,depthTest:false,blending:T.AdditiveBlending});
+FX.wave=(o)=>{const size=o.size||30,m=new T.ShaderMaterial({uniforms:{uSize:{value:+size.toFixed(2)},uR:{value:o.r||1},uW:{value:o.w||1},uAng:{value:o.ang||0},uSpan:{value:o.span==null?4:o.span},uAlpha:{value:o.alpha==null?1:o.alpha},uTime:{value:0},uMode:{value:o.mode||0},uC1:{value:(o.c1||C.white).clone()},uC2:{value:(o.c2||C.ice).clone()}},
+    vertexShader:`varying vec2 vP;uniform float uSize;void main(){vP=(uv-.5)*2.*uSize;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:WAVE_F,transparent:true,depthWrite:false,depthTest:false,blending:T.AdditiveBlending});
   const me=new T.Mesh(new T.PlaneGeometry(size*2,size*2),m);me.position.set(o.x||0,o.y||0,o.z==null?1.5:o.z);me.renderOrder=o.ro||30;me.frustumCulled=false;root.add(me);return me};
 /* beam: styles 0 energy · 1 flame · 2 frost · 3 solar · 4 void */
 const BEAM_F=NOISE+`varying vec2 vU;uniform float uTime,uAlpha,uLen,uHot,uStyle;uniform vec3 uC,uC2;
@@ -212,7 +212,7 @@ SND.sus=(type,f,v,o={})=>{if(!sok())return null;const t=now()+.01,s=ac.createOsc
 SND.susN=(v,o={})=>{if(!sok())return null;const t=now()+.01,s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;s.loop=true;f.type=o.type||'bandpass';f.frequency.value=o.f||800;f.Q.value=o.q||1;
   if(o.lfo){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=o.lfo;lg.gain.value=o.lfoD||400;l.connect(lg).connect(f.frequency);l.start(t)}s.connect(f).connect(g).connect(dest(o));g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(o.a||.1));s.start(t);return {s,g}};
 SND.held=(parts,rel=.35)=>({stop(){if(!ac)return;const t=now();parts.filter(Boolean).forEach(p=>{try{p.g.gain.cancelScheduledValues(t);p.g.gain.setValueAtTime(p.g.gain.value,t);p.g.gain.linearRampToValueAtTime(0,t+rel);p.s.stop(t+rel+.05)}catch(e){}})}});
-SND.loadVoice=(id,keys)=>{if(!A.ac)return;keys.forEach(k=>{const n=id+'_'+k;if(vo[n]||voL[n])return;voL[n]=1;fetch('voice/'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((y,x)=>A.ac.decodeAudioData(b,y,x))).then(b=>{vo[n]=b}).catch(()=>{})})};
+SND.loadVoice=(id,keys)=>{if(!A.ac)return;keys.forEach(k=>{const n=id+'_'+k;if(vo[n]||voL[n])return;voL[n]=1;fetch('voice/'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(A.decodeClip).then(b=>{vo[n]=b}).catch(()=>{})})};
 SND.voice=(id,k,v=1)=>{const b=vo[id+'_'+k];if(!sok()||!b)return 0;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;g.gain.value=v;s.connect(g).connect(dest({rev:.22}));s.start(now()+.02);try{A.duckM&&A.duckM(.45)}catch(e){}return b.duration};
 SND.reset=()=>{out=null};
 
@@ -308,6 +308,18 @@ NB.spawn=(e)=>{NB.reset();const def=REG[e.def.id];FX.init();SND.reset();NB.prelo
   if(A.MOD[def.model])go();else (A.loadBoss(def.id)||Promise.resolve()).then(go);
   const seen=A.LS.get('nbIntro_'+def.id,0),sk=document.getElementById('nbSkip');if(sk)sk.style.display=seen?'block':'none';A.bossBar(false)};
 B=null;
+// 1.8.5 warm-up: a copy built exactly like the spawn's, never drawn, so the game can compile its shaders and upload
+// its textures before the fight. No game state is touched.
+NB.warmBuild=(id)=>{const def=REG[id];if(!def||!A)return null;const src=A.MOD[def.model];if(!src)return null;const g=new T.Group();
+  if(def.rigid){const m=src.clone(true),mm=new Map(),mats=[];
+    m.traverse(o=>{if(o.isMesh){let c=mm.get(o.material);if(!c){c=o.material.clone();c.envMapIntensity=def.env||1;mm.set(o.material,c);mats.push(c)}o.material=c}});
+    if(mats.length){const U=FX.patchBody(mats[0],def.cols);for(let i=1;i<mats.length;i++)FX.patchBody(mats[i],def.cols,U)}g.add(m)}
+  else{const m=NB.cloneSkinned(src);let mesh=null;m.traverse(o=>{if(o.isSkinnedMesh){o.material=o.material.clone();o.material.envMapIntensity=def.env||1;mesh=o}});
+    if(mesh)FX.patchBody(mesh.material,def.cols);g.add(m)}
+  g.add(PSys(4,false).pts,PSys(4,true).pts);
+  // one of each common attack effect, so their shaders compile before the fight too (their colours and styles are uniforms)
+  const keep=root;root=g;try{FX.wave({});FX.beam(C.white,1);FX.ribbon(4,C.white,1);FX.sphere(C.white,1)}catch(e){}finally{root=keep}
+  return g};
 function endIntro(){const e=B.e,def=B.def;B.intro=null;e.entered=true;e.x=B.introEnd?B.introEnd.x:0;e.y=B.introEnd?B.introEnd.y:B.hy;B.vel.x=B.vel.y=0;B.holder.scale.setScalar(1);
   A.bossBar(true,def.n);B.gap=1.2;A.LS.set('nbIntro_'+def.id,1);document.body.classList.remove('nbIntro');const sk=document.getElementById('nbSkip');if(sk)sk.style.display='none'}
 NB.endIntro=()=>{if(B&&B.intro)endIntro()};

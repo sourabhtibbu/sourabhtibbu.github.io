@@ -45,12 +45,12 @@ E.portal=(R=2.2,c=VC.void,back)=>{const g=new T.Group(),mk=(r0,r1,col,op,seg)=>{
   const gl=FX.light(c,R*3.4);FX.root().remove(gl);g.add(gl);g.userData={a,b,core,gl};if(back)g.traverse(o=>{if(o.material){o.material.depthTest=true;o.renderOrder=1}});FX.add(g);return g};
 E.spinPortal=(g,dt,k=1)=>{const u=g.userData;u.a.rotation.z+=dt*1.8;u.b.rotation.z-=dt*3;g.scale.setScalar(Math.max(.001,k));u.a.material.opacity=.9*Math.min(1,k);u.b.material.opacity=.8*Math.min(1,k);u.core.material.opacity=.85*Math.min(1,k)};
 function orb(B,x,y,o={}){const size=o.size||1,m=FX.orb(o.c||VC.void,size,o.c2||VC.cyan);m.position.set(x,y,2);
-  const h={x,y,t:0,vx:0,vy:0,held:true,u(dt){this.t+=dt;if(this.held&&this.follow){const f=this.follow();this.x=f.x;this.y=f.y}else{if(this.home){const p=tgt(B),a=Math.atan2(this.vy,this.vx),b=Math.atan2(p.y-this.y,p.x-this.x),sp=Math.hypot(this.vx,this.vy),na=turn(a,b,dt*this.home);this.vx=Math.cos(na)*sp;this.vy=Math.sin(na)*sp}
-      if(this.spin){const a=Math.atan2(this.vy,this.vx)+this.spin*dt,sp=Math.hypot(this.vx,this.vy);this.vx=Math.cos(a)*sp;this.vy=Math.sin(a)*sp}this.x+=this.vx*dt;this.y+=this.vy*dt;
+  const h={x,y,t:0,vx:0,vy:0,held:true,u(dt){this.t+=dt;if(this.held&&this.follow){const f=this.follow();this.x=f.x;this.y=f.y}else{if(this.home&&this.t<12){const p=tgt(B),a=Math.atan2(this.vy,this.vx),b=Math.atan2(p.y-this.y,p.x-this.x),sp=Math.hypot(this.vx,this.vy),na=turn(a,b,dt*this.home);this.vx=Math.cos(na)*sp;this.vy=Math.sin(na)*sp}
+      if(this.spin&&this.t<12){const a=Math.atan2(this.vy,this.vx)+this.spin*dt,sp=Math.hypot(this.vx,this.vy);this.vx=Math.cos(a)*sp;this.vy=Math.sin(a)*sp}this.x+=this.vx*dt;this.y+=this.vy*dt;
       if(Math.random()<.5)FX.p({x:this.x,y:this.y,z:1.8,vx:-this.vx*.15,vy:-this.vy*.15,c:o.c||VC.void,s:.38*size,s1:0,life:.3})}
     m.position.set(this.x,this.y,2);m.scale.setScalar(Math.min(1,this.t*3)*(1+.12*Math.sin(this.t*16)));
     if(this.t>.25&&NB.hitP(p=>Math.hypot(p.x-this.x,p.y-this.y)<.6*size+.28)){E.burst(this.x,this.y,1.2,10);return false}
-    if(this.dead)return false;return this.held||!(this.y<A().YB-3||Math.abs(this.x)>A().XB+4||this.y>A().YT+8||this.t>12)},
+    if(this.dead)return false;return this.held||!(this.y<A().YB-3||Math.abs(this.x)>A().shotBounds.side||this.y>A().shotBounds.top)},
     launch(a,sp){this.held=false;this.vx=Math.cos(a)*sp;this.vy=Math.sin(a)*sp},kill(){FX.kill(m)}};B.hz.push(h);return h}
 
 /* ---------------- animation ---------------- */

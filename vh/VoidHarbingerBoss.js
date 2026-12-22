@@ -70,6 +70,8 @@ VH.active=()=>!!B;
 function cloneBody(){const src=A.MOD.boss_harbinger;if(!src)return null;const m=VH.Attacks.cloneSkinned(src);let mesh=null;
   m.traverse(o=>{if(o.isSkinnedMesh){o.frustumCulled=false;o.material=o.material.clone();o.material.envMapIntensity=.95;mesh=o}});return {m,mesh}}
 
+// 1.8.5 warm-up: the spawn's body, built only so its shader compiles and textures upload before the fight.
+VH.warmBuild=()=>{try{const c=cloneBody();if(!c||!c.mesh)return null;VH.FX.patchBody(c.mesh.material);return c.m}catch(e){return null}};
 VH.spawn=(e)=>{VH.reset();VH.preload();VH.FX.init(A);VH.Audio.init(A);VH.Attacks.init(A);
   e.vh=1;e.r=3.6;e.entered=false;e.phase=1;e.x=0;e.y=60;e.inv=false;
   e.m.visible=false;

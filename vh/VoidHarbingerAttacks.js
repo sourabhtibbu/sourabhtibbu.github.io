@@ -9,7 +9,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k;
 const angD=(a,b)=>{let d=(a-b)%TAU;if(d>PI)d-=TAU;if(d<-PI)d+=TAU;return Math.abs(d)};
 function segD(px,py,x0,y0,x1,y1){const dx=x1-x0,dy=y1-y0,l=dx*dx+dy*dy||1e-6;let k=((px-x0)*dx+(py-y0)*dy)/l;k=clamp(k,0,1);return Math.hypot(px-(x0+dx*k),py-(y0+dy*k))}
 function hitP(fn){let n=0;for(const p of A.players)if(p.alive&&fn(p)){A.hurt(p);n++}return n}
-function rayLen(x,y,a){let L=60;const c=Math.cos(a),s=Math.sin(a);if(s<-1e-3)L=Math.min(L,(y-(A.YB-2.5))/-s);if(c>1e-3)L=Math.min(L,(A.XB+6-x)/c);if(c<-1e-3)L=Math.min(L,(x+A.XB+6)/-c);if(s>1e-3)L=Math.min(L,(A.YT+6-y)/s);return Math.max(2,L)}
+function rayLen(x,y,a){return A.shotRay(x,y,a)}
 AT.init=api=>{A=api;FX=VH.FX;AU=VH.Audio};
 AT.util={angD,segD,hitP,rayLen,clamp};
 
@@ -32,13 +32,13 @@ function teleBand(B,y,dir,dur,delay=0){const L=2*(A.XB+6),H=2.6;
 
 /* ---------- 1 · WINGSTORM ANNIHILATION ---------- */
 function blade(B,x,y,a,sp,home,col,size=1.15){const m=FX.blade(col,size);m.position.set(x,y,2);const tg=B.target();
-  const h={x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,ht:home,life:9,m,sp,spin:Math.random()*TAU,u(dt){this.life-=dt;
+  const h={x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,ht:home,m,sp,spin:Math.random()*TAU,u(dt){
     if(this.ht>0&&tg&&tg.alive){this.ht-=dt;const cur=Math.atan2(this.vy,this.vx),want=Math.atan2(tg.y-this.y,tg.x-this.x);let d=want-cur;while(d>PI)d-=TAU;while(d<-PI)d+=TAU;const na=cur+clamp(d,-2.4*dt,2.4*dt);this.vx=Math.cos(na)*this.sp;this.vy=Math.sin(na)*this.sp}
     this.x+=this.vx*dt;this.y+=this.vy*dt;this.spin+=dt*9;m.position.set(this.x,this.y,2);m.rotation.z=Math.atan2(this.vy,this.vx)+Math.sin(this.spin)*.12;
     const d=m.userData;d.gl.material.opacity=.55+.25*Math.sin(this.spin*2);
     if(Math.random()<.9)FX.p({x:this.x-this.vx*.03,y:this.y-this.vy*.03,z:1.9,vx:-this.vx*.12+(Math.random()-.5),vy:-this.vy*.12+(Math.random()-.5),c:Math.random()<.5?col:FX.C.white,s:.55*size,s1:0,life:.32,drag:3});
     if(hitP(p=>Math.hypot(p.x-this.x,p.y-this.y)<.95*size)){FX.spark(this.x,this.y,col,14,9);FX.flash(this.x,this.y,2,col,3,.25);AU.bladeHit(this.x);return false}
-    if(this.y<A.YB-3||Math.abs(this.x)>A.XB+5||this.y>A.YT+6||this.life<=0){if(this.y<A.YB-2.5){FX.spark(this.x,A.YB-2.6,col,6,6,.3,.35)}return false}return true},kill(){FX.kill(m)}};B.hz.push(h);return h}
+    if(this.y<A.YB-3||Math.abs(this.x)>A.shotBounds.side||this.y>A.shotBounds.top){if(this.y<A.YB-2.5){FX.spark(this.x,A.YB-2.6,col,6,6,.3,.35)}return false}return true},kill(){FX.kill(m)}};B.hz.push(h);return h}
 AT.wingstorm={kind:'area',cd:6.5,start(B,o){const waves=B.ph>=3?3:2,homeN=B.moving?1:3;B.an.play(waves>2?'wingstorm3':'wingstorm',{speed:B.spd});AU.wingCharge(1.1/B.spd);
   const times=waves>2?[1.22,1.62,2.0]:[1.22,1.62];let t=0,fired=0;
   return {update(dt){t+=dt*B.spd;const U=B.U;

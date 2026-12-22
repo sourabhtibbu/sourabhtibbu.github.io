@@ -32,7 +32,8 @@ AI.update=(B,dt)=>{AI.track(B,dt);AI.move(B,dt);
   if(B.queue){const q=B.queue;B.queue=null;B.startAtk(q.k,q.o||{});return}
   B.gap-=dt;if(B.gap>0)return;
   const k=AI.pick(B);const o={};
-  if(B.ph>=3&&k!=='eclipse'&&COMBO[k]&&Math.random()<.55){const opts=COMBO[k].filter(x=>x!==k);B.queue={k:opts[Math.floor(Math.random()*opts.length)],o:{}}}
+  const final=B.A.mode==='campaign'&&B.A.level===100;
+  if(B.ph>=3&&k!=='eclipse'&&COMBO[k]&&Math.random()<(final?.75:.55)){const opts=COMBO[k].filter(x=>x!==k);B.queue={k:opts[Math.floor(Math.random()*opts.length)],o:{}}}
   else if(k==='predator'&&(B.ph>=2&&!B.moving||B.ph>=3)&&Math.random()<.6){B.queue={k:'predator',o:{combo:1}}}
-  B.startAtk(k,o);B.gap=VH.Phases.DEF[B.ph].gap*(k==='eclipse'?1.6:1)};
+  B.startAtk(k,o);B.gap=VH.Phases.DEF[B.ph].gap*(k==='eclipse'?1.6:final?.8:1)};
 })(window.VH=window.VH||{});

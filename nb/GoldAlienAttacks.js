@@ -13,10 +13,10 @@ function turn(a,b,max){let d=b-a;while(d>PI)d-=TAU;while(d<-PI)d+=TAU;return a+c
 /* a solar beam from (x,y) along angle a: telegraph line first, then the beam; returns a hazard handle */
 function solarBeam(B,src,a0,o){const w=o.w||3.2,tele=o.tele||.6,dur=o.dur||1.1,track=o.track||0;let a=a0,beam=null,snd=null,t=0;
   const line=FX.teleLine(B.hz,0,0,a,1,.5,C.sun,tele,.7);
-  const h={u(dt){t+=dt;const s=src();const L=NB.rayLen(s.x,s.y,a);if(o.spin)a+=o.spin*dt;if(t<tele){if(o.follow){const p=tgtOr(B);a=turn(a,Math.atan2(p.y-s.y,p.x-s.x),dt*o.follow)}FX.aimBeam(line.m,s.x,s.y,a,L,.5);return true}
+  const h={u(dt){t+=dt;const s=src();if(o.spin)a+=o.spin*dt;if(t<tele){if(o.follow){const p=tgtOr(B);a=turn(a,Math.atan2(p.y-s.y,p.x-s.x),dt*o.follow)}FX.aimBeam(line.m,s.x,s.y,a,NB.rayLen(s.x,s.y,a),.5);return true}
       if(!beam){beam=FX.beam(C.sun,w,3,C.gold);if(!o.quiet){X().beamStart();snd=X().beam()}A().shake=Math.max(A().shake,1.2)}
       if(track){const p=tgtOr(B);a=turn(a,Math.atan2(p.y-s.y,p.x-s.x),dt*track)}
-      const k=t-tele,fade=k>dur-.25?Math.max(0,(dur-k)/.25):1;FX.aimBeam(beam,s.x,s.y,a,L,w*(.9+Math.random()*.15)*(fade*.6+.4));const U=beam.material.uniforms;U.uTime.value+=dt;U.uAlpha.value=Math.min(1,k*8)*fade;U.uHot.value=.3+.2*Math.sin(t*30);
+      const L=NB.rayLen(s.x,s.y,a),k=t-tele,fade=k>dur-.25?Math.max(0,(dur-k)/.25):1;FX.aimBeam(beam,s.x,s.y,a,L,w*(.9+Math.random()*.15)*(fade*.6+.4));const U=beam.material.uniforms;U.uTime.value+=dt;U.uAlpha.value=Math.min(1,k*8)*fade;U.uHot.value=.3+.2*Math.sin(t*30);
       if(fade>.5){const ex=s.x+Math.cos(a)*L,ey=s.y+Math.sin(a)*L;NB.hitP(p=>segD(p.x,p.y,s.x,s.y,ex,ey)<w*.36);if(Math.random()<.6)E().dust(ex,ey,2)}
       return k<dur},kill(){if(beam)FX.kill(beam);snd&&snd.stop()},angle:()=>a};B.hz.push(h);return h}
 GA.solarBeam=solarBeam;
@@ -44,7 +44,7 @@ AT.solar={kind:'target',cd:5,start(B,o){B.an.play('solar',{speed:B.spd});X().cha
    out and it detonates outward. */
 function orb(B,x,y,a,sp,size=.9){const m=FX.orb(C.gold,size,C.white);m.position.set(x,y,2);const h={x,y,t:0,u(dt){this.t+=dt;this.x+=Math.cos(a)*sp*dt;this.y+=Math.sin(a)*sp*dt;m.position.set(this.x,this.y,2);m.scale.setScalar(1+.12*Math.sin(this.t*14));
   if(Math.random()<.5)FX.p({x:this.x,y:this.y,z:1.8,vx:-Math.cos(a)*2,vy:-Math.sin(a)*2,c:C.gold,s:.4,s1:0,life:.3});if(NB.hitP(p=>Math.hypot(p.x-this.x,p.y-this.y)<.75*size+.3)){E().burst(this.x,this.y,1.5,10);return false}
-  return !(this.y<A().YB-3||Math.abs(this.x)>A().XB+4||this.y>A().YT+6||this.t>10)},kill(){FX.kill(m)}};B.hz.push(h);return h}
+  return !(this.y<A().YB-3||Math.abs(this.x)>A().shotBounds.side||this.y>A().shotBounds.top)},kill(){FX.kill(m)}};B.hz.push(h);return h}
 GA.orb=orb;
 AT.aegis={kind:'defend',cd:14,start(B,o){B.an.play('aegis');X().shieldUp();const cap=B.e.max*(B.ph>=3?.07:B.ph>=2?.06:.05),dur=B.ph>=3?6.5:7.5;let t=0,hp=cap,sh=null,vol=1.2,done=false,broken=false,endT=0,hitF=0;
   return {update(dt){t+=dt;const c=B.wp('chest');

@@ -14,7 +14,7 @@ function fireball(B,x,y,o){const m=E().fireball(o.size||1);m.position.set(x,y,2)
       if(k>=1){E().boom(this.x,this.y,1.1);X().boom(this.x);NB.hitP(p=>Math.hypot(p.x-this.x,p.y-this.y)<(o.r||2.1));return false}}
     else{this.x+=o.vx*dt;this.y+=o.vy*dt;E().trail(this.x,this.y,o.vx,o.vy,o.size||1);
       if(NB.hitP(p=>Math.hypot(p.x-this.x,p.y-this.y)<.85*(o.size||1))){E().boom(this.x,this.y,.8);X().boom(this.x,.7);return false}
-      if(this.y<A().YB-2.5){E().boom(this.x,A().YB-2.5,.7);X().boom(this.x,.6);return false}if(Math.abs(this.x)>A().XB+6||this.t>10)return false}
+      if(this.y<A().YB-2.5){E().boom(this.x,A().YB-2.5,.7);X().boom(this.x,.6);return false}if(Math.abs(this.x)>A().shotBounds.side||this.y>A().shotBounds.top)return false}
     m.position.set(this.x,this.y,2);const s=(o.size||1)*(1+.15*Math.sin(this.t*30));m.scale.setScalar(s);return true},kill(){FX.kill(m)}};B.hz.push(h);return h}
 RD.fireball=fireball;
 

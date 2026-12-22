@@ -45,7 +45,7 @@ function bolt(B,x,y,a,sp,o={}){const size=o.size||1,m=FX.orb(o.c||CR.core,size,o
     if(Math.random()<.55)FX.p({x:this.x,y:this.y,z:1.8,vx:-this.vx*.15,vy:-this.vy*.15,c:o.c||CR.core,s:.42*size,s1:0,life:.28});
     if(NB.hitP(p=>Math.hypot(p.x-this.x,p.y-this.y)<.62*size+.28)){E.burst(this.x,this.y,1.3,10);if(o.onHit)o.onHit(this);return false}
     if(o.life&&this.t>=o.life){if(o.onEnd)o.onEnd(this);return false}
-    return !(this.y<A().YB-3||Math.abs(this.x)>A().XB+4||this.y>A().YT+8||this.t>9)},kill(){FX.kill(m)}};B.hz.push(h);return h}
+    return !(this.y<A().YB-3||Math.abs(this.x)>A().shotBounds.side||this.y>A().shotBounds.top)},kill(){FX.kill(m)}};B.hz.push(h);return h}
 
 /* ---------------- animation ---------------- */
 const PO={

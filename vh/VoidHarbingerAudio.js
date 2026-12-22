@@ -47,7 +47,7 @@ function susN(v,o={}){const t=now()+.01,s=ac.createBufferSource(),f=ac.createBiq
 AU.init=api=>{A=api;out=null};
 AU.reset=()=>{out=null};
 /* ---------- voice ---------- */
-AU.loadVoice=()=>{if(!A.ac)return;AU.VO.forEach(k=>{if(vo[k]||voL[k])return;voL[k]=1;fetch('voice/harbinger_'+k+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((y,n)=>A.ac.decodeAudioData(b,y,n))).then(b=>{vo[k]=b}).catch(()=>{})})};
+AU.loadVoice=()=>{if(!A.ac)return;AU.VO.forEach(k=>{if(vo[k]||voL[k])return;voL[k]=1;fetch('voice/harbinger_'+k+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(A.decodeClip).then(b=>{vo[k]=b}).catch(()=>{})})};
 AU.voice=(k,v=1)=>{if(!ok()||!vo[k])return 0;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=vo[k];g.gain.value=v*1.05;s.connect(g).connect(dest({rev:.28}));s.start(now()+.02);
   try{A.duckM&&A.duckM(.45)}catch(e){}return vo[k].duration};
 AU.hasVoice=k=>!!vo[k];

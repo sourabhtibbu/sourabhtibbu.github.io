@@ -9,13 +9,13 @@ const MOUTH=new T.Vector3(0,-.012,.075);const mouth=B=>B.an.at('jaw',MOUTH,B.rin
 
 /* ice crystal projectile: optional gentle tracking for a short while */
 function crystal(B,x,y,a,sp,home,size=1){const m=E().crystal(size);m.position.set(x,y,2);const tg=B.target();
-  const h={x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,ht:home,sp,life:6,spin:Math.random()*TAU,u(dt){this.life-=dt;
+  const h={x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,ht:home,sp,spin:Math.random()*TAU,u(dt){
     if(this.ht>0&&tg&&tg.alive){this.ht-=dt;const cur=Math.atan2(this.vy,this.vx),want=Math.atan2(tg.y-this.y,tg.x-this.x);let d=want-cur;while(d>PI)d-=TAU;while(d<-PI)d+=TAU;const na=cur+clamp(d,-1.25*dt,1.25*dt);this.vx=Math.cos(na)*this.sp;this.vy=Math.sin(na)*this.sp}
     this.x+=this.vx*dt;this.y+=this.vy*dt;this.spin+=dt*4;m.position.set(this.x,this.y,2);m.rotation.z=Math.atan2(this.vy,this.vx)-PI/2;m.rotation.y=this.spin;
     if(Math.random()<.6)FX.p({x:this.x,y:this.y,z:1.8,vx:-this.vx*.1,vy:-this.vy*.1,c:Math.random()<.5?C.white:C.ice,s:.35*size,s1:0,life:.4,drag:2});
     if(NB.hitP(p=>Math.hypot(p.x-this.x,p.y-this.y)<.8*size)){E().shatter(this.x,this.y,1);X().tink(this.x);return false}
     if(this.y<A().YB-2.5){E().shatter(this.x,A().YB-2.5,.6);X().tink(this.x);return false}
-    return !(Math.abs(this.x)>A().XB+5||this.y>A().YT+8||this.life<=0)},kill(){FX.kill(m)}};B.hz.push(h);return h}
+    return !(Math.abs(this.x)>A().shotBounds.side||this.y>A().shotBounds.top)},kill(){FX.kill(m)}};B.hz.push(h);return h}
 WD.crystal=crystal;
 
 /* 1 · FROSTFIRE BREATH: head up, throat fills with cold light, a freezing breath sweeps across the ship */
