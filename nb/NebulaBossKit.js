@@ -181,9 +181,9 @@ function playerFx(dt){for(const p of A.players){if(p._nbPx==null){p._nbPx=p.x;p.
     else p._nbSlowK=1;p._nbPx=p.x;p._nbPy=p.y}}
 
 /* =================== audio =================== */
-const SND=NB.Snd={};let ac=null,out=null,rev=null,nb=null,shp=null;const last={},vo={},voL={};
+const SND=NB.Snd={};let ac=null,out=null,bus=null,rev=null,nb=null,shp=null;const last={},vo={},voL={};
 function sok(){ac=A&&A.ac;if(!ac||A.muted||!A.SET.sfx||A.studio)return false;if(!out)sbuild();return true}SND.ok=sok;
-function sbuild(){out=ac.createGain();out.gain.value=.9;const lim=ac.createDynamicsCompressor();lim.threshold.value=-7;lim.knee.value=5;lim.ratio.value=10;lim.attack.value=.002;lim.release.value=.22;out.connect(lim).connect(A.sfxG);
+function sbuild(){out=ac.createGain();out.gain.value=.9;const lim=ac.createDynamicsCompressor();lim.threshold.value=-7;lim.knee.value=5;lim.ratio.value=10;lim.attack.value=.002;lim.release.value=.22;bus=ac.createGain();out.connect(lim).connect(bus).connect(A.sfxG);
   rev=ac.createConvolver();const L=ac.sampleRate*2.8|0,b=ac.createBuffer(2,L,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<L;i++){const x=i/L;d[i]=(Math.random()*2-1)*Math.pow(1-x,2.6)*(x<.01?x/.01:1)}}
   rev.buffer=b;const rg=ac.createGain();rg.gain.value=.4;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=140;rev.connect(hp).connect(rg).connect(lim);
   nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
@@ -214,7 +214,10 @@ SND.susN=(v,o={})=>{if(!sok())return null;const t=now()+.01,s=ac.createBufferSou
 SND.held=(parts,rel=.35)=>({stop(){if(!ac)return;const t=now();parts.filter(Boolean).forEach(p=>{try{p.g.gain.cancelScheduledValues(t);p.g.gain.setValueAtTime(p.g.gain.value,t);p.g.gain.linearRampToValueAtTime(0,t+rel);p.s.stop(t+rel+.05)}catch(e){}})}});
 SND.loadVoice=(id,keys)=>{if(!A.ac)return;keys.forEach(k=>{const n=id+'_'+k;if(vo[n]||voL[n])return;voL[n]=1;fetch('voice/'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(A.decodeClip).then(b=>{vo[n]=b}).catch(()=>{})})};
 SND.voice=(id,k,v=1)=>{const b=vo[id+'_'+k];if(!sok()||!b)return 0;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;g.gain.value=v;s.connect(g).connect(dest({rev:.22}));s.start(now()+.02);try{A.duckM&&A.duckM(.45)}catch(e){}return b.duration};
-SND.reset=()=>{out=null};
+// 1.8.7: beams, storms and hums are endless loops. A pause turns the whole bus down, echo included (they sounded like a fan while the game
+// was paused) and resuming brings it back; reset also cuts off a loop that some attack forgot to stop.
+SND.hush=on=>{if(!bus||!ac)return;const t=ac.currentTime,g=bus.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(on?0:1,t+.12)};
+SND.reset=()=>{const o=bus;out=bus=null;if(o)setTimeout(()=>{try{o.disconnect()}catch(e){}},700)};
 
 /* =================== rig driver =================== */
 const AN=NB.Anim={};

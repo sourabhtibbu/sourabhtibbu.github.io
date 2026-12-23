@@ -4,11 +4,11 @@
 (function(VH){
 'use strict';
 const AU=VH.Audio={};
-let A=null,ac=null,out=null,dry=null,rev=null,nb=null,shp=null;const last={},vo={},voL={};
+let A=null,ac=null,out=null,bus=null,dry=null,rev=null,nb=null,shp=null;const last={},vo={},voL={};
 AU.VO=['intro','phase2','phase3','eclipse','die','taunt0','taunt1'];
 function ok(){ac=A&&A.ac;if(!ac||A.muted||!A.SET.sfx||A.studio)return false;if(!out)build();return true}
 function build(){out=ac.createGain();out.gain.value=.9;const lim=ac.createDynamicsCompressor();lim.threshold.value=-7;lim.knee.value=5;lim.ratio.value=10;lim.attack.value=.002;lim.release.value=.22;
-  out.connect(lim).connect(A.sfxG);dry=out;
+  bus=ac.createGain();out.connect(lim).connect(bus).connect(A.sfxG);dry=out;
   rev=ac.createConvolver();const L=ac.sampleRate*3.4|0,b=ac.createBuffer(2,L,ac.sampleRate);
   for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<L;i++){const x=i/L;d[i]=(Math.random()*2-1)*Math.pow(1-x,2.6)*(x<.01?x/.01:1)}}
   rev.buffer=b;const rg=ac.createGain();rg.gain.value=.42;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=140;rev.connect(hp).connect(rg).connect(lim);
@@ -44,8 +44,9 @@ function susN(v,o={}){const t=now()+.01,s=ac.createBufferSource(),f=ac.createBiq
   if(o.lfo){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=o.lfo;lg.gain.value=o.lfoD||400;l.connect(lg).connect(f.frequency);l.start(t)}
   s.connect(f).connect(g).connect(dest(o));g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(o.a||.1));s.start(t);return {s,g}}
 
-AU.init=api=>{A=api;out=null};
-AU.reset=()=>{out=null};
+AU.init=api=>{A=api;AU.reset()};
+AU.reset=()=>{const o=bus;out=bus=null;if(o)setTimeout(()=>{try{o.disconnect()}catch(e){}},700)};
+AU.hush=on=>{if(!bus||!ac)return;const t=ac.currentTime,g=bus.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(on?0:1,t+.12)};
 /* ---------- voice ---------- */
 AU.loadVoice=()=>{if(!A.ac)return;AU.VO.forEach(k=>{if(vo[k]||voL[k])return;voL[k]=1;fetch('voice/harbinger_'+k+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(A.decodeClip).then(b=>{vo[k]=b}).catch(()=>{})})};
 AU.voice=(k,v=1)=>{if(!ok()||!vo[k])return 0;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=vo[k];g.gain.value=v*1.05;s.connect(g).connect(dest({rev:.28}));s.start(now()+.02);

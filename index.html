@@ -1385,6 +1385,8 @@ body.lefty .hud{padding-inline:var(--rail) 7px}
 <script src="lib/replay.js"></script>
 <script src="lib/three.min.js"></script>
 <script src="lib/GLTFLoader.js"></script>
+<script src="models/tex/list.js"></script>
+<script src="lib/ktx2.js"></script>
 <script src="vh/VoidHarbingerEffects.js"></script><script src="vh/VoidHarbingerAnimations.js"></script><script src="vh/VoidHarbingerAudio.js"></script><script src="vh/VoidHarbingerAttacks.js"></script><script src="vh/VoidHarbingerPhases.js"></script><script src="vh/VoidHarbingerAI.js"></script><script src="vh/VoidHarbingerBoss.js"></script>
 <script src="nb/NebulaBossKit.js"></script><script src="nb/WhiteDragonEffects.js"></script><script src="nb/WhiteDragonAnimations.js"></script><script src="nb/WhiteDragonAttacks.js"></script><script src="nb/WhiteDragonAI.js"></script><script src="nb/WhiteDragonBoss.js"></script><script src="nb/RedDragonEffects.js"></script><script src="nb/RedDragonAnimations.js"></script><script src="nb/RedDragonAttacks.js"></script><script src="nb/RedDragonAI.js"></script><script src="nb/RedDragonBoss.js"></script><script src="nb/PurpleAlienEffects.js"></script><script src="nb/PurpleAlienAnimations.js"></script><script src="nb/PurpleAlienAttacks.js"></script><script src="nb/PurpleAlienAI.js"></script><script src="nb/PurpleAlienBoss.js"></script><script src="nb/GoldAlienEffects.js"></script><script src="nb/GoldAlienAnimations.js"></script><script src="nb/GoldAlienAttacks.js"></script><script src="nb/GoldAlienAI.js"></script><script src="nb/GoldAlienBoss.js"></script><script src="nb/CrimsonAnnihilator.js"></script><script src="nb/VoidWarden.js"></script><script src="nb/BossModels.js"></script><script src="ps/PremiumShips.js"></script><script src="config.js"></script>
 <script>
@@ -1924,7 +1926,9 @@ const MOD={},MODLIST=['alien_grunt','alien_spitter','alien_splitter','alien_zoom
 const SHIP_SIG={dart:'classic',arrow:'',wide:'solar',twin:'toxic',raptor:'raptor',harbinger:'harbship',frostblade:'frostblade',infernox:'infernox',voidstalker:'voidstalker',celestial:'celestialprime'};
 const ACC2KIND={horns:'spitter',seam:'splitter',fins:'zoomer',shield:'guardian',cross:'medic',armor:'heavy'};
 const GLL=THREE.GLTFLoader?new THREE.GLTFLoader():null;
-function loadModel(k){return new Promise(res=>{if(!GLL)return res();GLL.load('models/'+k+'.glb',g=>{g.scene.traverse(o=>{if(o.isMesh){const m=o.material;
+// 1.8.6: compressed model pictures (lib/ktx2.js); a model without them, or a device that can't use them, loads as before
+let KTX=null;try{if(GLL&&window.createNebulaKTX)KTX=createNebulaKTX(renderer,window.NS_KTX2)}catch(e){}
+function loadModel(k){return new Promise(res=>{if(!GLL)return res();(KTX&&KTX.loader(k)||GLL).load('models/'+k+'.glb',g=>{g.scene.traverse(o=>{if(o.isMesh){const m=o.material;
       if(m.map)m.map.encoding=THREE.LinearEncoding;if(m.emissiveMap)m.emissiveMap.encoding=THREE.LinearEncoding;m.envMapIntensity=.8;if(m.map)m.map.anisotropy=4}});MOD[k]=g.scene;res()},undefined,()=>res())})}
 const modelsReady=Promise.all(MODLIST.map(loadModel));
 /* Crystal meteor: quartz scan from Fab (Quixel Megascans, Fab Standard License). Packed into the game, never shipped as a separate file. */
@@ -4394,7 +4398,7 @@ $('mapBack').onclick=()=>{cancelAnimationFrame(mkAnim);if(mapCtx==='run'){saveSh
 
 /* ---------- station shop: ships and upgrades ---------- */
 let shopBack='start',shopTab='sk';
-function renderShop(){try{const sb=$('shopBody'),st=$('shop').scrollTop;sb.dataset.cat=shopCat;sb.innerHTML=shopBodyHTML();$('shop').scrollTop=st;if(shopView==='ships')shipGridRender()}catch(e){}try{shipGridRender();if(sheetId&&!$('shipSheet').hidden)sheetRender()}catch(e){}$('walletN').textContent=wallet.toLocaleString();$('tabSk').classList.toggle('sel',shopTab==='sk');$('tabUp').classList.toggle('sel',shopTab==='up');$('gemN').textContent=gems.toLocaleString();$('tabDm').classList.toggle('sel',shopTab==='dm');$('dmL').hidden=shopTab!=='dm';if(shopTab==='dm')$('dmL').innerHTML=dmHTML();$('tabPu').classList.toggle('sel',shopTab==='pu');$('puL').hidden=shopTab!=='pu';
+function renderShop(){try{const sb=$('shopBody'),st=$('shop').scrollTop;sb.dataset.cat=shopCat;sb.innerHTML=(IS_TEST?`<p class="iapmsg" style="text-align:center">${TEST_NOTE}</p>`:'')+shopBodyHTML();$('shop').scrollTop=st;if(shopView==='ships')shipGridRender()}catch(e){}try{shipGridRender();if(sheetId&&!$('shipSheet').hidden)sheetRender()}catch(e){}$('walletN').textContent=wallet.toLocaleString();$('tabSk').classList.toggle('sel',shopTab==='sk');$('tabUp').classList.toggle('sel',shopTab==='up');$('gemN').textContent=gems.toLocaleString();$('tabDm').classList.toggle('sel',shopTab==='dm');$('dmL').hidden=shopTab!=='dm';if(shopTab==='dm')$('dmL').innerHTML=dmHTML();$('tabPu').classList.toggle('sel',shopTab==='pu');$('puL').hidden=shopTab!=='pu';
   $('shopG').hidden=shopTab!=='sk';$('upL').hidden=shopTab!=='up';if(shopTab!=='sk')document.querySelectorAll('.lgv video').forEach(v=>{v.pause();v.muted=true});
   if(shopTab==='sk')$('shopG').innerHTML=lgHTML()+'<h3 class="lgh2">Hangar</h3>'+SKINS.filter(sk=>!sk.iapOnly&&(!sk.ev||owned.includes(sk.id))).map(sk=>{const own=owned.includes(sk.id),e1=equip.p1===sk.id,e2=equip.p2===sk.id,cur=sk.cur||'coin';
     const b=own?`<button class="btn${e1?'':' ghost'}" data-eq="p1" data-id="${sk.id}"${e1?' disabled':''}>${e1?'P1 ✓':'Use P1'}</button><button class="btn${e2?'':' ghost'}" data-eq="p2" data-id="${sk.id}"${e2?' disabled':''}>${e2?'P2 ✓':'Use P2'}</button>`
@@ -4457,6 +4461,8 @@ const MSB={
     catch(e){const m=String(e&&(e.name+' '+e.message)||'');return{code:/Abort|cancel/i.test(m)?1:6,purchases:[]}}},
   async acknowledge(){return{}},
   async consume(o){try{await MSDG.consume(o.token)}catch(e){}return{}}};
+// "Nebula Swarm TEST" (the Android debug build) sets NS_CFG.testApp in its own copy of config.js: no purchases there
+const IS_TEST=IS_APP&&!!NS_CFG.testApp,TEST_NOTE='Purchases work only in the Play Store version';
 const IS_BILL=IS_APP||IS_MSW,STORE=IS_MSW?'Microsoft Store':'Google Play';
 const billCall=(m,o)=>IS_APP&&window.Capacitor&&Capacitor.nativePromise?Capacitor.nativePromise('Billing',m,o||{}):IS_MSW&&MSB[m]?(m==='init'||MSDG?MSB[m](o||{}):Promise.reject(new Error('store'))):Promise.reject(new Error('web'));
 let iapDone=LS.get('nebulaIapDone',[]);if(!Array.isArray(iapDone))iapDone=[];
@@ -4477,11 +4483,11 @@ function premReconcile(r){if(!r||!Array.isArray(r.purchases))return r;const ok=n
 function iapHandle(r){let n=0;(r&&r.purchases||[]).forEach(p=>{const pid=(p.ids||[])[0];if(p.state==='pending'){BILL.msg='Your payment is pending. The item arrives as soon as '+STORE+' confirms it.';if(pid)BILL.st[pid]='pending'}
     else if(p.state==='purchased'&&!p.verified)BILL.msg='This purchase could not be verified, so nothing was added. If you were charged, contact support.';else if(iapGrant(p))n++});
   try{if(!$('shop').hidden){renderShop();if(shipOpen)openShip(shipOpen)}}catch(e){}return n}
-function billInit(){if(!IS_BILL)return;if(IS_APP)try{Capacitor.addListener('Billing','purchase',iapHandle)}catch(e){}
+function billInit(){if(!IS_BILL||IS_TEST)return;if(IS_APP)try{Capacitor.addListener('Billing','purchase',iapHandle)}catch(e){}
   billCall('init').then(r=>{BILL.ok=!!r.ready;BILL.key=!!r.keySet;return billCall('products',{ids:Object.keys(IAP)})}).then(r=>{(r.products||[]).forEach(p=>{if(p.price)BILL.prices[p.id]=p.price});return billCall('restore')})
     .then(premReconcile).then(iapHandle).catch(e=>{BILL.err=String(e&&e.message||e)}).finally(()=>{try{if(!$('shop').hidden)renderShop()}catch(e){}});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&BILL.ok)billCall('restore').then(iapHandle).catch(()=>{})})}
-const iapReady=id=>IS_BILL&&BILL.ok&&BILL.key&&!!BILL.prices[id];
+const iapReady=id=>IS_BILL&&!IS_TEST&&BILL.ok&&BILL.key&&!!BILL.prices[id];
 function iapBuy(id){const it=IAP[id];if(!it||BILL.busy||!iapReady(id)||(it.ship&&owned.includes(it.ship))||(it.ships&&it.ships.every(s=>owned.includes(s))))return;
   if(it.ships&&it.ships.some(s=>owned.includes(s))&&BILL.confirm!==id){BILL.confirm=id;renderShop();return}BILL.confirm=null;
   BILL.busy=true;BILL.msg='';BILL.st[id]='busy';renderShop();if(shipOpen)openShip(shipOpen);
@@ -4489,13 +4495,13 @@ function iapBuy(id){const it=IAP[id];if(!it||BILL.busy||!iapReady(id)||(it.ship&
       iapHandle(r);if(r.code===7)return billCall('restore').then(iapHandle);if(r.code===1)BILL.msg='Purchase cancelled. You were not charged.';else if(r.code!==0&&!BILL.msg)BILL.msg=STORE+' could not complete the purchase (code '+r.code+'). You were not charged.'})
     .catch(e=>{BILL.st[id]='fail';BILL.msg=String(e&&e.message||e)}).finally(()=>{BILL.busy=false;try{renderShop();if(shipOpen)openShip(shipOpen)}catch(e){}})}
 function iapBtn(id,label){if(iapReady(id))return `<button class="btn gp" data-iap="${id}"${BILL.busy?' disabled':''}>${label||'Buy'} · ${esc(BILL.prices[id])}</button>`;
-  return `<small class="note">${IS_BILL?(BILL.ok&&!BILL.key?'Purchases are being set up':'Not available yet'):'Available in the Android app and the Windows app'}</small>`}
+  return `<small class="note">${IS_TEST?TEST_NOTE:IS_BILL?(BILL.ok&&!BILL.key?'Purchases are being set up':'Not available yet'):'Available in the Android app and the Windows app'}</small>`}
 /* ---------- LEGENDARY SPACESHIPS showroom (real money only, Google Play) ---------- */
 const inr=n=>'\u20b9'+n.toLocaleString('en-IN');
 const LGC={frostblade:['#7fe4ff','#d8f8ff'],infernox:['#ffa42a','#ff3b14'],voidstalker:['#b04dff','#ff4fd8'],celestialprime:['#ffc23d','#fff1a8'],harbship:['#a040ff','#39ff9a']};
 function lgBuyBtn(pid,inrP,extra=''){const st=BILL.st[pid],price=BILL.prices[pid]||inr(inrP);
   if(!IS_BILL)return `<button class="btn lgbuy" disabled>BUY NOW \u2013 ${inr(inrP)}</button><small class="note">Real-money purchases work in the Android app (Google Play) and the Windows app (Microsoft Store).</small>`;
-  if(!iapReady(pid))return `<button class="btn lgbuy" disabled>BUY NOW \u2013 ${inr(inrP)}</button><small class="note">${BILL.ok&&!BILL.key?'Purchases are being set up':'Not available yet'}</small>`;
+  if(!iapReady(pid))return `<button class="btn lgbuy" disabled>BUY NOW \u2013 ${inr(inrP)}</button><small class="note">${IS_TEST?TEST_NOTE:BILL.ok&&!BILL.key?'Purchases are being set up':'Not available yet'}</small>`;
   if(st==='busy')return `<button class="btn lgbuy" disabled>PROCESSING PAYMENT...</button>`;
   if(st==='pending')return `<button class="btn lgbuy" disabled>PAYMENT PENDING...</button><small class="note">It unlocks as soon as ${STORE} confirms the payment.</small>`;
   const lab=BILL.confirm===pid?'CONFIRM \u2013 BUY BUNDLE '+esc(price):st==='cancel'?'PURCHASE CANCELLED':st==='fail'?'PAYMENT FAILED \u2013 TRY AGAIN':'BUY NOW \u2013 '+esc(price);
@@ -4705,8 +4711,8 @@ const INTRO_LEN=Math.max(44,32.5+INTRO_CREDITS.length*1.55);let introOn=false,in
 function introKind(){const a=innerWidth/innerHeight,V=[['wide',20/9],['land',16/9],['tabl',4/3],['tabp',3/4],['port',9/16],['tall',9/20]];let b='land',d=9;for(const [k,r] of V){const e=Math.abs(Math.log(a/r));if(e<d){d=e;b=k}}return b}
 function playIntro(done){if(introOn)return;const v=$('introV');
   if(v&&!window.__noIntroVideo){introOn=true;const el=$('intro');el.hidden=false;el.classList.remove('out');$('introTitle').classList.remove('on');$('introT').classList.remove('on');$('introSnd').hidden=true;
-    const st={done,v};intro=st;v.hidden=false;st.kind=introKind();v.src='intro/intro_'+st.kind+'.mp4?v=2';
-    st.rs=()=>{const k=introKind();if(intro!==st||k===st.kind)return;const tt=v.currentTime,pl=!v.paused;st.kind=k;clearTimeout(st.stall);st.stall=setTimeout(()=>{if(intro===st&&v.currentTime<tt+.05)fail()},6000);v.src='intro/intro_'+k+'.mp4?v=2';v.preload='auto';v.addEventListener('loadedmetadata',()=>{try{v.currentTime=tt}catch(e){}if(pl)v.play().catch(()=>{})},{once:true});v.load()};addEventListener('resize',st.rs);v.muted=!!muted;v.volume=1;
+    const st={done,v};intro=st;v.hidden=false;st.kind=introKind();v.src='intro/intro_'+st.kind+'.mp4?v=3';
+    st.rs=()=>{const k=introKind();if(intro!==st||k===st.kind)return;const tt=v.currentTime,pl=!v.paused;st.kind=k;clearTimeout(st.stall);st.stall=setTimeout(()=>{if(intro===st&&v.currentTime<tt+.05)fail()},6000);v.src='intro/intro_'+k+'.mp4?v=3';v.preload='auto';v.addEventListener('loadedmetadata',()=>{try{v.currentTime=tt}catch(e){}if(pl)v.play().catch(()=>{})},{once:true});v.load()};addEventListener('resize',st.rs);v.muted=!!muted;v.volume=1;
     const fail=()=>{if(intro!==st)return;v.hidden=true;v.removeAttribute('src');intro=null;introOn=false;window.__noIntroVideo=1;playIntro(done)};
     v.onerror=fail;v.onended=()=>{if(intro===st)endIntro()};st.stall=setTimeout(()=>{if(intro===st&&v.currentTime<.05)fail()},6000);
     st.tap=e=>{if(e.target.id==='introSkip')return;if(v.muted&&!muted){v.muted=false;$('introSnd').hidden=true}};el.addEventListener('pointerdown',st.tap);
@@ -5181,7 +5187,10 @@ function updateHeatNote(now){
     if(el.textContent!==text)el.textContent=text;
   }
 }
-function togglePause(){if(studio)return;if(state==='play'){unlock();state='pause';panel('paused');$('saveQuit').hidden=mode!=='campaign';
+// boss sound loops are silent while the game is paused or in the menu
+let sndHushed=false;
+function hushTick(){const h=state==='pause'||state==='title';if(h===sndHushed)return;sndHushed=h;try{window.NB&&NB.Snd.hush(h)}catch(e){}try{window.VH&&VH.Audio.hush(h)}catch(e){}}
+function togglePause(){if(studio)return;if(state==='play'){unlock();state='pause';hushTick();panel('paused');$('saveQuit').hidden=mode!=='campaign';
     nextHeatNote=0;updateHeatNote(performance.now());$('pauseNote').textContent=mode==='campaign'?`Saving keeps your progress at the start of level ${level}.`:''}else if(state==='pause'&&!heat.hold(performance.now())){state='play';panel(null)}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play')togglePause();else if(!document.hidden)heat.resumePoll()});
 /* ---------- settings ---------- */
@@ -5387,11 +5396,11 @@ function shopBodyHTML(){const out=[`<nav class="shcats" role="tablist" aria-labe
       <div class="bar">${Array.from({length:u.max},(_,j)=>`<u class="${j<l?'on':''}"></u>`).join('')}</div></div>`}).join('')}</section>`);
   out.push(`<section class="shsec" id="secBnd" data-cat="bundles"><div class="bndban"><b>Limited-time premium bundles</b><small>Best value for diamonds</small></div><div class="bndg">${Object.entries(IAP).filter(([k,v])=>v.bundle).sort((a,b)=>parseFloat(a[1].usd.slice(1))-parseFloat(b[1].usd.slice(1))).map(([k,v])=>`<div class="bndc" style="--bc:${v.col}">${v.tag?`<span class="bndtag">${esc(v.tag)}</span>`:''}<div class="bndart"><img alt="" loading="lazy" src="${v.img}"></div><b class="bndn">${esc(v.n)}</b>
       <ul class="bndl"><li><i class="i-gm"></i>${v.gems.toLocaleString()} diamonds</li><li><i class="i-cn"></i>${v.coins.toLocaleString()} gold coins</li>${v.pu.map(([pk,n])=>`<li><img alt="" src="${puIcon(pk).url}">${n}× ${esc(pk==='bomb'?'Extra rocket':pk==='invuln'?'Star power':puNm(pk))}</li>`).join('')}${v.bp?`<li><i class="i-bp" style="font-size:16px;width:20px">🧩</i>${v.bp} ship blueprint${v.bp>1?'s':''}${v.bp>=BPN?' (a free ship!)':''}</li>`:''}${v.badge?'<li><i class="bndbadge">⬢</i>Mystic pilot badge</li>':''}</ul>
-      ${iapReady(k)?iapBtn(k):`<button class="btn bndb" disabled><span>${esc(BILL.prices[k]||v.usd)}</span><small>${IS_BILL?'Soon':'In the app'}</small></button>`}</div>`).join('')}</div>
-    <p class="note bndnote">${IS_BILL?'Bundles appear here as soon as the store lists them.':'Bundles can be bought in the Android app (Google Play) and the Windows app (Microsoft Store).'}</p></section>`);
+      ${iapReady(k)?iapBtn(k):`<button class="btn bndb" disabled><span>${esc(BILL.prices[k]||v.usd)}</span><small>${IS_TEST?'Play Store':IS_BILL?'Soon':'In the app'}</small></button>`}</div>`).join('')}</div>
+    <p class="note bndnote">${IS_TEST?TEST_NOTE:IS_BILL?'Bundles appear here as soon as the store lists them.':'Bundles can be bought in the Android app (Google Play) and the Windows app (Microsoft Store).'}</p></section>`);
   out.push(`<section class="shsec" id="secGx" data-cat="cur"><h3 class="shh">Gold Exchange<small class="shsub">swap diamonds for gold</small></h3><div class="gxg">${GX.map((x,i)=>`<div class="gxc"><i class="i-cn big"></i><b>${x.c.toLocaleString()}</b><small>${x.tag?`<em class="gxtag">${x.tag}</em>`:'gold coins'}</small><button class="btn gemb" data-gx="${i}"${gems<x.d?' disabled':''}><i class="i-gm"></i>${x.d}</button></div>`).join('')}</div></section>`);
   out.push(`<section class="shsec" id="secDm" data-cat="cur"><h3 class="shh">Diamond Vault<button class="ib" data-info="dm" aria-label="How to earn diamonds">i</button></h3>
-    <div class="dmg">${Object.entries(IAP).filter(([k,v])=>v.gems&&!v.bundle).map(([k,v])=>`<div class="dmt"><i class="gem"></i><b>${v.gems.toLocaleString()}</b><small>${v.bonus?esc(v.bonus):'&nbsp;'}</small>${iapReady(k)?iapBtn(k):'<button class="btn gemb" disabled>'+(IS_BILL?'Soon':'In the app')+'</button>'}</div>`).join('')}</div>${Object.keys(IAP).some(k=>IAP[k].gems&&!IAP[k].bundle&&iapReady(k))?'':`<p class="note" style="margin:0;text-align:center;font-size:12px;opacity:.65">${IS_BILL?(BILL.ok&&!BILL.key?'Purchases are being set up.':'Diamond packs are not available yet.'):'Diamond packs can be bought in the Android app (Google Play) and the Windows app (Microsoft Store).'}</p>`}
+    <div class="dmg">${Object.entries(IAP).filter(([k,v])=>v.gems&&!v.bundle).map(([k,v])=>`<div class="dmt"><i class="gem"></i><b>${v.gems.toLocaleString()}</b><small>${v.bonus?esc(v.bonus):'&nbsp;'}</small>${iapReady(k)?iapBtn(k):'<button class="btn gemb" disabled>'+(IS_TEST?'Play Store':IS_BILL?'Soon':'In the app')+'</button>'}</div>`).join('')}</div>${Object.keys(IAP).some(k=>IAP[k].gems&&!IAP[k].bundle&&iapReady(k))?'':`<p class="note" style="margin:0;text-align:center;font-size:12px;opacity:.65">${IS_TEST?TEST_NOTE:IS_BILL?(BILL.ok&&!BILL.key?'Purchases are being set up.':'Diamond packs are not available yet.'):'Diamond packs can be bought in the Android app (Google Play) and the Windows app (Microsoft Store).'}</p>`}
     ${IS_BILL&&BILL.ok?'<button class="shlink" data-restore="1">Restore purchases</button>':''}</section>`);
   return out.join('')}
 const INFO={pu:'<b class="t">Power-ups</b>'+PUHELP,up:'<b class="t">Pilot upgrades</b>These belong to you, not to one ship, so they help every ship you fly. Ship stats (Cannon power, Rapid loader, Hull armour, Engines) are upgraded on each ship: open it in Ships.',
@@ -5803,6 +5812,7 @@ function loop(now){
     heat.tick(now,state==='play');
     if(heat.hold(now)&&state==='play')togglePause();
   }
+  hushTick();
   const cap=studio||rec?0:state==='play'?heat.limit(now,SET):state==='pause'?12:heat.mobile?24:0;
   if(!paintDue(now,cap))return;
   if(heat.mobile&&(state==='pause'||!$('settings').hidden))updateHeatNote(now);
